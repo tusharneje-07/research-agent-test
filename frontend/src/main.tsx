@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 import {
   AssistantRuntimeProvider,
   ComposerPrimitive,
@@ -9,29 +10,31 @@ import {
   useLocalRuntime,
   type ChatModelAdapter,
   type TextContentPartProps,
+  type ToolCallContentPartProps,
   type ThreadMessage,
 } from '@assistant-ui/react';
-import { Check, CircleAlert, LoaderCircle } from 'lucide-react';
+import { ArrowUp, Check, ChevronDown, CircleAlert, LoaderCircle } from 'lucide-react';
 import './index.css';
 
 type EventItem = { request_id: string; sequence: number; tool_name: string; status: string; message: string; data: Record<string, any> };
 const labels: Record<string, string> = { research: 'research', query_research_planning: 'Analyzing your question', web_search: 'Searching the web', web_extract: 'Reading websites', query_evidence_evaluation: 'Evaluating sources', query_answer: 'Generating answer' };
+const prompts = ['Compare open source vector databases', 'What is the latest stable Python version?', 'Research memory for AI support agents', 'Explain an API with examples'];
 
-function textFromMessage(message: ThreadMessage) {
-  if (message.role !== 'user') return '';
+function textFromMessage(message: ThreadMessage | undefined) {
+  if (!message || message.role !== 'user') return '';
   return message.content.filter((part) => part.type === 'text').map((part) => part.text).join('\n');
 }
 
-function createResearchAdapter(onStart: () => void, onEvent: (event: EventItem) => void, onFinished: () => void, onFailed: (message: string) => void): ChatModelAdapter {
+function createResearchAdapter(): ChatModelAdapter {
   return {
     async *run({ messages, abortSignal }) {
-      const query = textFromMessage([...messages].reverse().find((message) => message.role === 'user') as ThreadMessage);
-      onStart();
+      const query = textFromMessage([...messages].reverse().find((message) => message.role === 'user'));
       const response = await fetch('/api/research', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query }), signal: abortSignal });
       if (!response.ok) throw new Error('The research service could not start.');
       const reader = response.body?.getReader();
       if (!reader) throw new Error('Streaming is not supported by this browser.');
-      const decoder = new TextDecoder(); let buffer = '';
+      const decoder = new TextDecoder(); let buffer = ''; const calls = new Map<string, any>();
+      const content = (answer?: string) => [...calls.values(), ...(answer ? [{ type: 'text' as const, text: answer }] : [])];
       while (true) {
         const { value, done } = await reader.read();
         if (done) break;
@@ -42,12 +45,27 @@ function createResearchAdapter(onStart: () => void, onEvent: (event: EventItem) 
           if (!line) continue;
           const event: EventItem = JSON.parse(line.slice(6));
           if (event.status === 'research_completed') {
-            onFinished();
-            yield { content: [{ type: 'text' as const, text: event.data.markdown }] };
+            yield { content: content(event.data.markdown) };
           } else if (event.status === 'research_failed') {
-            onFailed(event.data?.error || event.message);
-            yield { content: [{ type: 'text' as const, text: `**Research failed**\n\n${event.data?.error || event.message}` }] };
-          } else if (event.status !== 'heartbeat') onEvent(event);
+            const id = `research-failed-${event.sequence}`;
+            calls.set(id, { type: 'tool-call', toolCallId: id, toolName: 'research', args: {}, argsText: '{}', result: { message: event.message, ...event.data }, isError: true });
+            yield { content: content(`**Research failed**\n\n${event.data?.error || event.message}`) };
+          } else if (event.status !== 'heartbeat') {
+            const round = event.data?.round ?? 1;
+            const id = event.tool_name === 'research'
+              ? `research-${event.status}-${event.sequence}`
+              : `${event.tool_name}-${round}`;
+            if (event.status === 'tool_started') {
+              const previous = calls.get(id);
+              calls.set(id, { type: 'tool-call', toolCallId: id, toolName: event.tool_name, args: event.data || {}, argsText: JSON.stringify(event.data || {}), ...(previous?.result ? { result: previous.result } : {}) });
+            } else if (event.status === 'tool_completed' || event.status === 'tool_failed') {
+              const previous = calls.get(id) || { type: 'tool-call', toolCallId: id, toolName: event.tool_name, args: {}, argsText: '{}' };
+              calls.set(id, { ...previous, result: event.data || { message: event.message }, isError: event.status === 'tool_failed' });
+            } else if (event.status === 'research_depth_changed') {
+              calls.set(id, { type: 'tool-call', toolCallId: id, toolName: 'research', args: event.data || {}, argsText: JSON.stringify(event.data || {}), result: { message: event.message } });
+            }
+            if (event.status !== 'research_started') yield { content: content() };
+          }
         }
       }
     },
@@ -55,7 +73,67 @@ function createResearchAdapter(onStart: () => void, onEvent: (event: EventItem) 
 }
 
 function MarkdownPart({ text }: TextContentPartProps) {
-  return <div className="markdown"><ReactMarkdown>{text}</ReactMarkdown></div>;
+  return <div className="markdown"><ReactMarkdown
+    remarkPlugins={[remarkGfm]}
+    components={{
+      pre: ({ children }) => <pre className="markdown-code-block">{children}</pre>,
+      code: ({ className, children, ...props }) => <code className={className ? `markdown-code ${className}` : 'markdown-inline-code'} {...props}>{children}</code>,
+    }}
+  >{text}</ReactMarkdown></div>;
+}
+
+function fieldLabel(name: string) {
+  return name.replace(/_/g, ' ').replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function hasValue(value: unknown): boolean {
+  if (value === null || value === undefined || (typeof value === 'string' && !value.trim())) return false;
+  if (Array.isArray(value)) return value.some(hasValue);
+  if (typeof value === 'object') return Object.values(value as Record<string, unknown>).some(hasValue);
+  return true;
+}
+
+function StructuredValue({ value }: { value: unknown }): React.ReactNode {
+  if (value === null || value === undefined || value === '') return <span className="data-empty">—</span>;
+  if (typeof value === 'string' && /^https?:\/\/\S+$/.test(value)) {
+    return <a className="data-link" href={value} target="_blank" rel="noreferrer">{value}</a>;
+  }
+  if (Array.isArray(value)) {
+    if (!value.length) return <span className="data-empty">None</span>;
+    return <ul className="data-list">{value.map((item, index) => <li key={index}><StructuredValue value={item} /></li>)}</ul>;
+  }
+  if (typeof value === 'object') {
+    const fields = Object.entries(value as Record<string, unknown>);
+    if (!fields.length) return <span className="data-empty">None</span>;
+    return <dl className="data-object">{fields.map(([key, item]) => <div className="data-row" key={key}><dt>{fieldLabel(key)}</dt><dd><StructuredValue value={item} /></dd></div>)}</dl>;
+  }
+  return <span>{String(value)}</span>;
+}
+
+function ToolData({ label, value }: { label: string; value: unknown }) {
+  return <section className="tool-data"><h4>{label}</h4><StructuredValue value={value} /></section>;
+}
+
+function ResearchTool({ toolName, args, result, status, isError }: ToolCallContentPartProps) {
+  const title = labels[toolName] || toolName;
+  const urls = Array.isArray(args?.urls) ? args.urls as string[] : [];
+  const summary = toolName === 'web_extract' && urls.length ? `${urls.length} websites` : toolName === 'web_search' && args?.round ? `round ${args.round}` : '';
+  const active = status.type === 'running';
+  const [open, setOpen] = useState(false);
+  const complete = status.type === 'complete';
+  return <details className="aui-tool-card" open={open} onToggle={(event) => setOpen(event.currentTarget.open)}>
+    <summary className="aui-tool-summary">
+      <ChevronDown size={15} className="tool-chevron" />
+      <span className="tool-title">{toolName === 'research' ? (result as any)?.message || title : title}</span>
+      {summary && <span className="tool-chip">{summary}</span>}
+      <span className={`tool-state ${isError || status.type === 'incomplete' ? 'failed' : complete ? 'complete' : ''}`}>{active ? <LoaderCircle size={17} className="spin" /> : isError || status.type === 'incomplete' ? <CircleAlert size={17} /> : <Check size={18} />}</span>
+    </summary>
+    <div className="aui-tool-details">
+      <p className="tool-tech-name">{toolName} · {title}</p>
+      {urls.length > 0 && <div className="scan-list"><p>Scanning these websites</p>{urls.map((url) => <a key={url} href={url} target="_blank" rel="noreferrer">{url}</a>)}</div>}
+      {hasValue(result) && <ToolData label="Result" value={result} />}
+    </div>
+  </details>;
 }
 
 function UserMessage() {
@@ -63,35 +141,43 @@ function UserMessage() {
 }
 
 function AssistantMessage() {
-  return <MessagePrimitive.Root className="aui-assistant-message"><MessagePrimitive.Content components={{ Text: MarkdownPart }} /></MessagePrimitive.Root>;
+  const toolRenderers = Object.fromEntries(Object.keys(labels).map((name) => [name, ResearchTool]));
+  return <MessagePrimitive.Root className="aui-assistant-message"><MessagePrimitive.Content components={{ Text: MarkdownPart, tools: { by_name: toolRenderers } }} /></MessagePrimitive.Root>;
 }
 
-function ResearchProgress({ events, busy, error }: { events: EventItem[]; busy: boolean; error: string }) {
-  if (!events.length && !busy && !error) return null;
-  return <section className="research-progress" aria-live="polite">
-    {events.map((event) => <div key={`${event.sequence}-${event.tool_name}`} className="research-event">
-      <span className={event.status === 'tool_failed' || event.status === 'research_failed' ? 'event-icon failed' : 'event-icon'}>{event.status === 'tool_failed' ? <CircleAlert size={14} /> : <Check size={14} />}</span>
-      <div><p>{labels[event.tool_name] || event.tool_name}</p><small>{event.tool_name} · {event.message}{event.data?.count ? ` · ${event.data.count} found` : ''}{event.data?.round && event.tool_name === 'web_search' ? ` · round ${event.data.round}` : ''}</small></div>
-    </div>)}
-    {busy && <div className="research-event thinking"><LoaderCircle size={14} className="spin" /><small>Thinking</small></div>}
-    {error && <div className="research-error"><CircleAlert size={14} />{error}</div>}
-  </section>;
+function Welcome() {
+  return <div className="welcome"><h1>How can I help you research today?</h1>
+    <div className="welcome-composer"><Composer /></div>
+    <div className="suggestions">{prompts.map((prompt) => <ThreadPrimitive.Suggestion key={prompt} prompt={prompt} autoSend className="suggestion">{prompt}</ThreadPrimitive.Suggestion>)}</div>
+  </div>;
 }
 
-function Chat() {
-  const [events, setEvents] = useState<EventItem[]>([]); const [busy, setBusy] = useState(false); const [error, setError] = useState('');
-  const adapter = useMemo(() => createResearchAdapter(() => { setBusy(true); setEvents([]); setError(''); }, (event) => setEvents((current) => [...current, event]), () => setBusy(false), (message) => { setError(message); setBusy(false); }), []);
+function Composer() {
+  return <ComposerPrimitive.Root className="aui-composer">
+    <ComposerPrimitive.Input autoFocus placeholder="Send a message..." submitOnEnter />
+    <div className="composer-actions"><span className="composer-hint">Research Agent · Gemini</span><ComposerPrimitive.Send aria-label="Send message"><ArrowUp size={18} /></ComposerPrimitive.Send></div>
+  </ComposerPrimitive.Root>;
+}
+
+function ChatLayout() {
+  return <main className="app-layout">
+    <section className="chat-panel">
+      <header className="topbar"><span>New chat</span></header>
+      <ThreadPrimitive.Root className="aui-thread">
+        <ThreadPrimitive.Viewport autoScroll className="thread-viewport">
+          <ThreadPrimitive.Empty><Welcome /></ThreadPrimitive.Empty>
+          <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
+          <ThreadPrimitive.If empty={false}><div className="thread-bottom"><div className="thread-composer"><Composer /></div></div></ThreadPrimitive.If>
+        </ThreadPrimitive.Viewport>
+      </ThreadPrimitive.Root>
+    </section>
+  </main>;
+}
+
+function App() {
+  const adapter = useMemo(() => createResearchAdapter(), []);
   const runtime = useLocalRuntime(adapter);
-  return <AssistantRuntimeProvider runtime={runtime}><main className="research-app"><section className="research-shell">
-    <header className="research-header"><p>Research</p><h1>Ask a question</h1></header>
-    <ResearchProgress events={events} busy={busy} error={error} />
-    <ThreadPrimitive.Root className="aui-thread">
-      <ThreadPrimitive.Viewport autoScroll>
-        <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
-        <ComposerPrimitive.Root className="aui-composer"><ComposerPrimitive.Input autoFocus placeholder="What do you want to research?" submitOnEnter /><ComposerPrimitive.Send aria-label="Start research" /></ComposerPrimitive.Root>
-      </ThreadPrimitive.Viewport>
-    </ThreadPrimitive.Root>
-  </section></main></AssistantRuntimeProvider>;
+  return <AssistantRuntimeProvider runtime={runtime}><ChatLayout /></AssistantRuntimeProvider>;
 }
 
-createRoot(document.getElementById('root')!).render(<React.StrictMode><Chat /></React.StrictMode>);
+createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);

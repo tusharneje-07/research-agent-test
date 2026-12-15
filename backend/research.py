@@ -63,8 +63,9 @@ async def run_research(query: str, services) -> AsyncIterator[str]:
                     emit("web_search", "tool_completed" if search.results else "tool_failed", LABELS["web_search"], {"count": len(search.results), "engine": sorted({r.search_engine for r in search.results}), "errors": search.errors, "round": round_number})
                     urls = [str(item.url) for item in search.results]
                     if urls:
-                        emit("web_extract", "tool_started", LABELS["web_extract"], {"count": len(urls), "round": round_number})
-                        extracted = await web_extract(urls[:12 if plan.complexity == "deep" else 5], services.http, services.settings.max_content_chars, services.settings.max_concurrency, getattr(services, "browser", None))
+                        selected_urls = urls[:12 if plan.complexity == "deep" else 5]
+                        emit("web_extract", "tool_started", LABELS["web_extract"], {"count": len(selected_urls), "urls": selected_urls, "round": round_number})
+                        extracted = await web_extract(selected_urls, services.http, services.settings.max_content_chars, services.settings.max_concurrency, getattr(services, "browser", None))
                         sources = [item for item in extracted.results if item.status == "success"]
                         emit("web_extract", "tool_completed", LABELS["web_extract"], {"successful": len(sources), "failed": len(extracted.results) - len(sources), "round": round_number})
                     if sources:
