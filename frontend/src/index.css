@@ -11,3 +11,30 @@ body { background-color: #0b1018; font-family: ui-sans-serif, system-ui, sans-se
 .markdown ul { @apply mb-5 list-disc space-y-1 pl-5; }
 .markdown a { @apply text-sky-300 underline decoration-sky-300/30 underline-offset-2 hover:text-sky-200; }
 .markdown em { @apply text-slate-500; }
+.research-app { min-height: 100vh; background: #0b1018; color: #e2e8f0; }
+.research-shell { width: min(100% - 2rem, 48rem); min-height: 100vh; margin: 0 auto; padding: 2.5rem 0; display: flex; flex-direction: column; }
+.research-header { margin-bottom: 2.5rem; }
+.research-header p { margin: 0; color: #64748b; font-size: .7rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+.research-header h1 { margin: .65rem 0 0; color: #f1f5f9; font-size: 1.5rem; font-weight: 500; letter-spacing: -.025em; }
+.research-progress { display: grid; gap: .6rem; margin-bottom: 2rem; font-size: .875rem; }
+.research-event { display: flex; gap: .7rem; line-height: 1.5rem; }
+.research-event p { margin: 0; color: #e2e8f0; }
+.research-event small { color: #64748b; }
+.event-icon { margin-top: .2rem; color: #34d399; }
+.event-icon.failed, .research-error { color: #f87171; }
+.research-event.thinking { color: #94a3b8; }
+.research-error { display: flex; gap: .5rem; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.aui-thread { flex: 1; min-height: 0; }
+.aui-thread [data-radix-scroll-area-viewport], .aui-thread > div { min-height: 0; }
+.aui-user-message { display: flex; justify-content: flex-end; margin: 1.25rem 0; }
+.aui-user-message > div { max-width: 85%; padding: .65rem .9rem; border: 1px solid #334155; border-radius: .75rem; color: #e2e8f0; }
+.aui-user-message p { margin: 0; }
+.aui-assistant-message { margin: 2rem 0; }
+.aui-composer { display: flex; align-items: center; gap: .75rem; margin-top: 2rem; border-bottom: 1px solid #334155; padding: .5rem 0 .75rem; }
+.aui-composer textarea { min-height: 2.5rem; flex: 1; resize: none; border: 0; outline: 0; background: transparent; color: #f1f5f9; font: inherit; font-size: 1.05rem; }
+.aui-composer textarea::placeholder { color: #475569; }
+.aui-composer button { border: 0; background: transparent; color: #94a3b8; cursor: pointer; }
+.aui-composer button:hover { color: #f8fafc; }
+.aui-composer button:disabled { opacity: .3; cursor: default; }
