@@ -23,7 +23,17 @@ flowchart LR
 - HTTPX + Trafilatura extraction with SSRF protection and bounded concurrency.
 - Key rotation through `open-keypool` and direct Gemini REST calls.
 - One `POST /api/research` endpoint with SSE progress events.
-- Source validation, confidence, limitations, and clickable citations.
+- Structured answers with confidence, limitations, and clickable source references.
+
+### Functional Expectations
+
+| Expectation | Status | What the application currently does |
+|---|---|---|
+| Tool selection based on the task | Partial | Gemini decides whether web research is needed. When it is, the backend runs the fixed `web_search` and `web_extract` flow. |
+| Retrieval of relevant information | Implemented | Gemini generates search queries; search results are deduplicated and extracted pages provide evidence. There is no semantic reranking stage. |
+| Filtering noisy or weak information | Partial | Malformed results, duplicate URLs, and failed extractions are excluded. Evidence evaluation can report gaps or conflicts, but the orchestrator does not use that evaluation to filter weak sources or start a refinement round when evidence exists. |
+| Final-answer synthesis with sources | Partial | Gemini receives extracted evidence and source metadata, and the returned source list is limited to retrieved pages. Finding source IDs are not independently checked against the source list. |
+| Clear output formatting | Implemented | The backend validates a structured answer; the frontend renders Markdown, including tables and fenced code blocks. |
 
 ## Quick Start
 
@@ -73,7 +83,6 @@ backend/tools/web_extract.py    HTTPX/Trafilatura extraction tool
 backend/system_prompts/         Validated JSON prompts
 backend/tests/                  Schema and security tests
 frontend/src/main.tsx           React research UI and SSE parser
-evaluation/                     Evaluation cases and sample-output templates
 ```
 
 ## Development and Testing
@@ -87,8 +96,9 @@ Run the server with one process. `open-keypool` is in-memory, so multiple worker
 
 ## Documentation
 
-- [Evaluation cases](evaluation/evaluation.md)
-- [Sample output templates](evaluation/sample_outputs.json)
+- [Research planning prompt](backend/system_prompts/query_research_planning.json)
+- [Evidence evaluation prompt](backend/system_prompts/query_evidence_evaluation.json)
+- [Answer generation prompt](backend/system_prompts/query_answer.json)
 - [open-keypool documentation](https://pypi.org/project/open-keypool/)
 - [assistant-ui components](https://www.assistant-ui.com/components)
 - [DDGS documentation](https://pypi.org/project/ddgs/)
