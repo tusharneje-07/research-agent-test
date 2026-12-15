@@ -19,7 +19,7 @@ flowchart LR
 ## Features
 
 - Basic, moderate, and deep research plans selected by Gemini.
-- Google-first DDGS search with fallback and deduplication.
+- DDGS search with provider fallbacks, relevance ranking, and URL deduplication.
 - HTTPX + Trafilatura extraction with SSRF protection and bounded concurrency.
 - Key rotation through `open-keypool` and direct Gemini REST calls.
 - One `POST /api/research` endpoint with SSE progress events.
@@ -30,9 +30,9 @@ flowchart LR
 | Expectation | Status | What the application currently does |
 |---|---|---|
 | Tool selection based on the task | Partial | Gemini decides whether web research is needed. When it is, the backend runs the fixed `web_search` and `web_extract` flow. |
-| Retrieval of relevant information | Implemented | Gemini generates search queries; search results are deduplicated and extracted pages provide evidence. There is no semantic reranking stage. |
-| Filtering noisy or weak information | Partial | Malformed results, duplicate URLs, and failed extractions are excluded. Evidence evaluation can report gaps or conflicts, but the orchestrator does not use that evaluation to filter weak sources or start a refinement round when evidence exists. |
-| Final-answer synthesis with sources | Partial | Gemini receives extracted evidence and source metadata, and the returned source list is limited to retrieved pages. Finding source IDs are not independently checked against the source list. |
+| Retrieval of relevant information | Implemented | Gemini generates search queries and chooses a URL budget. Search results are relevance-ranked using titles and snippets, then distinct pages are extracted. The ranking is lexical rather than semantic. |
+| Filtering noisy or weak information | Partial | Malformed results, duplicate URLs, boilerplate, and repeated or near-duplicate paragraphs are removed. Evidence evaluation can trigger bounded refined searches, but does not exclude individual weak sources automatically. |
+| Final-answer synthesis with sources | Partial | Gemini synthesizes extracted evidence. The backend restricts citations to retrieved source IDs, while checking whether each claim is supported remains dependent on Gemini's evaluation. |
 | Clear output formatting | Implemented | The backend validates a structured answer; the frontend renders Markdown, including tables and fenced code blocks. |
 
 ## Quick Start
@@ -71,6 +71,8 @@ cd frontend && npm run dev
 Open http://localhost:5173 and ask a question. The Vite development server proxies `/api` to the backend when configured for a local deployment, or set the frontend fetch base URL to your deployed API.
 
 The API accepts `{ "query": "..." }` and returns `text/event-stream`. Each event contains `request_id`, `sequence`, `tool_name`, `status`, `message`, and `data`.
+
+The planner selects a total URL budget for each query, capped by `MAX_RESEARCH_URLS` (default `30`). Extracted content sent to Gemini is cleaned and capped by `MAX_EVIDENCE_CHARS` (default `45000`). The final Markdown reports provider-reported token counts when available and labels fallback counts as estimates.
 
 ## Project Structure
 
