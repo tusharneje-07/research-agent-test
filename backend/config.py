@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     max_concurrency: int = Field(4, validation_alias="MAX_CONCURRENCY")
     max_content_chars: int = Field(12000, validation_alias="MAX_CONTENT_CHARS")
     max_research_rounds: int = Field(3, validation_alias="MAX_RESEARCH_ROUNDS")
+    max_research_urls: int = Field(30, ge=1, le=30, validation_alias="MAX_RESEARCH_URLS")
+    max_evidence_chars: int = Field(45000, ge=1000, validation_alias="MAX_EVIDENCE_CHARS")
     model_config = SettingsConfigDict(env_file=Path(__file__).resolve().parent / ".env", extra="ignore")
 
     @field_validator("google_gemini_api_keys", mode="before")

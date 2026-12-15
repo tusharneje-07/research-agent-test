@@ -42,6 +42,7 @@ class QueryPlan(BaseModel):
     requires_web_search: bool
     requires_clarification: bool = False
     research_objective: str
+    url_count: int = Field(default=5, ge=1, le=30)
     research_plan: list[str] = []
     search_queries: list[str] = []
 
