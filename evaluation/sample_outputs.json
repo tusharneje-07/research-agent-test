@@ -1,0 +1,13 @@
+[
+  {
+    "query": "What is an API?",
+    "status": "template",
+    "note": "Populate by running the application with a configured Gemini key; no live result is claimed here."
+  },
+  {
+    "query": "What is the latest stable Python version?",
+    "status": "template",
+    "note": "Populate by running the application with a configured Gemini key; no live result is claimed here."
+  }
+]
+
