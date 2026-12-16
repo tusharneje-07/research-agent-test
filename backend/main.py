@@ -62,5 +62,5 @@ app.add_middleware(CORSMiddleware, allow_origins=settings_for_middleware.origins
 
 @app.post("/api/research")
 async def research(request: ResearchRequest):
-    return StreamingResponse(run_research(request.query, app.state.services), media_type="text/event-stream", headers={"Cache-Control":"no-cache", "X-Accel-Buffering":"no"})
+    return StreamingResponse(run_research(request.query, app.state.services, request.resource_level), media_type="text/event-stream", headers={"Cache-Control":"no-cache", "X-Accel-Buffering":"no"})
 

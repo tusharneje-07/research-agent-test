@@ -6,7 +6,7 @@ from pathlib import Path
 import httpx
 from pydantic import ValidationError
 from open_keypool import AsyncKeyPool, AllKeysExhaustedError
-from .schemas import QueryPlan, EvidenceEvaluation, FinalAnswer
+from .schemas import QueryPlan, EvidenceEvaluation, FinalAnswer, CitationAudit
 
 _research_usage: ContextVar[dict | None] = ContextVar("research_usage", default=None)
 
@@ -22,7 +22,7 @@ class GeminiClient:
             if not all(data.get(key) for key in ("name", "version", "system_prompt")):
                 raise ValueError(f"Invalid system prompt: {path.name}")
             self.prompts[data["name"]] = data["system_prompt"]
-        required = {"query_research_planning", "query_evidence_evaluation", "query_answer"}
+        required = {"query_research_planning", "query_evidence_evaluation", "query_answer", "query_citation_validation"}
         if set(self.prompts) != required:
             raise ValueError("System prompt set is incomplete or contains unknown prompts")
         self.calls = 0
@@ -96,14 +96,26 @@ class GeminiClient:
                 instruction = f"Your previous JSON did not validate. Correct it and return ONLY the complete JSON object.\n{user_text}\nSchema:\n{schema}"
 
 
-async def analyze_query(client: GeminiClient, query: str) -> QueryPlan:
-    return await client.generate_json("query_research_planning", f"User question:\n{query}", QueryPlan)
+async def analyze_query(client: GeminiClient, query: str, resource_level: str = "high", url_budget: int | None = None) -> QueryPlan:
+    budget_note = f"\nUser-selected research resource level: {resource_level} ({url_budget} maximum pages). Match url_count to this limit." if url_budget else ""
+    return await client.generate_json("query_research_planning", f"User question:\n{query}{budget_note}", QueryPlan)
 
 
 async def evaluate_evidence(client: GeminiClient, query: str, evidence: str) -> EvidenceEvaluation:
-    return await client.generate_json("query_evidence_evaluation", f"Question:\n{query}\nEvidence:\n{evidence[:50000]}", EvidenceEvaluation)
+    return await client.generate_json("query_evidence_evaluation", f"Question:\n{query}\nEvidence:\n{evidence}", EvidenceEvaluation)
 
 
 async def generate_answer(client: GeminiClient, query: str, depth: str, evidence: str, sources: str) -> FinalAnswer:
-    return await client.generate_json("query_answer", f"Question:\n{query}\nDepth: {depth}\nSources (use only these IDs):\n{sources}\nEvidence:\n{evidence[:60000]}", FinalAnswer)
+    return await client.generate_json("query_answer", f"Question:\n{query}\nDepth: {depth}\nSources (use only these IDs):\n{sources}\nReview all supplied evidence and use every source that contributes distinct, relevant support; do not arbitrarily cite only a small subset. Do not cite irrelevant or duplicate material just to increase citation counts.\nEvidence:\n{evidence[:60000]}", FinalAnswer)
+
+
+async def validate_answer_claims(client: GeminiClient, answer: FinalAnswer, evidence: str) -> CitationAudit:
+    claims = [{"claim_id": "answer", "text": answer.short_answer}]
+    claims.extend({"claim_id": f"finding_{index}", "text": finding.content}
+                   for index, finding in enumerate(answer.key_findings, start=1))
+    return await client.generate_json(
+        "query_citation_validation",
+        f"Draft claims to audit:\n{json.dumps(claims, ensure_ascii=False)}\n\nExtracted evidence:\n{evidence}",
+        CitationAudit,
+    )
 
