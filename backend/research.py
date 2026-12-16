@@ -5,20 +5,19 @@ import math
 import re
 import time
 from collections.abc import AsyncIterator
-from urllib.parse import urlsplit
 from uuid import uuid4
-from .llm import analyze_query, evaluate_evidence, generate_answer, validate_answer_claims
+from .llm import analyze_query, synthesize_research, validate_answer_claims
 from .schemas import FinalAnswer, SourceReference, SSEEvent
 from .tools.web_search import web_search
 from .tools.web_extract import web_extract
 
 log = logging.getLogger(__name__)
-LABELS = {"query_research_planning":"Analyzing your question", "web_search":"Searching the web", "web_extract":"Reading websites", "query_evidence_evaluation":"Evaluating sources", "query_citation_validation":"Checking citations", "query_answer":"Generating answer"}
+LABELS = {"query_analysis":"Understanding your question", "web_search":"Searching the web", "web_extract":"Reading websites", "research_synthesis":"Assessing evidence and writing answer", "query_citation_validation":"Checking citations"}
 
 
 _WORD_RE = re.compile(r"[a-z0-9]{3,}")
 _STOP_WORDS = {"about", "after", "also", "and", "are", "because", "best", "between", "building", "can", "for", "from", "how", "into", "its", "more", "most", "other", "should", "that", "the", "their", "these", "this", "those", "through", "using", "what", "when", "which", "with", "would"}
-_NOISE_RE = re.compile(r"^(?:accept (?:all )?cookies|we use cookies|cookie (?:settings|preferences)|privacy policy(?:\s|$)|terms of (?:use|service)(?:\s|$)|subscribe to our|sign up for|all rights reserved|skip to (?:content|main)|javascript is (?:disabled|required)|share this (?:article|page)|related articles(?:\s|$))", re.I)
+_NOISE_RE = re.compile(r"^(?:accept (?:all )?cookies|we use cookies|cookie (?:settings|preferences)|privacy policy(?:\s|$)|terms of (?:use|service)(?:\s|$)|subscribe to our|sign up for|all rights reserved|skip to (?:content|main)|javascript is (?:disabled|required)|share this (?:article|page)|related articles(?:\s|$)|advertisement|sponsored content|promoted content|buy now|start your free trial|limited time offer|read more about our products)", re.I)
 
 
 def _terms(text: str) -> set[str]:
@@ -38,7 +37,11 @@ def _rank_search_results(results, query: str, queries: list[str]):
     return [item for _, item in sorted(enumerate(results), key=lambda pair: (score(pair[1]), -pair[0]), reverse=True)]
 
 
-def _clean_sources(sources, max_chars: int) -> tuple[list, dict[str, int]]:
+def _clean_sources(sources, max_chars: int, query: str = "") -> tuple[list, dict[str, int]]:
+    query_terms = _terms(query)
+    sources = sorted(sources, key=lambda source: (
+        len(query_terms & _terms(source.title)) * 4 + len(query_terms & _terms(source.content)),
+        len(source.content)), reverse=True)
     kept_sources = []
     seen_exact: set[str] = set()
     seen_paragraphs: list[set[str]] = []
@@ -54,7 +57,8 @@ def _clean_sources(sources, max_chars: int) -> tuple[list, dict[str, int]]:
             paragraph = re.sub(r"\s+", " ", raw).strip()
             normalized = re.sub(r"[^a-z0-9]+", " ", paragraph.lower()).strip()
             words = _WORD_RE.findall(normalized)
-            if not paragraph or _NOISE_RE.search(paragraph) or len(paragraph) < 40 or len(words) < 7:
+            structured = bool(re.search(r"\d|\||\t", paragraph))
+            if not paragraph or _NOISE_RE.search(paragraph) or (len(paragraph) < 40 and not structured) or (len(words) < 7 and not structured):
                 if paragraph:
                     noise_removed += 1
                 continue
@@ -81,7 +85,18 @@ def _clean_sources(sources, max_chars: int) -> tuple[list, dict[str, int]]:
             continue
         source_budget = max(1, remaining // max(1, len(sources) - index))
         if len(content) > source_budget:
-            content = content[:source_budget].rsplit(" ", 1)[0] or content[:source_budget]
+            blocks = content.split("\n\n")
+            blocks.sort(key=lambda block: (
+                len(query_terms & _terms(block)) + (2 if re.search(r"\d|\|", block) else 0),
+                len(block)), reverse=True)
+            selected_blocks = []
+            for block in blocks:
+                candidate = "\n\n".join(selected_blocks + [block])
+                if len(candidate) <= source_budget:
+                    selected_blocks.append(block)
+            if not selected_blocks and blocks and source_budget >= 80:
+                selected_blocks = [blocks[0][:source_budget].rsplit(" ", 1)[0] or blocks[0][:source_budget]]
+            content = "\n\n".join(selected_blocks)
         if len(content.strip()) < 80:
             continue
         kept_sources.append(source.model_copy(update={"content": content}))
@@ -99,9 +114,7 @@ def _clean_sources(sources, max_chars: int) -> tuple[list, dict[str, int]]:
 
 def _source_evidence(sources) -> str:
     return "\n\n".join(
-        f"[{source.source_id}] {source.title}\n"
-        f"URL: {source.url}\nAuthor: {source.author or 'unknown'}\n"
-        f"Published: {source.published_at or 'unknown'}\n{source.content}"
+        f"[{source.source_id}]\n{source.content}"
         for source in sources
     )
 
@@ -138,10 +151,23 @@ def answer_to_markdown(answer: FinalAnswer, metrics: dict | None = None, short_a
         token_label = "estimated Gemini tokens" if token_source == "estimated" else "Gemini tokens"
         thinking = metrics["tokens"]["thoughts_tokens"]
         thinking_text = f", {thinking:,} thinking" if thinking else ""
-        lines += ["---", "", f"_Evidence pages analyzed: {metrics.get('sources_used', 0)} · cited sources: {metrics.get('sources_cited', 0)}._", "",
+        lines += ["---", "", f"_Evidence pages analyzed: {metrics.get('sources_used', metrics.get('sources_retained', 0))} · cited sources: {metrics.get('sources_cited', 0)}._", "",
                   f"_{token_label}: {metrics['tokens']['total_tokens']:,} total "
                   f"({metrics['tokens']['input_tokens']:,} input, {metrics['tokens']['output_tokens']:,} output{thinking_text}) "
                   f"across {metrics['tokens']['calls']} calls._", ""]
+        call_log = metrics.get("gemini_call_log", [])
+        if call_log:
+            purposes = {}
+            for call in call_log:
+                purpose = call.get("purpose", "Gemini request")
+                item = purposes.setdefault(purpose, {"logical": 0, "retries": 0})
+                item["logical"] += 1
+                item["retries"] += call.get("retry_count", 0)
+            lines += ["_Gemini call breakdown: " + "; ".join(
+                f"{purpose} {data['logical']}" + (f" (retries {data['retries']})" if data["retries"] else "")
+                for purpose, data in purposes.items()) + "._", ""]
+        if metrics.get("citation_validation_method"):
+            lines += [f"_Citation validation: {metrics['citation_validation_method']}._", ""]
     return "\n".join(lines).strip() + "\n"
 
 
@@ -149,357 +175,287 @@ async def run_research(query: str, services, resource_level: str = "high") -> As
     request_id, sequence, started = str(uuid4()), 0, time.perf_counter()
     queue: asyncio.Queue[str | None] = asyncio.Queue()
     disconnected = False
+
     def emit(tool_name, status, message, data=None):
         nonlocal sequence
         sequence += 1
-        event = SSEEvent(request_id=request_id, sequence=sequence, tool_name=tool_name, status=status, message=message, data=data or {})
+        event = SSEEvent(request_id=request_id, sequence=sequence, tool_name=tool_name,
+                         status=status, message=message, data=data or {})
         queue.put_nowait(f"event: {status}\ndata: {event.model_dump_json()}\n\n")
+
     async def heartbeat():
         while True:
             await asyncio.sleep(15)
             emit("research", "heartbeat", "Research is still running")
+
     async def workflow():
-        with services.gemini.track_research_usage() as usage:
+        with services.gemini.track_research_usage(request_id) as usage:
             try:
                 emit("research", "research_started", "Research started")
-                emit("query_research_planning", "tool_started", LABELS["query_research_planning"])
-                resource_budgets = {"low": 4, "high": 8, "max": 12}
-                selected_resource_level = resource_level if resource_level in resource_budgets else "high"
-                url_limit = min(resource_budgets[selected_resource_level], services.settings.max_research_urls, 30)
-                plan = await analyze_query(services.gemini, query, selected_resource_level, url_limit)
+                emit("query_analysis", "tool_started", LABELS["query_analysis"])
+                budgets = {"low": 4, "high": 8, "max": 12}
+                selected_level = resource_level if resource_level in budgets else "high"
+                url_limit = min(budgets[selected_level], services.settings.max_research_urls, 30)
+                analysis_call_start = len(usage["call_log"])
+                plan = await analyze_query(services.gemini, query, selected_level, url_limit)
                 selected_tools = set(plan.selected_tools)
-                emit("query_research_planning", "tool_completed", LABELS["query_research_planning"], {
-                    "depth": plan.complexity, "resource_level": selected_resource_level, "url_count": url_limit,
-                    "selected_tools": plan.selected_tools,
-                    "plan": plan.research_plan, "queries": plan.search_queries,
+                analysis_calls = usage["call_log"][analysis_call_start:]
+                reserve = max(1, url_limit // 4) if "web_extract" in selected_tools else 0
+                emit("query_analysis", "tool_completed", LABELS["query_analysis"], {
+                    "depth": plan.complexity, "resource_level": {"low": "Low", "high": "Medium", "max": "High"}[selected_level],
+                    "resource_level_api": selected_level, "url_count": url_limit,
+                    "selected_tools": plan.selected_tools, "plan": plan.research_plan,
+                    "queries": plan.search_queries, "direct_answer": plan.answer is not None,
+                    "initial_url_budget": url_limit - reserve, "reserved_url_budget": reserve,
+                    "gemini_logical_calls": len(analysis_calls),
+                    "gemini_api_calls": sum(item.get("provider_attempts", 1) for item in analysis_calls),
+                    "gemini_retry_count": sum(item.get("retry_count", 0) for item in analysis_calls),
+                    "gemini_call_log": analysis_calls,
                 })
 
-                source_candidates = []
-                discovery_results = []
-                excluded_sources = []
-                attempted_urls: set[str] = set()
-                source_sequence = 0
-                max_rounds = min(services.settings.max_research_rounds, 3 if plan.complexity == "deep" else 2)
-                evaluation = None
+                if not selected_tools:
+                    answer = plan.answer
+                    if answer is None:
+                        raise ValueError("Direct-answer plan did not include a structured answer")
+                    answer = answer.model_copy(update={"user_question": query, "research_depth": plan.complexity})
+                    answer = answer.model_copy(update={"sources": [], "short_answer_source_ids": [],
+                        "key_findings": [item.model_copy(update={"source_ids": []}) for item in answer.key_findings]})
+                    await _emit_completion(answer, [], [], [], {}, usage, selected_level, 0, started, emit)
+                    return
+
                 queries = plan.search_queries
                 if "web_search" in selected_tools and not queries:
                     raise ValueError("Research plan requires web search but supplied no search queries")
+                if "web_extract" in selected_tools and "web_search" not in selected_tools:
+                    raise ValueError("Web extraction requires web search")
 
-                if "web_search" in selected_tools:
-                    for round_number in range(1, max_rounds + 1):
-                        remaining_urls = url_limit - len(attempted_urls)
-                        if remaining_urls <= 0:
-                            break
-                        per_query = min(remaining_urls, max(3, math.ceil(remaining_urls * 1.5 / max(1, len(queries)))))
-                        emit("web_search", "tool_started", LABELS["web_search"], {
-                            "queries": queries, "round": round_number,
-                            "target_urls": remaining_urls,
-                        })
-                        search = await web_search(queries, per_query)
-                        ranked_results = _rank_search_results(search.results, query, queries)
-                        selected = []
-                        for result in ranked_results:
-                            canonical_url = str(result.url).rstrip("/").lower()
-                            if canonical_url in attempted_urls:
-                                continue
-                            attempted_urls.add(canonical_url)
-                            selected.append(str(result.url))
-                            if len(selected) >= remaining_urls:
-                                break
-                        if "web_extract" not in selected_tools:
-                            selected_set = set(selected)
-                            discovery_results.extend(
-                                result for result in ranked_results if str(result.url) in selected_set
-                            )
-                        emit("web_search", "tool_completed" if search.results else "tool_failed", LABELS["web_search"], {
-                            "count": len(search.results), "selected": len(selected),
-                            "target_urls": remaining_urls,
-                            "engine": sorted({r.search_engine for r in search.results}),
-                            "errors": search.errors, "round": round_number,
-                        })
-                        if selected and "web_extract" in selected_tools:
-                            emit("web_extract", "tool_started", LABELS["web_extract"], {
-                                "count": len(selected), "urls": selected, "round": round_number,
-                            })
-                            extracted = await web_extract(
-                                selected, services.http, services.settings.max_content_chars,
-                                services.settings.max_concurrency, getattr(services, "browser", None),
-                            )
-                            for item in extracted.results:
-                                if item.status == "success":
-                                    source_sequence += 1
-                                    source_candidates.append(item.model_copy(update={
-                                        "source_id": f"S{source_sequence}"
-                                    }))
+                # Reserve at least one URL and roughly one quarter of the budget for a targeted retry.
+                reserved_urls = max(1, url_limit // 4) if "web_extract" in selected_tools else 0
+                first_round_budget = url_limit - reserved_urls if reserved_urls else url_limit
+                source_candidates = []
+                discovery_results = []
+                attempted_urls: set[str] = set()
+                rejected_sources: list[dict] = []
+                extracted_failures: list[dict] = []
+                source_sequence = 0
+                raw_chars = 0
+                synthesis = None
+                sources = []
+                round_number = 0
 
-                        if "web_extract" not in selected_tools:
-                            break
-
-                        sources, filter_metrics = _clean_sources(
-                            source_candidates, services.settings.max_evidence_chars,
-                        )
-                        clean_source_ids = {source.source_id for source in sources}
-                        for candidate in source_candidates:
-                            if candidate.source_id not in clean_source_ids:
-                                excluded_sources.append({
-                                    "source_id": candidate.source_id,
-                                    "reason": "Extracted content was too short or contained mostly boilerplate or duplicate text.",
-                                })
-                        source_candidates = [
-                            candidate for candidate in source_candidates
-                            if candidate.source_id in clean_source_ids
-                        ]
-                        sources = [source for source in sources if source.source_id in clean_source_ids]
-                        if selected and "web_extract" in selected_tools:
-                            emit("web_extract", "tool_completed", LABELS["web_extract"], {
-                                "successful": sum(item.status == "success" for item in extracted.results),
-                                "failed": sum(item.status != "success" for item in extracted.results),
-                                "sources_used": len(sources), "round": round_number,
-                                "noise_paragraphs_removed": filter_metrics["noise_paragraphs_removed"],
-                                "duplicate_paragraphs_removed": filter_metrics["duplicate_paragraphs_removed"],
-                                "content_chars_before": filter_metrics["original_content_chars"],
-                                "content_chars_after": filter_metrics["evidence_content_chars"],
-                            })
-                        evidence = _source_evidence(sources)
-                        if sources:
-                            emit("query_evidence_evaluation", "tool_started", LABELS["query_evidence_evaluation"], {
-                                "round": round_number, "sources": len(sources),
-                            })
-                            evaluation = await evaluate_evidence(services.gemini, query, evidence)
-                            supplied_ids = {source.source_id for source in sources}
-                            assessments = {
-                                item.source_id: item for item in evaluation.source_assessments
-                                if item.source_id in supplied_ids
-                            }
-                            retained_ids = set()
-                            assessment_events = []
-                            for source in sources:
-                                assessment = assessments.get(source.source_id)
-                                if assessment is not None and assessment.quality != "weak":
-                                    retained_ids.add(source.source_id)
-                                    decision = "kept"
-                                    reason = assessment.reason
-                                else:
-                                    decision = "excluded"
-                                    reason = assessment.reason if assessment else "No valid source assessment was returned."
-                                    excluded_sources.append({"source_id": source.source_id, "reason": reason})
-                                assessment_events.append({
-                                    "source_id": source.source_id,
-                                    "quality": assessment.quality if assessment else "unassessed",
-                                    "decision": decision,
-                                    "reason": reason[:240],
-                                })
-                            source_candidates = [
-                                source for source in source_candidates if source.source_id in retained_ids
-                            ]
-                            sources, filter_metrics = _clean_sources(
-                                source_candidates, services.settings.max_evidence_chars,
-                            )
-                            emit("query_evidence_evaluation", "tool_completed", LABELS["query_evidence_evaluation"], {
-                                "sufficient": evaluation.sufficient and bool(sources),
-                                "summary": evaluation.summary,
-                                "missing": evaluation.missing_evidence,
-                                "contradictions": evaluation.contradictions,
-                                "source_assessments": assessment_events,
-                                "sources_kept": len(sources),
-                                "sources_excluded": len(assessment_events) - len(retained_ids),
-                                "round": round_number,
-                            })
-                            if evaluation.sufficient and sources:
-                                break
-                            queries = evaluation.refined_queries
-
-                        if round_number >= max_rounds or len(attempted_urls) >= url_limit:
-                            break
-                        if not queries:
-                            queries = [f"{query} official documentation"]
-                        emit("research", "research_depth_changed", "Searching for additional independent evidence", {
-                            "round": round_number + 1,
-                            "reason": evaluation.summary if evaluation else "No usable page content was retrieved",
-                        })
-
-                sources, filter_metrics = _clean_sources(
-                    source_candidates, services.settings.max_evidence_chars,
-                )
-                if "web_extract" in selected_tools and not sources:
-                    failure = (
-                        "All extracted pages were filtered as weak, noisy, duplicate, or unusable."
-                        if excluded_sources else "Search or extraction returned no usable sources after bounded retries."
-                    )
-                    emit("research", "research_failed", "Research could not retrieve usable web evidence", {
-                        "error": failure,
-                        "excluded_sources": excluded_sources,
+                for round_number in range(1, 3 if reserved_urls else 2):
+                    round_budget = first_round_budget if round_number == 1 else url_limit - len(attempted_urls)
+                    if round_budget <= 0:
+                        break
+                    per_query = min(round_budget, max(3, math.ceil(round_budget * 1.5 / max(1, len(queries)))))
+                    emit("web_search", "tool_started", LABELS["web_search"], {
+                        "queries": queries, "round": round_number, "target_urls": round_budget,
                     })
-                    return
-                if "web_search" in selected_tools and not discovery_results and not sources:
-                    emit("research", "research_failed", "Research could not find relevant pages", {
-                        "error": "Search returned no usable results.",
+                    search = await web_search(queries, per_query)
+                    ranked = _rank_search_results(search.results, query, queries)
+                    selected = []
+                    for result in ranked:
+                        canonical = str(result.url).rstrip("/").lower()
+                        if canonical in attempted_urls:
+                            continue
+                        attempted_urls.add(canonical)
+                        selected.append(result)
+                        if len(selected) >= round_budget:
+                            break
+                    emit("web_search", "tool_completed" if selected else "tool_failed", LABELS["web_search"], {
+                        "count": len(search.results), "selected": len(selected), "selected_urls": [str(x.url) for x in selected],
+                        "target_urls": round_budget, "engine": sorted({r.search_engine for r in search.results}),
+                        "errors": search.errors, "round": round_number,
                     })
-                    return
 
-                citation_registry = [{
-                    "id": s.source_id, "title": s.title, "url": str(s.url),
-                    "author": s.author, "published_at": s.published_at,
-                } for s in sources]
-                if "web_search" in selected_tools and "web_extract" not in selected_tools:
-                    discovery_registry = [{
-                        "id": f"S{index}", "title": result.title, "url": str(result.url),
-                        "author": None, "published_at": None,
-                    } for index, result in enumerate(discovery_results, start=1)]
-                    citation_registry = discovery_registry
-                    evidence = (
-                        "DISCOVERY-ONLY MODE: The following are unverified search result titles and snippets. "
-                        "Use them only to identify likely relevant pages and describe them as leads; do not "
-                        "state factual claims about page contents as verified.\n\n" + "\n\n".join(
-                            f"[{item['id']}] {result.title}\nURL: {result.url}\nUnverified snippet: {result.snippet}"
-                            for item, result in zip(discovery_registry, discovery_results)
-                        )
-                    )
-                else:
+                    if "web_extract" not in selected_tools:
+                        discovery_results.extend(selected)
+                    elif selected:
+                        emit("web_extract", "tool_started", LABELS["web_extract"], {
+                            "count": len(selected), "urls": [str(x.url) for x in selected], "round": round_number,
+                        })
+                        extracted = await web_extract([str(x.url) for x in selected], services.http,
+                            services.settings.max_content_chars, services.settings.max_concurrency,
+                            getattr(services, "browser", None))
+                        for item in extracted.results:
+                            if item.status == "success":
+                                source_sequence += 1
+                                raw_chars += len(item.content)
+                                source_candidates.append(item.model_copy(update={"source_id": f"S{source_sequence}"}))
+                            else:
+                                extracted_failures.append({"url": str(item.url), "error": item.error or "Extraction failed"})
+                        emit("web_extract", "tool_completed", LABELS["web_extract"], {
+                            "successful": sum(x.status == "success" for x in extracted.results),
+                            "failed": sum(x.status != "success" for x in extracted.results),
+                            "failed_sources": [{"url": str(x.url), "error": x.error} for x in extracted.results if x.status != "success"],
+                            "raw_extracted_content_chars": raw_chars, "round": round_number,
+                        })
+
+                    if "web_extract" not in selected_tools:
+                        sources_meta = [{"id": f"S{i}", "title": item.title, "url": str(item.url),
+                                         "author": None, "published_at": None}
+                                        for i, item in enumerate(discovery_results, 1)]
+                        evidence = "DISCOVERY-ONLY MODE. Search results are unverified leads. Do not state or imply that snippets verify page contents.\n\n" + "\n\n".join(
+                            f"[{i}] {item.title}\nURL: {item.url}\nUNVERIFIED SEARCH SNIPPET: {item.snippet}"
+                            for i, item in enumerate(discovery_results, 1))
+                        synthesis_call_start = len(usage["call_log"])
+                        emit("research_synthesis", "tool_started", LABELS["research_synthesis"], {"round": round_number})
+                        synthesis = await _synthesize(services, query, plan, evidence, sources_meta)
+                        synthesis_calls = usage["call_log"][synthesis_call_start:]
+                        emit("research_synthesis", "tool_completed", LABELS["research_synthesis"], {
+                            "round": round_number, "sufficient": synthesis.sufficient,
+                            "summary": synthesis.summary, "missing": synthesis.missing_evidence,
+                            "contradictions": synthesis.contradictions,
+                            "source_assessments": [x.model_dump() for x in synthesis.source_assessments],
+                            "gemini_logical_calls": len(synthesis_calls),
+                            "gemini_api_calls": sum(item.get("provider_attempts", 1) for item in synthesis_calls),
+                            "gemini_retry_count": sum(item.get("retry_count", 0) for item in synthesis_calls),
+                            "gemini_call_log": synthesis_calls,
+                        })
+                        break
+
+                    raw_sources = list(source_candidates)
+                    sources, clean_metrics = _clean_sources(source_candidates, services.settings.max_evidence_chars, query)
+                    sources = _rank_sources(sources, query)
+                    retained_ids = {s.source_id for s in sources}
+                    for item in raw_sources:
+                        if item.source_id not in retained_ids:
+                            rejected_sources.append({"source_id": item.source_id,
+                                "reason": "Content was too short, boilerplate-heavy, duplicated, or outside the evidence-size limit."})
+                    emit("web_extract", "tool_completed", LABELS["web_extract"], {
+                        "successful": len(source_candidates), "failed": len(extracted_failures),
+                        "sources_retained_before_quality_review": len(sources), "round": round_number,
+                        "cleaned_evidence_chars": clean_metrics["evidence_content_chars"],
+                        "raw_extracted_content_chars": raw_chars,
+                        "content_removed_percent": round(100 * max(0, 1 - clean_metrics["evidence_content_chars"] / max(1, raw_chars)), 1),
+                        "noise_paragraphs_removed": clean_metrics["noise_paragraphs_removed"],
+                        "duplicate_paragraphs_removed": clean_metrics["duplicate_paragraphs_removed"],
+                    })
+                    if not sources:
+                        break
+                    source_meta = [{"id": s.source_id, "title": s.title, "url": str(s.url),
+                                    "author": s.author, "published_at": s.published_at} for s in sources]
                     evidence = _source_evidence(sources)
-                emit("query_answer", "tool_started", LABELS["query_answer"])
-                source_meta = json.dumps(citation_registry)
-                answer = await generate_answer(
-                    services.gemini, query, plan.complexity,
-                    evidence or "No external evidence was retrieved.", source_meta,
-                )
-                source_registry = {source["id"]: source for source in citation_registry}
-                valid_ids = set(source_registry)
-                short_answer_source_ids = []
-                audit_assessments = []
-                claims_checked = claims_supported = 0
-                claims_removed = 0
-                is_discovery_only = "web_search" in selected_tools and "web_extract" not in selected_tools
-                if sources and not is_discovery_only:
-                    claims = [{"claim_id": "answer", "text": answer.short_answer}]
-                    claims.extend({"claim_id": f"finding_{index}", "text": finding.content}
-                                  for index, finding in enumerate(answer.key_findings, start=1))
-                    emit("query_citation_validation", "tool_started", LABELS["query_citation_validation"], {
-                        "claims": len(claims), "sources": len(sources),
+                    synthesis_call_start = len(usage["call_log"])
+                    emit("research_synthesis", "tool_started", LABELS["research_synthesis"], {
+                        "round": round_number, "sources": len(sources),
                     })
-                    try:
-                        audit = await validate_answer_claims(services.gemini, answer, evidence)
-                    except Exception:
-                        emit("query_citation_validation", "tool_failed", "Citation checks could not be completed", {
-                            "error": "The generated claims could not be verified against the retrieved sources.",
-                        })
-                        raise
-                    assessments = {item.claim_id: item for item in audit.assessments}
-                    claims_checked = len(claims)
-
-                    def verified_support(claim_id):
-                        assessment = assessments.get(claim_id)
-                        if assessment is None or not assessment.supported:
-                            return [], assessment.reason if assessment else "No citation audit was returned for this claim."
-                        ids = list(dict.fromkeys(assessment.source_ids))
-                        if not ids or any(source_id not in valid_ids for source_id in ids):
-                            return [], "The claim did not have valid supporting source IDs in the retrieved evidence."
-                        return ids, assessment.reason
-
-                    short_answer_source_ids, answer_audit_reason = verified_support("answer")
-                    if short_answer_source_ids:
-                        claims_supported += 1
-                    else:
-                        claims_removed += 1
-                        answer = answer.model_copy(update={
-                            "short_answer": "The retrieved sources do not sufficiently support a reliable answer."
-                        })
-
-                    verified_findings = []
-                    for index, finding in enumerate(answer.key_findings, start=1):
-                        finding_ids, reason = verified_support(f"finding_{index}")
-                        if finding_ids:
-                            claims_supported += 1
-                            verified_findings.append(finding.model_copy(update={"source_ids": finding_ids}))
-                        else:
-                            claims_removed += 1
-                        audit_assessments.append({
-                            "claim_id": f"finding_{index}",
-                            "supported": bool(finding_ids),
-                            "source_ids": finding_ids,
-                            "reason": reason[:240],
-                        })
-                    answer = answer.model_copy(update={"key_findings": verified_findings})
-                    audit_assessments.insert(0, {
-                        "claim_id": "answer",
-                        "supported": bool(short_answer_source_ids),
-                        "source_ids": short_answer_source_ids,
-                        "reason": answer_audit_reason[:240],
+                    synthesis = await _synthesize(services, query, plan, evidence, source_meta)
+                    synthesis_calls = usage["call_log"][synthesis_call_start:]
+                    assessments = {x.source_id: x for x in synthesis.source_assessments}
+                    kept_ids = {s.source_id for s in sources if assessments.get(s.source_id) and assessments[s.source_id].quality != "weak"}
+                    assessment_events = [{"source_id": s.source_id,
+                                          "quality": assessments[s.source_id].quality if s.source_id in assessments else "unassessed",
+                                          "decision": "kept" if s.source_id in kept_ids else "excluded",
+                                          "reason": (assessments[s.source_id].reason if s.source_id in assessments else "Missing assessment")[:240]}
+                                         for s in sources]
+                    for source in sources:
+                        assessment = assessments.get(source.source_id)
+                        if source.source_id not in kept_ids:
+                            rejected_sources.append({"source_id": source.source_id,
+                                "reason": assessment.reason if assessment else "No source assessment was returned."})
+                    source_candidates = [x for x in source_candidates if x.source_id in kept_ids]
+                    sources, clean_metrics = _clean_sources(source_candidates, services.settings.max_evidence_chars, query)
+                    sources = _rank_sources(sources, query)
+                    emit("research_synthesis", "tool_completed", LABELS["research_synthesis"], {
+                        "round": round_number, "sufficient": synthesis.sufficient,
+                        "summary": synthesis.summary, "missing": synthesis.missing_evidence,
+                        "contradictions": synthesis.contradictions, "source_assessments": assessment_events,
+                        "sources_kept": len(sources), "sources_rejected": len(rejected_sources),
+                        "gemini_logical_calls": len(synthesis_calls),
+                        "gemini_api_calls": sum(item.get("provider_attempts", 1) for item in synthesis_calls),
+                        "gemini_retry_count": sum(item.get("retry_count", 0) for item in synthesis_calls),
+                        "gemini_call_log": synthesis_calls,
                     })
-                    emit("query_citation_validation", "tool_completed", LABELS["query_citation_validation"], {
-                        "claims_checked": claims_checked,
-                        "claims_supported": claims_supported,
-                        "claims_removed": claims_removed,
-                        "assessments": audit_assessments,
-                    })
+                    can_retry = (not synthesis.sufficient and round_number == 1 and reserved_urls > 0
+                                 and bool(synthesis.refined_queries) and len(attempted_urls) < url_limit)
+                    if can_retry:
+                        queries = synthesis.refined_queries
+                        emit("research", "research_depth_changed", "Searching for targeted additional evidence", {
+                            "round": round_number + 1, "reason": synthesis.summary,
+                            "reserved_url_budget": url_limit - len(attempted_urls),
+                        })
+                        continue
+                    break
 
-                cited_ids = list(dict.fromkeys(
-                    short_answer_source_ids + [
-                        source_id for finding in answer.key_findings for source_id in finding.source_ids
-                    ]
-                ))
+                if "web_extract" in selected_tools and not sources:
+                    detail = ("; ".join(x["reason"] for x in rejected_sources) or
+                              "; ".join(x["error"] for x in extracted_failures) or "No usable extracted pages")
+                    emit("research", "research_failed", "Research could not retrieve usable web evidence", {
+                        "error": detail[:1000], "extracted_failures": extracted_failures,
+                        "rejected_sources": rejected_sources,
+                    })
+                    return
+                if synthesis is None or synthesis.answer is None:
+                    emit("research", "research_failed", "Research could not produce an evidence-backed answer", {
+                        "error": "No validated answer was returned from the available evidence.",
+                    })
+                    return
+
+                answer = synthesis.answer
+                source_registry = {str(item["id"]): item for item in source_meta}
+                assessment_map = {item.source_id: item for item in synthesis.source_assessments}
+                allowed_ids = {sid for sid, assessment in assessment_map.items() if assessment.quality != "weak"} if "web_extract" in selected_tools else set(source_registry)
+                short_ids = _valid_ids(answer.short_answer_source_ids, source_registry, allowed_ids)
+                findings = []
+                for finding in answer.key_findings:
+                    ids = _valid_ids(finding.source_ids, source_registry, allowed_ids)
+                    if finding.source_ids and not ids:
+                        continue
+                    if selected_tools and not ids:
+                        continue
+                    findings.append(finding.model_copy(update={"source_ids": ids}))
+                answer = answer.model_copy(update={"key_findings": findings})
+                answer = answer.model_copy(update={"short_answer_source_ids": short_ids})
+                answer, short_ids, audit_events, claims_removed, validation_method = await _validate_citations(
+                    services, selected_level, answer, sources, source_registry, allowed_ids, evidence, emit, usage)
+                answer = answer.model_copy(update={"short_answer_source_ids": short_ids})
+                cited_ids = list(dict.fromkeys(short_ids + [sid for f in answer.key_findings for sid in f.source_ids]))
                 limitations = list(answer.limitations)
-                if excluded_sources:
-                    limitations.append(
-                        f"{len(excluded_sources)} source(s) were excluded before synthesis because their extracted content was noisy, duplicated, too limited, or assessed as weak/unassessed."
-                    )
+                if synthesis.missing_evidence:
+                    limitations.extend(synthesis.missing_evidence)
+                if synthesis.contradictions:
+                    limitations.extend(synthesis.contradictions)
+                if not synthesis.sufficient:
+                    limitations.append("Available evidence remained incomplete after the bounded research budget.")
+                if rejected_sources:
+                    limitations.append(f"{len(rejected_sources)} source(s) were rejected during evidence quality review.")
                 if claims_removed:
-                    limitations.append(
-                        f"The citation audit removed {claims_removed} draft claim(s) that could not be fully supported by the retrieved sources."
-                    )
-                confidence = answer.confidence
-                if claims_removed:
-                    confidence = confidence.model_copy(update={
-                        "level": "low" if not short_answer_source_ids else ("medium" if confidence.level == "high" else confidence.level),
-                        "reason": confidence.reason + " The citation audit removed unsupported or unverified draft claims.",
-                    })
+                    limitations.append(f"Citation validation removed {claims_removed} unsupported claim(s).")
                 answer = answer.model_copy(update={
-                    "user_question": query,
-                    "research_depth": plan.complexity,
-                    "sources": [SourceReference.model_validate(source_registry[source_id]) for source_id in cited_ids],
-                    "limitations": limitations,
-                    "confidence": confidence,
+                    "user_question": query, "research_depth": plan.complexity,
+                    "sources": [SourceReference.model_validate(source_registry[sid]) for sid in cited_ids if sid in source_registry],
+                    "limitations": list(dict.fromkeys(limitations)),
                 })
-                emit("query_answer", "tool_completed", LABELS["query_answer"])
-                token_source = "estimated" if usage["calls_without_usage"] else "provider"
-                tokens = {
-                    "source": token_source,
-                    "calls": usage["calls"],
-                    "input_tokens": usage["input_tokens"] + usage["estimated_input_tokens"],
-                    "output_tokens": usage["output_tokens"] + usage["estimated_output_tokens"],
-                    "thoughts_tokens": usage["thoughts_tokens"],
-                    "total_tokens": usage["total_tokens"] + usage["estimated_total_tokens"],
-                }
+                removed_percent = round(100 * max(0, 1 - clean_metrics["evidence_content_chars"] / max(1, raw_chars)), 1)
                 metrics = {
-                    "duration_seconds": round(time.perf_counter() - started, 2),
-                    "gemini_calls": usage["calls"], "tokens": tokens,
-                    "urls_requested": url_limit if plan.requires_web_search else 0,
-                    "urls_attempted": len(attempted_urls),
-                    "sources_discovered": len(attempted_urls),
-                    "sources_used": len(sources), "sources_cited": len(answer.sources),
-                    "sources_excluded_quality": len(excluded_sources),
-                    "citation_claims_checked": claims_checked,
-                    "citation_claims_supported": claims_supported,
-                    "citation_claims_removed": claims_removed,
-                    "research_rounds": round_number if plan.requires_web_search else 0,
-                    **filter_metrics,
+                    "duration_seconds": round(time.perf_counter() - started, 2), "gemini_calls": usage["calls"],
+                    "gemini_call_log": usage["call_log"],
+                    "tokens": {"source": "estimated" if usage["calls_without_usage"] else "provider",
+                        "calls": usage["calls"], "input_tokens": usage["input_tokens"] + usage["estimated_input_tokens"],
+                        "output_tokens": usage["output_tokens"] + usage["estimated_output_tokens"],
+                        "thoughts_tokens": usage["thoughts_tokens"],
+                        "total_tokens": usage["total_tokens"] + usage["estimated_total_tokens"]},
+                    "urls_requested": url_limit, "urls_attempted": len(attempted_urls), "sources_discovered": len(attempted_urls),
+                    "sources_retained": len(sources), "sources_rejected": len(rejected_sources) + len(extracted_failures),
+                    "sources_used": len(sources),
+                    "sources_cited": len(answer.sources), "research_rounds": round_number,
+                    "raw_extracted_content_chars": raw_chars, "cleaned_evidence_chars": clean_metrics["evidence_content_chars"],
+                    "content_removed_percent": removed_percent, "citation_validation_method": validation_method,
+                    "citation_claims_checked": len(audit_events), "citation_claims_removed": claims_removed,
+                    "extraction_failures": extracted_failures, "rejected_source_details": rejected_sources,
                 }
-                log.info("research completed request_id=%s depth=%s urls=%s sources=%s rounds=%s tokens=%s duration_seconds=%.2f",
-                         request_id, plan.complexity, len(attempted_urls), len(sources),
-                         metrics["research_rounds"], tokens["total_tokens"], metrics["duration_seconds"])
-                emit("research", "research_completed", "Research complete", {
-                    "answer": answer.model_dump(mode="json"),
-                    "markdown": answer_to_markdown(answer, metrics, short_answer_source_ids), "metrics": metrics,
-                })
+                await _emit_completion(answer, short_ids, sources, rejected_sources, metrics, usage, selected_level, round_number, started, emit)
             except asyncio.CancelledError:
                 raise
-            except Exception:
+            except Exception as exc:
                 log.exception("research failed request_id=%s", request_id)
                 emit("research", "research_failed", "Research could not be completed", {
-                    "error": "The research service was unavailable or returned invalid data.",
+                    "error": type(exc).__name__, "detail": str(exc)[:400],
                 })
             finally:
                 queue.put_nowait(None)
+
     task = asyncio.create_task(workflow())
     beat = asyncio.create_task(heartbeat())
     try:
@@ -518,3 +474,104 @@ async def run_research(query: str, services, resource_level: str = "high") -> As
             task.cancel()
         log.info("research finished request_id=%s cancelled=%s", request_id, disconnected)
 
+
+async def _synthesize(services, query, plan, evidence, sources):
+    from .llm import synthesize_research
+    return await synthesize_research(services.gemini, query, plan.complexity, evidence,
+                                     json.dumps(sources, ensure_ascii=False))
+
+
+def _rank_sources(sources, query):
+    terms = _terms(query)
+    return sorted(sources, key=lambda source: (
+        len(terms & _terms(source.title)) * 3 + len(terms & _terms(source.content)),
+        len(source.content)), reverse=True)
+
+
+def _valid_ids(ids, registry, allowed):
+    return list(dict.fromkeys(str(sid) for sid in ids if str(sid) in registry and str(sid) in allowed))
+
+
+async def _validate_citations(services, resource_level, answer, sources, registry, allowed, evidence, emit, usage):
+    short_ids = _valid_ids(answer.short_answer_source_ids, registry, allowed)
+    removed = 0
+    events = []
+    method = "local_id_and_metadata"
+    if resource_level == "max" and sources:
+        call_start = len(usage["call_log"])
+        emit("query_citation_validation", "tool_started", LABELS["query_citation_validation"], {
+            "claims": 1 + len(answer.key_findings), "sources": len(sources), "validation_method": "independent_model"})
+        audit = await validate_answer_claims(services.gemini, answer, _source_evidence(sources))
+        audit_calls = usage["call_log"][call_start:]
+        by_claim = {x.claim_id: x for x in audit.assessments}
+        short = by_claim.get("answer")
+        short_ids = _valid_ids(short.source_ids if short and short.supported else [], registry, allowed)
+        if not short_ids:
+            removed += 1
+            answer = answer.model_copy(update={"short_answer": "The retrieved sources do not sufficiently support a reliable answer."})
+        findings = []
+        for i, finding in enumerate(answer.key_findings, 1):
+            assessment = by_claim.get(f"finding_{i}")
+            ids = _valid_ids(assessment.source_ids if assessment and assessment.supported else [], registry, allowed)
+            if ids:
+                findings.append(finding.model_copy(update={"source_ids": ids}))
+            else:
+                removed += 1
+            events.append({"claim_id": f"finding_{i}", "supported": bool(ids), "source_ids": ids,
+                           "reason": assessment.reason[:240] if assessment else "No audit result"})
+        answer = answer.model_copy(update={"key_findings": findings})
+        answer = answer.model_copy(update={"short_answer_source_ids": short_ids})
+        events.insert(0, {"claim_id": "answer", "supported": bool(short_ids), "source_ids": short_ids,
+                          "reason": short.reason[:240] if short else "No audit result"})
+        method = "independent_model_claim_audit"
+        emit("query_citation_validation", "tool_completed", LABELS["query_citation_validation"], {
+            "claims_checked": len(events), "claims_removed": removed, "assessments": events,
+            "validation_method": method, "gemini_logical_calls": len(audit_calls),
+            "gemini_api_calls": sum(item.get("provider_attempts", 1) for item in audit_calls),
+            "gemini_call_log": audit_calls})
+    else:
+        short_ids = _valid_ids(answer.short_answer_source_ids, registry, allowed)
+        if registry and not short_ids:
+            answer = answer.model_copy(update={"short_answer": "The retrieved material did not provide a cited basis for a reliable summary."})
+            removed += 1
+        events.append({"claim_id": "answer", "source_ids": short_ids,
+                       "metadata_valid": bool(short_ids) if registry else True})
+        findings = []
+        for finding in answer.key_findings:
+            ids = _valid_ids(finding.source_ids, registry, allowed)
+            if registry and not ids:
+                removed += 1
+                continue
+            findings.append(finding.model_copy(update={"source_ids": ids}))
+            events.append({"claim": finding.title, "source_ids": ids, "metadata_valid": all(sid in registry for sid in ids)})
+        answer = answer.model_copy(update={"key_findings": findings})
+        answer = answer.model_copy(update={"short_answer_source_ids": short_ids})
+    return answer, short_ids, events, removed, method
+
+
+async def _emit_completion(answer, short_ids, sources, rejected_sources, metrics, usage, resource_level, rounds, started, emit):
+    if not metrics:
+        metrics = {
+            "gemini_call_log": usage["call_log"], "gemini_calls": usage["calls"],
+            "duration_seconds": round(time.perf_counter() - started, 2), "resource_level": resource_level,
+            "citation_validation_method": "not_applicable_direct_answer", "research_rounds": 0,
+            "tokens": {"source": "estimated" if usage["calls_without_usage"] else "provider",
+                "calls": usage["calls"], "input_tokens": usage["input_tokens"] + usage["estimated_input_tokens"],
+                "output_tokens": usage["output_tokens"] + usage["estimated_output_tokens"],
+                "thoughts_tokens": usage["thoughts_tokens"],
+                "total_tokens": usage["total_tokens"] + usage["estimated_total_tokens"]},
+            "sources_discovered": 0, "sources_retained": 0, "sources_rejected": 0, "sources_cited": 0,
+        }
+    metrics["gemini_call_log"] = usage["call_log"]
+    metrics["gemini_calls"] = usage["calls"]
+    metrics["duration_seconds"] = round(time.perf_counter() - started, 2)
+    metrics["resource_level"] = resource_level
+    metrics.setdefault("sources_used", metrics.get("sources_retained", 0))
+    tokens = metrics.get("tokens")
+    log.info("research completed request_id=%s resource_level=%s sources=%s rejected=%s rounds=%s gemini_calls=%s tokens=%s duration_seconds=%.2f",
+             usage["call_log"][0]["request_id"] if usage["call_log"] else "unknown", resource_level,
+             len(sources), len(rejected_sources), rounds, usage["calls"], tokens, time.perf_counter() - started)
+    emit("research", "research_completed", "Research complete", {
+        "answer": answer.model_dump(mode="json"),
+        "markdown": answer_to_markdown(answer, metrics, short_ids), "metrics": metrics,
+    })

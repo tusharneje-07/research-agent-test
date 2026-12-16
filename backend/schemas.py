@@ -47,6 +47,7 @@ class QueryPlan(BaseModel):
     url_count: int = Field(default=5, ge=1, le=30)
     research_plan: list[str] = []
     search_queries: list[str] = []
+    answer: "FinalAnswer | None" = None
 
     @model_validator(mode="before")
     @classmethod
@@ -78,6 +79,10 @@ class QueryPlan(BaseModel):
             raise ValueError("requires_web_search must match whether web_search is selected")
         if "web_extract" in selected and "web_search" not in selected:
             raise ValueError("web_extract requires web_search to discover URLs")
+        if not selected and self.answer is None:
+            raise ValueError("A direct-answer plan must include its structured answer")
+        if selected and self.answer is not None:
+            raise ValueError("Research plans must not include a premature answer")
         return self
 
 
@@ -85,27 +90,6 @@ class SourceAssessment(BaseModel):
     source_id: str = Field(pattern=r"^S[1-9][0-9]*$", max_length=16)
     quality: Literal["strong", "usable", "weak"]
     reason: str = Field(min_length=5, max_length=320)
-
-
-class EvidenceEvaluation(BaseModel):
-    sufficient: bool
-    summary: str
-    source_assessments: list[SourceAssessment] = Field(min_length=1, max_length=30)
-    missing_evidence: list[str] = []
-    refined_queries: list[str] = Field(default_factory=list, max_length=5)
-    contradictions: list[str] = []
-
-    @field_validator("refined_queries")
-    @classmethod
-    def normalize_refined_queries(cls, values):
-        return list(dict.fromkeys(query.strip()[:300] for query in values if query.strip()))
-
-    @model_validator(mode="after")
-    def unique_source_assessments(self):
-        source_ids = [assessment.source_id for assessment in self.source_assessments]
-        if len(source_ids) != len(set(source_ids)):
-            raise ValueError("Each source may be assessed only once")
-        return self
 
 
 class ClaimSupport(BaseModel):
@@ -149,12 +133,35 @@ class FinalAnswer(BaseModel):
     user_question: str
     research_depth: Depth
     short_answer: str
+    short_answer_source_ids: list[str] = Field(default_factory=list, max_length=30)
     key_findings: list[Finding] = Field(default_factory=list, max_length=30)
     sources: list[SourceReference] = []
     confidence: Confidence
     limitations: list[str] = []
     assumptions: list[str] = []
     suggested_next_steps: list[str] = []
+
+
+class ResearchSynthesis(BaseModel):
+    sufficient: bool
+    summary: str = ""
+    source_assessments: list[SourceAssessment] = Field(default_factory=list, max_length=30)
+    missing_evidence: list[str] = []
+    refined_queries: list[str] = Field(default_factory=list, max_length=5)
+    contradictions: list[str] = []
+    answer: FinalAnswer | None = None
+
+    @field_validator("refined_queries")
+    @classmethod
+    def normalize_refined_queries(cls, values):
+        return list(dict.fromkeys(query.strip()[:300] for query in values if query.strip()))
+
+    @model_validator(mode="after")
+    def unique_assessments(self):
+        ids = [assessment.source_id for assessment in self.source_assessments]
+        if len(ids) != len(set(ids)):
+            raise ValueError("Each source may be assessed only once")
+        return self
 
 
 class SSEEvent(BaseModel):

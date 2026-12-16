@@ -18,7 +18,7 @@ import './index.css';
 
 type EventItem = { request_id: string; sequence: number; tool_name: string; status: string; message: string; data: Record<string, any> };
 type ResourceLevel = 'low' | 'high' | 'max';
-const labels: Record<string, string> = { research: 'research', query_research_planning: 'Analyzing your question', web_search: 'Searching the web', web_extract: 'Reading websites', query_evidence_evaluation: 'Evaluating sources', query_citation_validation: 'Checking citations', query_answer: 'Generating answer' };
+const labels: Record<string, string> = { research: 'research', query_analysis: 'Understanding your question', web_search: 'Searching the web', web_extract: 'Reading websites', research_synthesis: 'Assessing evidence and writing answer', query_citation_validation: 'Checking citations' };
 const prompts = ['Compare open source vector databases', 'What is the latest stable Python version?', 'Research memory for AI support agents', 'Explain an API with examples'];
 
 function textFromMessage(message: ThreadMessage | undefined) {
@@ -162,8 +162,8 @@ function ResourceLevelPicker({ value, onChange }: { value: ResourceLevel; onChan
   const pickerRef = useRef<HTMLDivElement>(null);
   const options: { value: ResourceLevel; name: string; count: number }[] = [
     { value: 'low', name: 'Low', count: 4 },
-    { value: 'high', name: 'High', count: 8 },
-    { value: 'max', name: 'Max', count: 12 },
+    { value: 'high', name: 'Medium', count: 8 },
+    { value: 'max', name: 'High', count: 12 },
   ];
   const selected = options.find((option) => option.value === value) || options[1];
 
@@ -185,14 +185,14 @@ function ResourceLevelPicker({ value, onChange }: { value: ResourceLevel; onChan
 
   return <div className="depth-picker" ref={pickerRef}>
     <button type="button" className="depth-trigger" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
-      <span className="depth-trigger-label">Research depth</span>
-      <span className="depth-trigger-value">{selected.name} · {selected.count} resources</span>
+      <span className="depth-trigger-label">Research resources</span>
+      <span className="depth-trigger-value">{selected.name} · {selected.count} pages max</span>
       <ChevronDown size={14} className={open ? 'depth-trigger-icon is-open' : 'depth-trigger-icon'} aria-hidden="true" />
     </button>
-    {open && <div className="depth-menu" role="listbox" aria-label="Research depth">
+    {open && <div className="depth-menu" role="listbox" aria-label="Research resources">
       {options.map((option) => <button key={option.value} type="button" role="option" aria-selected={value === option.value} className="depth-option" onClick={() => { onChange(option.value); setOpen(false); }}>
         <span className="depth-option-name">{option.name}</span>
-        <span className="depth-option-count">{option.count} resources</span>
+        <span className="depth-option-count">{option.count} pages max</span>
         {value === option.value && <Check size={15} className="depth-option-check" aria-hidden="true" />}
       </button>)}
     </div>}
