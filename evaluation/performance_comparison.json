@@ -1,46 +1,112 @@
 {
-  "status": "PENDING_OPTIMIZED_RUN",
-  "baseline_source": "baseline_test_results.json",
-  "comparison_rule": "Compare measured post-optimization executions only; do not infer improvements from the call-count targets.",
-  "normal_path_targets": {
-    "direct_answer": 1,
-    "search_only": 2,
-    "low_research": 2,
-    "medium_research": 2,
-    "high_research_with_independent_audit": 3
-  },
-  "measured_cases": [],
-  "baseline_t04_resource_levels": {
-    "low": {
-      "request_id": "a5ca1471-5ec4-4891-88ea-4f200ad351e2",
-      "status": "PASS",
-      "latency_seconds": 31.679,
-      "gemini_calls": 4,
-      "tokens": 15265,
-      "sources_used": 3,
-      "sources_cited": 3,
-      "citation_claims_supported": 4
+  "status": "MEASURED",
+  "generated_at": "2026-12-16T11:03:24.186685+00:00",
+  "baseline_file": "baseline_test_results.json",
+  "optimized_file": "test_results.json",
+  "notes": [
+    "Single live run per case; latency is not statistically stable.",
+    "Independent citation checks use fetched page text and lexical overlap, not semantic entailment.",
+    "Resource pages are maximum budgets; the workflow reserves one quarter for a possible follow-up search."
+  ],
+  "t04_levels": [
+    {
+      "display_level": "low",
+      "api_resource_level": "low",
+      "baseline": {
+        "test_id": "T04-low",
+        "status": "PASS",
+        "latency_seconds": 31.679,
+        "gemini_api_calls": 4,
+        "tokens": 15265,
+        "sources_used": 3,
+        "sources_cited": 3,
+        "audit_supported": 4,
+        "audit_checked": 4
+      },
+      "optimized": {
+        "test_id": "T04-low",
+        "status": "PASS",
+        "request_id": "c0ef0602-ea8c-45f8-b869-fda7dcf92dbd",
+        "latency_seconds": 12.416,
+        "gemini_api_calls": 2,
+        "tokens": 8401,
+        "sources_used": 3,
+        "sources_cited": 3,
+        "independent_lexical_checks_supported": 4,
+        "independent_lexical_checks_total": 4,
+        "citation_validation_method": "local_id_and_metadata"
+      },
+      "change_percent": {
+        "latency": -60.8,
+        "tokens": -45.0,
+        "calls": -50.0
+      }
     },
-    "medium": {
-      "request_id": "8112ceb8-926a-418c-9c9c-33ac469eb938",
-      "status": "PASS",
-      "latency_seconds": 33.02,
-      "gemini_calls": 4,
-      "tokens": 41106,
-      "sources_used": 7,
-      "sources_cited": 6,
-      "citation_claims_supported": 5
+    {
+      "display_level": "medium",
+      "api_resource_level": "high",
+      "baseline": {
+        "test_id": "T04-high",
+        "status": "PASS",
+        "latency_seconds": 33.02,
+        "gemini_api_calls": 4,
+        "tokens": 41106,
+        "sources_used": 7,
+        "sources_cited": 6,
+        "audit_supported": 5,
+        "audit_checked": 5
+      },
+      "optimized": {
+        "test_id": "T04-high",
+        "status": "PASS",
+        "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+        "latency_seconds": 46.061,
+        "gemini_api_calls": 2,
+        "tokens": 11476,
+        "sources_used": 6,
+        "sources_cited": 3,
+        "independent_lexical_checks_supported": 5,
+        "independent_lexical_checks_total": 5,
+        "citation_validation_method": "local_id_and_metadata"
+      },
+      "change_percent": {
+        "latency": 39.5,
+        "tokens": -72.1,
+        "calls": -50.0
+      }
     },
-    "high": {
-      "request_id": "cf31d773-2a98-4ed6-88c4-edfc63c0f391",
-      "status": "PASS",
-      "latency_seconds": 63.755,
-      "gemini_calls": 4,
-      "tokens": 42696,
-      "sources_used": 11,
-      "sources_cited": 8,
-      "citation_claims_supported": 5
+    {
+      "display_level": "high",
+      "api_resource_level": "max",
+      "baseline": {
+        "test_id": "T04-max",
+        "status": "PASS",
+        "latency_seconds": 63.755,
+        "gemini_api_calls": 4,
+        "tokens": 42696,
+        "sources_used": 11,
+        "sources_cited": 8,
+        "audit_supported": 5,
+        "audit_checked": 5
+      },
+      "optimized": {
+        "test_id": "T04-max",
+        "status": "PASS",
+        "request_id": "0aa2b51a-b086-4858-bf43-4b5e4b076060",
+        "latency_seconds": 34.116,
+        "gemini_api_calls": 3,
+        "tokens": 21679,
+        "sources_used": 7,
+        "sources_cited": 2,
+        "independent_lexical_checks_supported": 4,
+        "independent_lexical_checks_total": 4,
+        "citation_validation_method": "independent_model_claim_audit"
+      },
+      "change_percent": {
+        "latency": -46.5,
+        "tokens": -49.2,
+        "calls": -25.0
+      }
     }
-  },
-  "optimized_t04_resource_levels": null
+  ]
 }

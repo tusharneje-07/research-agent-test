@@ -1,5 +1,2514 @@
-{
-  "status": "NOT_RUN",
-  "reason": "No optimized endpoint responses were generated. See baseline_sample_outputs.json for actual pre-optimization outputs.",
-  "samples": []
-}
+[
+  {
+    "test_id": "T02",
+    "question": "What is the latest stable Python version?",
+    "request_id": "6aa4066e-9a85-4b6d-8ace-77d308a6b450",
+    "model": "unknown",
+    "resource_level": "high",
+    "started_at": "2026-12-16T10:57:03.993101+00:00",
+    "expected_research_depth": "Web search and extraction with current, reliable citations.",
+    "expected_behavior": "Web search and extraction with current, reliable citations.",
+    "status": "FAIL",
+    "errors": [],
+    "retry_count": 0,
+    "sse_events": [
+      {
+        "event": "research_started",
+        "data": {
+          "request_id": "6aa4066e-9a85-4b6d-8ace-77d308a6b450",
+          "sequence": 1,
+          "tool_name": "research",
+          "status": "research_started",
+          "message": "Research started",
+          "data": {}
+        }
+      },
+      {
+        "event": "tool_started",
+        "data": {
+          "request_id": "6aa4066e-9a85-4b6d-8ace-77d308a6b450",
+          "sequence": 2,
+          "tool_name": "query_analysis",
+          "status": "tool_started",
+          "message": "Understanding your question",
+          "data": {}
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "6aa4066e-9a85-4b6d-8ace-77d308a6b450",
+          "sequence": 3,
+          "tool_name": "query_analysis",
+          "status": "tool_completed",
+          "message": "Understanding your question",
+          "data": {
+            "depth": "basic",
+            "resource_level": "Medium",
+            "resource_level_api": "high",
+            "url_count": 8,
+            "selected_tools": [],
+            "plan": [],
+            "queries": [],
+            "direct_answer": true,
+            "initial_url_budget": 8,
+            "reserved_url_budget": 0,
+            "gemini_logical_calls": 1,
+            "gemini_api_calls": 2,
+            "gemini_retry_count": 1,
+            "gemini_call_log": [
+              {
+                "request_id": "6aa4066e-9a85-4b6d-8ace-77d308a6b450",
+                "purpose": "query_analysis",
+                "model": "gemini-3.1-flash-lite",
+                "attempt": 1,
+                "retry_count": 1,
+                "provider_attempts": 2,
+                "started_at": "2026-12-16T10:57:03.998809+00:00",
+                "tokens": {
+                  "input": 1321,
+                  "output": 299,
+                  "thoughts": 0,
+                  "total": 1620,
+                  "source": "provider"
+                },
+                "duration_seconds": 5.756,
+                "finished_at": "2026-12-16T10:57:09.754937+00:00"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "research_completed",
+        "data": {
+          "request_id": "6aa4066e-9a85-4b6d-8ace-77d308a6b450",
+          "sequence": 4,
+          "tool_name": "research",
+          "status": "research_completed",
+          "message": "Research complete",
+          "data": {
+            "answer": {
+              "user_question": "What is the latest stable Python version?",
+              "research_depth": "basic",
+              "short_answer": "As of early 2025, the latest stable release series of Python is 3.13, with 3.13.2 being the most recent maintenance release.",
+              "short_answer_source_ids": [],
+              "key_findings": [],
+              "sources": [],
+              "confidence": {
+                "level": "high",
+                "reason": "Python release cycles are well-documented and follow a predictable schedule managed by the Python Software Foundation."
+              },
+              "limitations": [
+                "Python releases occur frequently; this information may become outdated shortly after the current date."
+              ],
+              "assumptions": [
+                "The user is interested in the CPython implementation, which is the standard reference implementation."
+              ],
+              "suggested_next_steps": [
+                "Check the official Python website (python.org) for the most current download and release notes."
+              ]
+            },
+            "markdown": "# As of early 2025, the latest stable release series of Python is 3.13, with 3.13.2 being the most recent maintenance release.\n\n_Research depth: basic · Confidence: high_\n\n## Confidence\nPython release cycles are well-documented and follow a predictable schedule managed by the Python Software Foundation.\n\n## Notes\n\n- Python releases occur frequently; this information may become outdated shortly after the current date.\n- The user is interested in the CPython implementation, which is the standard reference implementation.\n\n## Suggested next steps\n\n- Check the official Python website (python.org) for the most current download and release notes.\n\n---\n\n_Evidence pages analyzed: 0 · cited sources: 0._\n\n_Gemini tokens: 1,620 total (1,321 input, 299 output) across 2 calls._\n\n_Gemini call breakdown: query_analysis 1 (retries 1)._\n\n_Citation validation: not_applicable_direct_answer._\n",
+            "metrics": {
+              "gemini_call_log": [
+                {
+                  "request_id": "6aa4066e-9a85-4b6d-8ace-77d308a6b450",
+                  "purpose": "query_analysis",
+                  "model": "gemini-3.1-flash-lite",
+                  "attempt": 1,
+                  "retry_count": 1,
+                  "provider_attempts": 2,
+                  "started_at": "2026-12-16T10:57:03.998809+00:00",
+                  "tokens": {
+                    "input": 1321,
+                    "output": 299,
+                    "thoughts": 0,
+                    "total": 1620,
+                    "source": "provider"
+                  },
+                  "duration_seconds": 5.756,
+                  "finished_at": "2026-12-16T10:57:09.754937+00:00"
+                }
+              ],
+              "gemini_calls": 2,
+              "duration_seconds": 5.76,
+              "resource_level": "high",
+              "citation_validation_method": "not_applicable_direct_answer",
+              "research_rounds": 0,
+              "tokens": {
+                "source": "provider",
+                "calls": 2,
+                "input_tokens": 1321,
+                "output_tokens": 299,
+                "thoughts_tokens": 0,
+                "total_tokens": 1620
+              },
+              "sources_discovered": 0,
+              "sources_retained": 0,
+              "sources_rejected": 0,
+              "sources_cited": 0,
+              "sources_used": 0
+            }
+          }
+        }
+      }
+    ],
+    "http_status": 200,
+    "actual_research_depth": "basic",
+    "selected_tools": [],
+    "research_plan": [],
+    "search_queries": [],
+    "discovered_urls": [],
+    "extraction_results": [],
+    "source_assessments": [],
+    "rejected_sources": [],
+    "citation_validation": [],
+    "unsupported_claims_removed": 0,
+    "final_answer": {
+      "user_question": "What is the latest stable Python version?",
+      "research_depth": "basic",
+      "short_answer": "As of early 2025, the latest stable release series of Python is 3.13, with 3.13.2 being the most recent maintenance release.",
+      "short_answer_source_ids": [],
+      "key_findings": [],
+      "sources": [],
+      "confidence": {
+        "level": "high",
+        "reason": "Python release cycles are well-documented and follow a predictable schedule managed by the Python Software Foundation."
+      },
+      "limitations": [
+        "Python releases occur frequently; this information may become outdated shortly after the current date."
+      ],
+      "assumptions": [
+        "The user is interested in the CPython implementation, which is the standard reference implementation."
+      ],
+      "suggested_next_steps": [
+        "Check the official Python website (python.org) for the most current download and release notes."
+      ]
+    },
+    "markdown": "# As of early 2025, the latest stable release series of Python is 3.13, with 3.13.2 being the most recent maintenance release.\n\n_Research depth: basic · Confidence: high_\n\n## Confidence\nPython release cycles are well-documented and follow a predictable schedule managed by the Python Software Foundation.\n\n## Notes\n\n- Python releases occur frequently; this information may become outdated shortly after the current date.\n- The user is interested in the CPython implementation, which is the standard reference implementation.\n\n## Suggested next steps\n\n- Check the official Python website (python.org) for the most current download and release notes.\n\n---\n\n_Evidence pages analyzed: 0 · cited sources: 0._\n\n_Gemini tokens: 1,620 total (1,321 input, 299 output) across 2 calls._\n\n_Gemini call breakdown: query_analysis 1 (retries 1)._\n\n_Citation validation: not_applicable_direct_answer._\n",
+    "metrics": {
+      "gemini_call_log": [
+        {
+          "request_id": "6aa4066e-9a85-4b6d-8ace-77d308a6b450",
+          "purpose": "query_analysis",
+          "model": "gemini-3.1-flash-lite",
+          "attempt": 1,
+          "retry_count": 1,
+          "provider_attempts": 2,
+          "started_at": "2026-12-16T10:57:03.998809+00:00",
+          "tokens": {
+            "input": 1321,
+            "output": 299,
+            "thoughts": 0,
+            "total": 1620,
+            "source": "provider"
+          },
+          "duration_seconds": 5.756,
+          "finished_at": "2026-12-16T10:57:09.754937+00:00"
+        }
+      ],
+      "gemini_calls": 2,
+      "duration_seconds": 5.76,
+      "resource_level": "high",
+      "citation_validation_method": "not_applicable_direct_answer",
+      "research_rounds": 0,
+      "tokens": {
+        "source": "provider",
+        "calls": 2,
+        "input_tokens": 1321,
+        "output_tokens": 299,
+        "thoughts_tokens": 0,
+        "total_tokens": 1620
+      },
+      "sources_discovered": 0,
+      "sources_retained": 0,
+      "sources_rejected": 0,
+      "sources_cited": 0,
+      "sources_used": 0
+    },
+    "confidence": {
+      "level": "high",
+      "reason": "Python release cycles are well-documented and follow a predictable schedule managed by the Python Software Foundation."
+    },
+    "actual_behavior": "completed",
+    "independent_citation_checks": [],
+    "total_response_seconds": 5.763,
+    "finished_at": "2026-12-16T10:57:09.755757+00:00"
+  },
+  {
+    "test_id": "T05",
+    "question": "Research the pros and cons of using multi-agent architecture for customer support automation.",
+    "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+    "model": "unknown",
+    "resource_level": "high",
+    "started_at": "2026-12-16T10:57:45.435108+00:00",
+    "expected_research_depth": "Detailed research, evidence evaluation, and citation validation.",
+    "expected_behavior": "Detailed research, evidence evaluation, and citation validation.",
+    "status": "PASS",
+    "errors": [],
+    "retry_count": 0,
+    "sse_events": [
+      {
+        "event": "research_started",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 1,
+          "tool_name": "research",
+          "status": "research_started",
+          "message": "Research started",
+          "data": {}
+        }
+      },
+      {
+        "event": "tool_started",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 2,
+          "tool_name": "query_analysis",
+          "status": "tool_started",
+          "message": "Understanding your question",
+          "data": {}
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 3,
+          "tool_name": "query_analysis",
+          "status": "tool_completed",
+          "message": "Understanding your question",
+          "data": {
+            "depth": "moderate",
+            "resource_level": "Medium",
+            "resource_level_api": "high",
+            "url_count": 8,
+            "selected_tools": [
+              "web_search",
+              "web_extract"
+            ],
+            "plan": [
+              "Search for industry reports and technical articles discussing multi-agent architecture in customer service.",
+              "Extract key benefits such as scalability, specialization, and modularity.",
+              "Extract key challenges such as orchestration complexity, latency, and debugging difficulties.",
+              "Synthesize findings into a balanced overview of pros and cons."
+            ],
+            "queries": [
+              "pros and cons of multi-agent architecture for customer support automation",
+              "benefits and challenges of multi-agent systems in AI customer service",
+              "multi-agent vs single-agent architecture for customer support",
+              "technical challenges of implementing multi-agent AI for support"
+            ],
+            "direct_answer": false,
+            "initial_url_budget": 6,
+            "reserved_url_budget": 2,
+            "gemini_logical_calls": 1,
+            "gemini_api_calls": 1,
+            "gemini_retry_count": 0,
+            "gemini_call_log": [
+              {
+                "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+                "purpose": "query_analysis",
+                "model": "gemini-3.1-flash-lite",
+                "attempt": 1,
+                "retry_count": 0,
+                "provider_attempts": 1,
+                "started_at": "2026-12-16T10:57:45.440451+00:00",
+                "tokens": {
+                  "input": 1329,
+                  "output": 250,
+                  "thoughts": 0,
+                  "total": 1579,
+                  "source": "provider"
+                },
+                "duration_seconds": 2.031,
+                "finished_at": "2026-12-16T10:57:47.471873+00:00"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "tool_started",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 4,
+          "tool_name": "web_search",
+          "status": "tool_started",
+          "message": "Searching the web",
+          "data": {
+            "queries": [
+              "pros and cons of multi-agent architecture for customer support automation",
+              "benefits and challenges of multi-agent systems in AI customer service",
+              "multi-agent vs single-agent architecture for customer support",
+              "technical challenges of implementing multi-agent AI for support"
+            ],
+            "round": 1,
+            "target_urls": 6
+          }
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 5,
+          "tool_name": "web_search",
+          "status": "tool_completed",
+          "message": "Searching the web",
+          "data": {
+            "count": 3,
+            "selected": 3,
+            "selected_urls": [
+              "https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/",
+              "https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
+              "https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/"
+            ],
+            "target_urls": 6,
+            "engine": [
+              "auto"
+            ],
+            "errors": [
+              "auto: DDGSException; yahoo: DDGSException; brave: DDGSException; startpage: DDGSException; mojeek: DDGSException; duckduckgo: DDGSException",
+              "auto: DDGSException; yahoo: DDGSException; brave: DDGSException; startpage: DDGSException; mojeek: DDGSException; duckduckgo: DDGSException",
+              "auto: DDGSException; yahoo: DDGSException; brave: DDGSException; startpage: DDGSException; mojeek: DDGSException; duckduckgo: DDGSException"
+            ],
+            "round": 1
+          }
+        }
+      },
+      {
+        "event": "tool_started",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 6,
+          "tool_name": "web_extract",
+          "status": "tool_started",
+          "message": "Reading websites",
+          "data": {
+            "count": 3,
+            "urls": [
+              "https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/",
+              "https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
+              "https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/"
+            ],
+            "round": 1
+          }
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 7,
+          "tool_name": "web_extract",
+          "status": "tool_completed",
+          "message": "Reading websites",
+          "data": {
+            "successful": 3,
+            "failed": 0,
+            "failed_sources": [],
+            "raw_extracted_content_chars": 36000,
+            "round": 1
+          }
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 8,
+          "tool_name": "web_extract",
+          "status": "tool_completed",
+          "message": "Reading websites",
+          "data": {
+            "successful": 3,
+            "failed": 0,
+            "sources_retained_before_quality_review": 3,
+            "round": 1,
+            "cleaned_evidence_chars": 34573,
+            "raw_extracted_content_chars": 36000,
+            "content_removed_percent": 4.0,
+            "noise_paragraphs_removed": 60,
+            "duplicate_paragraphs_removed": 4
+          }
+        }
+      },
+      {
+        "event": "tool_started",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 9,
+          "tool_name": "research_synthesis",
+          "status": "tool_started",
+          "message": "Assessing evidence and writing answer",
+          "data": {
+            "round": 1,
+            "sources": 3
+          }
+        }
+      },
+      {
+        "event": "heartbeat",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 10,
+          "tool_name": "research",
+          "status": "heartbeat",
+          "message": "Research is still running",
+          "data": {}
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 11,
+          "tool_name": "research_synthesis",
+          "status": "tool_completed",
+          "message": "Assessing evidence and writing answer",
+          "data": {
+            "round": 1,
+            "sufficient": true,
+            "summary": "The research evaluates the trade-offs between single-agent and multi-agent architectures for customer support. Single-agent systems are preferred for well-defined, simple tasks due to their simplicity, lower cost, and predictability. Multi-agent systems are superior for complex, multi-step workflows requiring specialization, parallel processing, and modularity, though they introduce higher latency, increased token consumption, and greater coordination complexity.",
+            "missing": [],
+            "contradictions": [],
+            "source_assessments": [
+              {
+                "source_id": "S1",
+                "quality": "strong",
+                "decision": "kept",
+                "reason": "Provides a comprehensive comparison of architectures, including performance metrics, cost implications, and specific industry use cases."
+              },
+              {
+                "source_id": "S2",
+                "quality": "strong",
+                "decision": "kept",
+                "reason": "Offers detailed, structured guidance on the design trade-offs and coordination paradigms for both architectures in a professional context."
+              },
+              {
+                "source_id": "S3",
+                "quality": "strong",
+                "decision": "kept",
+                "reason": "Explains the technical implementation of ReAct patterns and provides a practical example of a multi-agent RAG system."
+              }
+            ],
+            "sources_kept": 3,
+            "sources_rejected": 0,
+            "gemini_logical_calls": 1,
+            "gemini_api_calls": 1,
+            "gemini_retry_count": 0,
+            "gemini_call_log": [
+              {
+                "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+                "purpose": "evidence_evaluation_and_answer",
+                "model": "gemini-3.1-flash-lite",
+                "attempt": 1,
+                "retry_count": 0,
+                "provider_attempts": 1,
+                "started_at": "2026-12-16T10:57:57.410642+00:00",
+                "tokens": {
+                  "input": 8180,
+                  "output": 1232,
+                  "thoughts": 0,
+                  "total": 9412,
+                  "source": "provider"
+                },
+                "duration_seconds": 8.461,
+                "finished_at": "2026-12-16T10:58:05.871164+00:00"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "research_completed",
+        "data": {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "sequence": 12,
+          "tool_name": "research",
+          "status": "research_completed",
+          "message": "Research complete",
+          "data": {
+            "answer": {
+              "user_question": "Research the pros and cons of using multi-agent architecture for customer support automation.",
+              "research_depth": "moderate",
+              "short_answer": "Multi-agent architectures for customer support offer enhanced modularity, specialization, and the ability to handle complex, multi-step workflows that exceed the capacity of a single agent. However, they come with significant trade-offs, including higher computational costs (often 15x more tokens), increased latency due to coordination overhead, and greater complexity in debugging and state management.",
+              "short_answer_source_ids": [
+                "S1",
+                "S2",
+                "S3"
+              ],
+              "key_findings": [
+                {
+                  "title": "Pros of Multi-Agent Architecture",
+                  "content": "Enables task parallelization, allows for specialized agents (e.g., retriever, writer, verifier), improves robustness through redundancy, and handles complex workflows that require multi-step reasoning or diverse toolsets.",
+                  "source_ids": [
+                    "S1",
+                    "S2",
+                    "S3"
+                  ]
+                },
+                {
+                  "title": "Cons of Multi-Agent Architecture",
+                  "content": "Higher resource consumption (token usage), increased latency from inter-agent communication, complex orchestration requirements, and difficulty in debugging due to distributed responsibilities.",
+                  "source_ids": [
+                    "S1",
+                    "S2",
+                    "S3"
+                  ]
+                },
+                {
+                  "title": "When to use Single-Agent vs. Multi-Agent",
+                  "content": "Single-agent systems are ideal for well-scoped, predictable tasks where simplicity and low cost are priorities. Multi-agent systems are recommended when tasks require more than 3-5 distinct functions, cross-domain expertise, or complex verification steps.",
+                  "source_ids": [
+                    "S1",
+                    "S2"
+                  ]
+                }
+              ],
+              "sources": [
+                {
+                  "id": "S1",
+                  "title": "Single vs. Multi-Agent Architecture: The 2026 Guide | Innervation AI",
+                  "url": "https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/",
+                  "author": "Tyler Kolody",
+                  "published_at": "2026-02-11"
+                },
+                {
+                  "id": "S2",
+                  "title": "Single-agent and multi-agent architectures - Dynamics 365",
+                  "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
+                  "author": null,
+                  "published_at": "2025-09-09"
+                },
+                {
+                  "id": "S3",
+                  "title": "Single Agent vs Multi-Agent: When to Build a Multi-Agent System",
+                  "url": "https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/",
+                  "author": "Ayoola Olafenwa",
+                  "published_at": "2026-05-04"
+                }
+              ],
+              "confidence": {
+                "level": "high",
+                "reason": "The sources provide consistent, high-quality technical analysis of the trade-offs between the two architectures, supported by industry-standard design patterns."
+              },
+              "limitations": [
+                "Performance metrics (e.g., 15x token usage) are specific to the cited studies and may vary based on implementation details and LLM choice."
+              ],
+              "assumptions": [
+                "The user is interested in the architectural trade-offs for enterprise-grade customer support automation."
+              ],
+              "suggested_next_steps": [
+                "Evaluate specific orchestration frameworks (e.g., LangGraph, AutoGen) to determine the best fit for the required complexity level."
+              ]
+            },
+            "markdown": "# Multi-agent architectures for customer support offer enhanced modularity, specialization, and the ability to handle complex, multi-step workflows that exceed the capacity of a single agent. However, they come with significant trade-offs, including higher computational costs (often 15x more tokens), increased latency due to coordination overhead, and greater complexity in debugging and state management. [S1](https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/) [S2](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design) [S3](https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/)\n\n_Research depth: moderate · Confidence: high_\n\n## Key findings\n\n### Pros of Multi-Agent Architecture\nEnables task parallelization, allows for specialized agents (e.g., retriever, writer, verifier), improves robustness through redundancy, and handles complex workflows that require multi-step reasoning or diverse toolsets. [S1](https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/) [S2](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design) [S3](https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/)\n\n### Cons of Multi-Agent Architecture\nHigher resource consumption (token usage), increased latency from inter-agent communication, complex orchestration requirements, and difficulty in debugging due to distributed responsibilities. [S1](https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/) [S2](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design) [S3](https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/)\n\n### When to use Single-Agent vs. Multi-Agent\nSingle-agent systems are ideal for well-scoped, predictable tasks where simplicity and low cost are priorities. Multi-agent systems are recommended when tasks require more than 3-5 distinct functions, cross-domain expertise, or complex verification steps. [S1](https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/) [S2](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design)\n\n## Confidence\nThe sources provide consistent, high-quality technical analysis of the trade-offs between the two architectures, supported by industry-standard design patterns.\n\n## Sources\n\n- [S1] [Single vs. Multi-Agent Architecture: The 2026 Guide | Innervation AI](https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/)\n- [S2] [Single-agent and multi-agent architectures - Dynamics 365](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design)\n- [S3] [Single Agent vs Multi-Agent: When to Build a Multi-Agent System](https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/)\n\n## Notes\n\n- Performance metrics (e.g., 15x token usage) are specific to the cited studies and may vary based on implementation details and LLM choice.\n- The user is interested in the architectural trade-offs for enterprise-grade customer support automation.\n\n## Suggested next steps\n\n- Evaluate specific orchestration frameworks (e.g., LangGraph, AutoGen) to determine the best fit for the required complexity level.\n\n---\n\n_Evidence pages analyzed: 3 · cited sources: 3._\n\n_Gemini tokens: 10,991 total (9,509 input, 1,482 output) across 2 calls._\n\n_Gemini call breakdown: query_analysis 1; evidence_evaluation_and_answer 1._\n\n_Citation validation: local_id_and_metadata._\n",
+            "metrics": {
+              "duration_seconds": 20.45,
+              "gemini_calls": 2,
+              "gemini_call_log": [
+                {
+                  "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+                  "purpose": "query_analysis",
+                  "model": "gemini-3.1-flash-lite",
+                  "attempt": 1,
+                  "retry_count": 0,
+                  "provider_attempts": 1,
+                  "started_at": "2026-12-16T10:57:45.440451+00:00",
+                  "tokens": {
+                    "input": 1329,
+                    "output": 250,
+                    "thoughts": 0,
+                    "total": 1579,
+                    "source": "provider"
+                  },
+                  "duration_seconds": 2.031,
+                  "finished_at": "2026-12-16T10:57:47.471873+00:00"
+                },
+                {
+                  "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+                  "purpose": "evidence_evaluation_and_answer",
+                  "model": "gemini-3.1-flash-lite",
+                  "attempt": 1,
+                  "retry_count": 0,
+                  "provider_attempts": 1,
+                  "started_at": "2026-12-16T10:57:57.410642+00:00",
+                  "tokens": {
+                    "input": 8180,
+                    "output": 1232,
+                    "thoughts": 0,
+                    "total": 9412,
+                    "source": "provider"
+                  },
+                  "duration_seconds": 8.461,
+                  "finished_at": "2026-12-16T10:58:05.871164+00:00"
+                }
+              ],
+              "tokens": {
+                "source": "provider",
+                "calls": 2,
+                "input_tokens": 9509,
+                "output_tokens": 1482,
+                "thoughts_tokens": 0,
+                "total_tokens": 10991
+              },
+              "urls_requested": 8,
+              "urls_attempted": 3,
+              "sources_discovered": 3,
+              "sources_retained": 3,
+              "sources_rejected": 0,
+              "sources_used": 3,
+              "sources_cited": 3,
+              "research_rounds": 1,
+              "raw_extracted_content_chars": 36000,
+              "cleaned_evidence_chars": 34573,
+              "content_removed_percent": 4.0,
+              "citation_validation_method": "local_id_and_metadata",
+              "citation_claims_checked": 4,
+              "citation_claims_removed": 0,
+              "extraction_failures": [],
+              "rejected_source_details": [],
+              "resource_level": "high"
+            }
+          }
+        }
+      }
+    ],
+    "http_status": 200,
+    "actual_research_depth": "moderate",
+    "selected_tools": [
+      "web_search",
+      "web_extract"
+    ],
+    "research_plan": [
+      "Search for industry reports and technical articles discussing multi-agent architecture in customer service.",
+      "Extract key benefits such as scalability, specialization, and modularity.",
+      "Extract key challenges such as orchestration complexity, latency, and debugging difficulties.",
+      "Synthesize findings into a balanced overview of pros and cons."
+    ],
+    "search_queries": [
+      "pros and cons of multi-agent architecture for customer support automation",
+      "benefits and challenges of multi-agent systems in AI customer service",
+      "multi-agent vs single-agent architecture for customer support",
+      "technical challenges of implementing multi-agent AI for support",
+      "pros and cons of multi-agent architecture for customer support automation",
+      "benefits and challenges of multi-agent systems in AI customer service",
+      "multi-agent vs single-agent architecture for customer support",
+      "technical challenges of implementing multi-agent AI for support"
+    ],
+    "discovered_urls": [
+      "https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/",
+      "https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
+      "https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/"
+    ],
+    "extraction_results": [],
+    "source_assessments": [
+      {
+        "round": 1,
+        "sufficient": true,
+        "summary": "The research evaluates the trade-offs between single-agent and multi-agent architectures for customer support. Single-agent systems are preferred for well-defined, simple tasks due to their simplicity, lower cost, and predictability. Multi-agent systems are superior for complex, multi-step workflows requiring specialization, parallel processing, and modularity, though they introduce higher latency, increased token consumption, and greater coordination complexity.",
+        "missing": [],
+        "contradictions": [],
+        "source_assessments": [
+          {
+            "source_id": "S1",
+            "quality": "strong",
+            "decision": "kept",
+            "reason": "Provides a comprehensive comparison of architectures, including performance metrics, cost implications, and specific industry use cases."
+          },
+          {
+            "source_id": "S2",
+            "quality": "strong",
+            "decision": "kept",
+            "reason": "Offers detailed, structured guidance on the design trade-offs and coordination paradigms for both architectures in a professional context."
+          },
+          {
+            "source_id": "S3",
+            "quality": "strong",
+            "decision": "kept",
+            "reason": "Explains the technical implementation of ReAct patterns and provides a practical example of a multi-agent RAG system."
+          }
+        ],
+        "sources_kept": 3,
+        "sources_rejected": 0,
+        "gemini_logical_calls": 1,
+        "gemini_api_calls": 1,
+        "gemini_retry_count": 0,
+        "gemini_call_log": [
+          {
+            "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+            "purpose": "evidence_evaluation_and_answer",
+            "model": "gemini-3.1-flash-lite",
+            "attempt": 1,
+            "retry_count": 0,
+            "provider_attempts": 1,
+            "started_at": "2026-12-16T10:57:57.410642+00:00",
+            "tokens": {
+              "input": 8180,
+              "output": 1232,
+              "thoughts": 0,
+              "total": 9412,
+              "source": "provider"
+            },
+            "duration_seconds": 8.461,
+            "finished_at": "2026-12-16T10:58:05.871164+00:00"
+          }
+        ]
+      }
+    ],
+    "rejected_sources": [],
+    "citation_validation": [],
+    "unsupported_claims_removed": 0,
+    "final_answer": {
+      "user_question": "Research the pros and cons of using multi-agent architecture for customer support automation.",
+      "research_depth": "moderate",
+      "short_answer": "Multi-agent architectures for customer support offer enhanced modularity, specialization, and the ability to handle complex, multi-step workflows that exceed the capacity of a single agent. However, they come with significant trade-offs, including higher computational costs (often 15x more tokens), increased latency due to coordination overhead, and greater complexity in debugging and state management.",
+      "short_answer_source_ids": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "key_findings": [
+        {
+          "title": "Pros of Multi-Agent Architecture",
+          "content": "Enables task parallelization, allows for specialized agents (e.g., retriever, writer, verifier), improves robustness through redundancy, and handles complex workflows that require multi-step reasoning or diverse toolsets.",
+          "source_ids": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "title": "Cons of Multi-Agent Architecture",
+          "content": "Higher resource consumption (token usage), increased latency from inter-agent communication, complex orchestration requirements, and difficulty in debugging due to distributed responsibilities.",
+          "source_ids": [
+            "S1",
+            "S2",
+            "S3"
+          ]
+        },
+        {
+          "title": "When to use Single-Agent vs. Multi-Agent",
+          "content": "Single-agent systems are ideal for well-scoped, predictable tasks where simplicity and low cost are priorities. Multi-agent systems are recommended when tasks require more than 3-5 distinct functions, cross-domain expertise, or complex verification steps.",
+          "source_ids": [
+            "S1",
+            "S2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Single vs. Multi-Agent Architecture: The 2026 Guide | Innervation AI",
+          "url": "https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/",
+          "author": "Tyler Kolody",
+          "published_at": "2026-02-11"
+        },
+        {
+          "id": "S2",
+          "title": "Single-agent and multi-agent architectures - Dynamics 365",
+          "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
+          "author": null,
+          "published_at": "2025-09-09"
+        },
+        {
+          "id": "S3",
+          "title": "Single Agent vs Multi-Agent: When to Build a Multi-Agent System",
+          "url": "https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/",
+          "author": "Ayoola Olafenwa",
+          "published_at": "2026-05-04"
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The sources provide consistent, high-quality technical analysis of the trade-offs between the two architectures, supported by industry-standard design patterns."
+      },
+      "limitations": [
+        "Performance metrics (e.g., 15x token usage) are specific to the cited studies and may vary based on implementation details and LLM choice."
+      ],
+      "assumptions": [
+        "The user is interested in the architectural trade-offs for enterprise-grade customer support automation."
+      ],
+      "suggested_next_steps": [
+        "Evaluate specific orchestration frameworks (e.g., LangGraph, AutoGen) to determine the best fit for the required complexity level."
+      ]
+    },
+    "markdown": "# Multi-agent architectures for customer support offer enhanced modularity, specialization, and the ability to handle complex, multi-step workflows that exceed the capacity of a single agent. However, they come with significant trade-offs, including higher computational costs (often 15x more tokens), increased latency due to coordination overhead, and greater complexity in debugging and state management. [S1](https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/) [S2](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design) [S3](https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/)\n\n_Research depth: moderate · Confidence: high_\n\n## Key findings\n\n### Pros of Multi-Agent Architecture\nEnables task parallelization, allows for specialized agents (e.g., retriever, writer, verifier), improves robustness through redundancy, and handles complex workflows that require multi-step reasoning or diverse toolsets. [S1](https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/) [S2](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design) [S3](https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/)\n\n### Cons of Multi-Agent Architecture\nHigher resource consumption (token usage), increased latency from inter-agent communication, complex orchestration requirements, and difficulty in debugging due to distributed responsibilities. [S1](https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/) [S2](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design) [S3](https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/)\n\n### When to use Single-Agent vs. Multi-Agent\nSingle-agent systems are ideal for well-scoped, predictable tasks where simplicity and low cost are priorities. Multi-agent systems are recommended when tasks require more than 3-5 distinct functions, cross-domain expertise, or complex verification steps. [S1](https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/) [S2](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design)\n\n## Confidence\nThe sources provide consistent, high-quality technical analysis of the trade-offs between the two architectures, supported by industry-standard design patterns.\n\n## Sources\n\n- [S1] [Single vs. Multi-Agent Architecture: The 2026 Guide | Innervation AI](https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/)\n- [S2] [Single-agent and multi-agent architectures - Dynamics 365](https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design)\n- [S3] [Single Agent vs Multi-Agent: When to Build a Multi-Agent System](https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/)\n\n## Notes\n\n- Performance metrics (e.g., 15x token usage) are specific to the cited studies and may vary based on implementation details and LLM choice.\n- The user is interested in the architectural trade-offs for enterprise-grade customer support automation.\n\n## Suggested next steps\n\n- Evaluate specific orchestration frameworks (e.g., LangGraph, AutoGen) to determine the best fit for the required complexity level.\n\n---\n\n_Evidence pages analyzed: 3 · cited sources: 3._\n\n_Gemini tokens: 10,991 total (9,509 input, 1,482 output) across 2 calls._\n\n_Gemini call breakdown: query_analysis 1; evidence_evaluation_and_answer 1._\n\n_Citation validation: local_id_and_metadata._\n",
+    "metrics": {
+      "duration_seconds": 20.45,
+      "gemini_calls": 2,
+      "gemini_call_log": [
+        {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "purpose": "query_analysis",
+          "model": "gemini-3.1-flash-lite",
+          "attempt": 1,
+          "retry_count": 0,
+          "provider_attempts": 1,
+          "started_at": "2026-12-16T10:57:45.440451+00:00",
+          "tokens": {
+            "input": 1329,
+            "output": 250,
+            "thoughts": 0,
+            "total": 1579,
+            "source": "provider"
+          },
+          "duration_seconds": 2.031,
+          "finished_at": "2026-12-16T10:57:47.471873+00:00"
+        },
+        {
+          "request_id": "e2483cc4-4542-4f27-a2af-a7786ada1202",
+          "purpose": "evidence_evaluation_and_answer",
+          "model": "gemini-3.1-flash-lite",
+          "attempt": 1,
+          "retry_count": 0,
+          "provider_attempts": 1,
+          "started_at": "2026-12-16T10:57:57.410642+00:00",
+          "tokens": {
+            "input": 8180,
+            "output": 1232,
+            "thoughts": 0,
+            "total": 9412,
+            "source": "provider"
+          },
+          "duration_seconds": 8.461,
+          "finished_at": "2026-12-16T10:58:05.871164+00:00"
+        }
+      ],
+      "tokens": {
+        "source": "provider",
+        "calls": 2,
+        "input_tokens": 9509,
+        "output_tokens": 1482,
+        "thoughts_tokens": 0,
+        "total_tokens": 10991
+      },
+      "urls_requested": 8,
+      "urls_attempted": 3,
+      "sources_discovered": 3,
+      "sources_retained": 3,
+      "sources_rejected": 0,
+      "sources_used": 3,
+      "sources_cited": 3,
+      "research_rounds": 1,
+      "raw_extracted_content_chars": 36000,
+      "cleaned_evidence_chars": 34573,
+      "content_removed_percent": 4.0,
+      "citation_validation_method": "local_id_and_metadata",
+      "citation_claims_checked": 4,
+      "citation_claims_removed": 0,
+      "extraction_failures": [],
+      "rejected_source_details": [],
+      "resource_level": "high"
+    },
+    "confidence": {
+      "level": "high",
+      "reason": "The sources provide consistent, high-quality technical analysis of the trade-offs between the two architectures, supported by industry-standard design patterns."
+    },
+    "actual_behavior": "completed",
+    "independent_citation_checks": [
+      {
+        "claim_id": "short_answer",
+        "claim": "Multi-agent architectures for customer support offer enhanced modularity, specialization, and the ability to handle complex, multi-step workflows that exceed the capacity of a single agent. However, they come with significant trade-offs, including higher computational costs (often 15x more tokens), increased latency due to coordination overhead, and greater complexity in debugging and state management.",
+        "source_checks": [
+          {
+            "source_id": "S1",
+            "url": "https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/",
+            "http_status": 200,
+            "retrieved_chars": 25236,
+            "claim_terms": 46,
+            "overlap_terms": [
+              "ability",
+              "agent",
+              "and",
+              "architectures",
+              "capacity",
+              "complex",
+              "complexity",
+              "computational",
+              "coordination",
+              "costs",
+              "customer",
+              "debugging",
+              "due",
+              "for",
+              "greater",
+              "handle",
+              "higher",
+              "latency",
+              "management",
+              "more",
+              "multi",
+              "offer",
+              "often",
+              "overhead",
+              "significant",
+              "single",
+              "specialization",
+              "state",
+              "step",
+              "support",
+              "that",
+              "the",
+              "they",
+              "tokens",
+              "trade",
+              "with",
+              "workflows"
+            ],
+            "overlap_ratio": 0.804,
+            "supported": true,
+            "evidence_excerpt": "Should your AI solution rely on a single reasoning entity, or on a coordinated team of specialized agents? The answer depends on your system’s complexity, your cost constraints, and how far you expect it to scale.\nRecent benchmarks show multi-agent systems achieve 23% higher accuracy on reasoning tasks compared to single-agent counterparts[5]. At the same time, single-agent solutions handle roughly 80% of common use cases well, and they cost a fraction of what multi-agent deployments require[5][6]. The tradeoff is real: multi-agent systems consume approximately 15× more tokens than single-agent interactions[6], and coordination overhead can degrade sequential reasoning performance by 39–70%[10].\nWhat follows covers both architectures in detail: the design decisions that matter in production, and the failure modes that most comparison articles skip.\nUnderstanding Single-Agent and Multi-Agent Architectures\nThe choice between centralizing intelligence in one agent or distributing it across many shapes the entire development trajectory of an AI system. It determines complexity, cost structure, failure behavior, and ceiling for capability.\nWhat is a single-agent system?\nA single-agent system combines all reasoning, memory, and tool execution into one AI entity. It operates autonomously within a defined environment to achieve specific goals[1], adapting its approach as conditions change without relying on coordination with other agents[2]. These systems go well beyond basic chatbots. Where chatbots depend on human input at every step, single-agent systems maintain their own decision loops and require minimal human oversight[2].\nSingle agents perform well on focused tasks: analyzing large datasets, running software test suites, or resolving customer service tickets with contex"
+          },
+          {
+            "source_id": "S2",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
+            "http_status": 200,
+            "retrieved_chars": 15012,
+            "claim_terms": 46,
+            "overlap_terms": [
+              "agent",
+              "and",
+              "architectures",
+              "come",
+              "complex",
+              "complexity",
+              "computational",
+              "coordination",
+              "customer",
+              "debugging",
+              "for",
+              "greater",
+              "handle",
+              "higher",
+              "including",
+              "increased",
+              "latency",
+              "management",
+              "modularity",
+              "more",
+              "multi",
+              "offer",
+              "offs",
+              "often",
+              "overhead",
+              "significant",
+              "single",
+              "specialization",
+              "support",
+              "that",
+              "the",
+              "they",
+              "tokens",
+              "trade",
+              "with",
+              "workflows"
+            ],
+            "overlap_ratio": 0.783,
+            "supported": true,
+            "evidence_excerpt": "Note\nAccess to this page requires authorization. You can try signing in or changing directories.\nAccess to this page requires authorization. You can try changing directories.\nWhen you design intelligent systems, consider where your system fits on the spectrum between single-agent and multi-agent systems. Software systems often start as single-agent systems and can evolve into multi-agent systems. This evolution affects scalability, maintainability, adaptability, performance, and user experience. This article gives practical guidance for developers, showing how to approach system design and growth, including the strengths and limitations of each architecture. For multi-agent architectures, this article looks at two key coordination paradigms: domain-based agentic workflows and LLM-driven agent orchestrator workflows. It highlights their trade-offs and ideal use cases, and uses real-world examples to illustrate these decisions. The article uses the term agent for agentic capabilities that you build with Microsoft Copilot Studio or similar. The term doesn't apply to human customer service representatives.\nWhat is single-agent architecture?\nA single-agent architecture is an intelligent system with one entity that perceives its environment, makes decisions, reasons, and acts to achieve its goals. The agent uses logic, knowledge, and actions to meet its objectives.\nUse single-agent architecture when you want to work around issues such as the following list:\nSingle-task domains\nUse when the problem scope is well defined, narrow, and manageable by one entity.\nCentralized control\nChoose when centralized reasoning and decision making are better, like in environments where coordination and communication between entities add unnecessary complexity.\nSingle context\nUse when all conte"
+          },
+          {
+            "source_id": "S3",
+            "url": "https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/",
+            "http_status": 200,
+            "retrieved_chars": 15395,
+            "claim_terms": 46,
+            "overlap_terms": [
+              "agent",
+              "and",
+              "architectures",
+              "complex",
+              "complexity",
+              "coordination",
+              "customer",
+              "due",
+              "for",
+              "handle",
+              "however",
+              "latency",
+              "more",
+              "multi",
+              "often",
+              "single",
+              "step",
+              "support",
+              "that",
+              "the",
+              "they",
+              "with",
+              "workflows"
+            ],
+            "overlap_ratio": 0.5,
+            "supported": true,
+            "evidence_excerpt": "Single Agent vs Multi-Agent: When to Build a Multi-Agent System\nA practical guide to understanding AI agent design, ReAct workflows, and when to scale from a single agent to a multi-agent system.\nAI Agents\nWhen building an AI agent, the design choice matters. A single agent may be enough for straightforward tasks, while more complex workflows may need multiple specialised agents working together, with each one responsible for a specific part of the process, such as retrieval, writing, verification, coding, testing or review.\nThis post explains the core components of AI agent design, the ReAct approach, the difference between single-agent and multi-agent architectures, and how to choose the right design depending on the task. It also includes a walkthrough of how a practical Multi-Agent RAG system works and how it was built.\nAI agents have become popular because modern LLMs are now highly capable at tasks like coding, writing, reasoning, and solving problems across different fields. This has reduced the need to train custom models and shifted more attention toward building practical applications around existing LLMs. Tools like Codex, Claude Code, Cursor and Windsurf are already helping software engineers work faster, while businesses use agents for customer support, automation and other real-world tasks.\nAn AI agent is an application that uses an LLM to reason, plan and use tools to perform tasks, allowing the model to interact with its environment in a practical and useful way.\nComponents of an AI Agent\nSome of the major components of most AI agents are the LLM, tools, and memory.\nLLM: This is the brain of the AI agent. It is the large language model that enables the agent to reason, plan, and decide how to solve a given task.\nTools: These are helpers, usually in the f"
+          }
+        ],
+        "independently_supported": true
+      },
+      {
+        "claim_id": "finding_1",
+        "claim": "Enables task parallelization, allows for specialized agents (e.g., retriever, writer, verifier), improves robustness through redundancy, and handles complex workflows that require multi-step reasoning or diverse toolsets.",
+        "source_checks": [
+          {
+            "source_id": "S1",
+            "url": "https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/",
+            "http_status": 200,
+            "retrieved_chars": 25236,
+            "claim_terms": 25,
+            "overlap_terms": [
+              "agents",
+              "and",
+              "complex",
+              "diverse",
+              "for",
+              "handles",
+              "multi",
+              "reasoning",
+              "require",
+              "specialized",
+              "step",
+              "task",
+              "that",
+              "through",
+              "workflows"
+            ],
+            "overlap_ratio": 0.6,
+            "supported": true,
+            "evidence_excerpt": "Should your AI solution rely on a single reasoning entity, or on a coordinated team of specialized agents? The answer depends on your system’s complexity, your cost constraints, and how far you expect it to scale.\nRecent benchmarks show multi-agent systems achieve 23% higher accuracy on reasoning tasks compared to single-agent counterparts[5]. At the same time, single-agent solutions handle roughly 80% of common use cases well, and they cost a fraction of what multi-agent deployments require[5][6]. The tradeoff is real: multi-agent systems consume approximately 15× more tokens than single-agent interactions[6], and coordination overhead can degrade sequential reasoning performance by 39–70%[10].\nWhat follows covers both architectures in detail: the design decisions that matter in production, and the failure modes that most comparison articles skip.\nUnderstanding Single-Agent and Multi-Agent Architectures\nThe choice between centralizing intelligence in one agent or distributing it across many shapes the entire development trajectory of an AI system. It determines complexity, cost structure, failure behavior, and ceiling for capability.\nWhat is a single-agent system?\nA single-agent system combines all reasoning, memory, and tool execution into one AI entity. It operates autonomously within a defined environment to achieve specific goals[1], adapting its approach as conditions change without relying on coordination with other agents[2]. These systems go well beyond basic chatbots. Where chatbots depend on human input at every step, single-agent systems maintain their own decision loops and require minimal human oversight[2].\nSingle agents perform well on focused tasks: analyzing large datasets, running software test suites, or resolving customer service tickets with contex"
+          },
+          {
+            "source_id": "S2",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
+            "http_status": 200,
+            "retrieved_chars": 15012,
+            "claim_terms": 25,
+            "overlap_terms": [
+              "agents",
+              "and",
+              "complex",
+              "for",
+              "handles",
+              "improves",
+              "multi",
+              "reasoning",
+              "redundancy",
+              "robustness",
+              "specialized",
+              "task",
+              "that",
+              "through",
+              "workflows"
+            ],
+            "overlap_ratio": 0.6,
+            "supported": true,
+            "evidence_excerpt": "Note\nAccess to this page requires authorization. You can try signing in or changing directories.\nAccess to this page requires authorization. You can try changing directories.\nWhen you design intelligent systems, consider where your system fits on the spectrum between single-agent and multi-agent systems. Software systems often start as single-agent systems and can evolve into multi-agent systems. This evolution affects scalability, maintainability, adaptability, performance, and user experience. This article gives practical guidance for developers, showing how to approach system design and growth, including the strengths and limitations of each architecture. For multi-agent architectures, this article looks at two key coordination paradigms: domain-based agentic workflows and LLM-driven agent orchestrator workflows. It highlights their trade-offs and ideal use cases, and uses real-world examples to illustrate these decisions. The article uses the term agent for agentic capabilities that you build with Microsoft Copilot Studio or similar. The term doesn't apply to human customer service representatives.\nWhat is single-agent architecture?\nA single-agent architecture is an intelligent system with one entity that perceives its environment, makes decisions, reasons, and acts to achieve its goals. The agent uses logic, knowledge, and actions to meet its objectives.\nUse single-agent architecture when you want to work around issues such as the following list:\nSingle-task domains\nUse when the problem scope is well defined, narrow, and manageable by one entity.\nCentralized control\nChoose when centralized reasoning and decision making are better, like in environments where coordination and communication between entities add unnecessary complexity.\nSingle context\nUse when all conte"
+          },
+          {
+            "source_id": "S3",
+            "url": "https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/",
+            "http_status": 200,
+            "retrieved_chars": 15395,
+            "claim_terms": 25,
+            "overlap_terms": [
+              "agents",
+              "allows",
+              "and",
+              "complex",
+              "enables",
+              "for",
+              "handles",
+              "multi",
+              "reasoning",
+              "require",
+              "retriever",
+              "specialized",
+              "step",
+              "task",
+              "that",
+              "through",
+              "verifier",
+              "workflows",
+              "writer"
+            ],
+            "overlap_ratio": 0.76,
+            "supported": true,
+            "evidence_excerpt": "Single Agent vs Multi-Agent: When to Build a Multi-Agent System\nA practical guide to understanding AI agent design, ReAct workflows, and when to scale from a single agent to a multi-agent system.\nAI Agents\nWhen building an AI agent, the design choice matters. A single agent may be enough for straightforward tasks, while more complex workflows may need multiple specialised agents working together, with each one responsible for a specific part of the process, such as retrieval, writing, verification, coding, testing or review.\nThis post explains the core components of AI agent design, the ReAct approach, the difference between single-agent and multi-agent architectures, and how to choose the right design depending on the task. It also includes a walkthrough of how a practical Multi-Agent RAG system works and how it was built.\nAI agents have become popular because modern LLMs are now highly capable at tasks like coding, writing, reasoning, and solving problems across different fields. This has reduced the need to train custom models and shifted more attention toward building practical applications around existing LLMs. Tools like Codex, Claude Code, Cursor and Windsurf are already helping software engineers work faster, while businesses use agents for customer support, automation and other real-world tasks.\nAn AI agent is an application that uses an LLM to reason, plan and use tools to perform tasks, allowing the model to interact with its environment in a practical and useful way.\nComponents of an AI Agent\nSome of the major components of most AI agents are the LLM, tools, and memory.\nLLM: This is the brain of the AI agent. It is the large language model that enables the agent to reason, plan, and decide how to solve a given task.\nTools: These are helpers, usually in the f"
+          }
+        ],
+        "independently_supported": true
+      },
+      {
+        "claim_id": "finding_2",
+        "claim": "Higher resource consumption (token usage), increased latency from inter-agent communication, complex orchestration requirements, and difficulty in debugging due to distributed responsibilities.",
+        "source_checks": [
+          {
+            "source_id": "S1",
+            "url": "https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/",
+            "http_status": 200,
+            "retrieved_chars": 25236,
+            "claim_terms": 20,
+            "overlap_terms": [
+              "agent",
+              "and",
+              "communication",
+              "complex",
+              "consumption",
+              "debugging",
+              "difficulty",
+              "distributed",
+              "due",
+              "from",
+              "higher",
+              "inter",
+              "latency",
+              "orchestration",
+              "requirements",
+              "resource",
+              "token",
+              "usage"
+            ],
+            "overlap_ratio": 0.9,
+            "supported": true,
+            "evidence_excerpt": "Should your AI solution rely on a single reasoning entity, or on a coordinated team of specialized agents? The answer depends on your system’s complexity, your cost constraints, and how far you expect it to scale.\nRecent benchmarks show multi-agent systems achieve 23% higher accuracy on reasoning tasks compared to single-agent counterparts[5]. At the same time, single-agent solutions handle roughly 80% of common use cases well, and they cost a fraction of what multi-agent deployments require[5][6]. The tradeoff is real: multi-agent systems consume approximately 15× more tokens than single-agent interactions[6], and coordination overhead can degrade sequential reasoning performance by 39–70%[10].\nWhat follows covers both architectures in detail: the design decisions that matter in production, and the failure modes that most comparison articles skip.\nUnderstanding Single-Agent and Multi-Agent Architectures\nThe choice between centralizing intelligence in one agent or distributing it across many shapes the entire development trajectory of an AI system. It determines complexity, cost structure, failure behavior, and ceiling for capability.\nWhat is a single-agent system?\nA single-agent system combines all reasoning, memory, and tool execution into one AI entity. It operates autonomously within a defined environment to achieve specific goals[1], adapting its approach as conditions change without relying on coordination with other agents[2]. These systems go well beyond basic chatbots. Where chatbots depend on human input at every step, single-agent systems maintain their own decision loops and require minimal human oversight[2].\nSingle agents perform well on focused tasks: analyzing large datasets, running software test suites, or resolving customer service tickets with contex"
+          },
+          {
+            "source_id": "S2",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
+            "http_status": 200,
+            "retrieved_chars": 15012,
+            "claim_terms": 20,
+            "overlap_terms": [
+              "agent",
+              "and",
+              "communication",
+              "complex",
+              "consumption",
+              "debugging",
+              "difficulty",
+              "distributed",
+              "from",
+              "higher",
+              "increased",
+              "inter",
+              "latency",
+              "orchestration",
+              "requirements",
+              "resource",
+              "responsibilities"
+            ],
+            "overlap_ratio": 0.85,
+            "supported": true,
+            "evidence_excerpt": "Note\nAccess to this page requires authorization. You can try signing in or changing directories.\nAccess to this page requires authorization. You can try changing directories.\nWhen you design intelligent systems, consider where your system fits on the spectrum between single-agent and multi-agent systems. Software systems often start as single-agent systems and can evolve into multi-agent systems. This evolution affects scalability, maintainability, adaptability, performance, and user experience. This article gives practical guidance for developers, showing how to approach system design and growth, including the strengths and limitations of each architecture. For multi-agent architectures, this article looks at two key coordination paradigms: domain-based agentic workflows and LLM-driven agent orchestrator workflows. It highlights their trade-offs and ideal use cases, and uses real-world examples to illustrate these decisions. The article uses the term agent for agentic capabilities that you build with Microsoft Copilot Studio or similar. The term doesn't apply to human customer service representatives.\nWhat is single-agent architecture?\nA single-agent architecture is an intelligent system with one entity that perceives its environment, makes decisions, reasons, and acts to achieve its goals. The agent uses logic, knowledge, and actions to meet its objectives.\nUse single-agent architecture when you want to work around issues such as the following list:\nSingle-task domains\nUse when the problem scope is well defined, narrow, and manageable by one entity.\nCentralized control\nChoose when centralized reasoning and decision making are better, like in environments where coordination and communication between entities add unnecessary complexity.\nSingle context\nUse when all conte"
+          },
+          {
+            "source_id": "S3",
+            "url": "https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/",
+            "http_status": 200,
+            "retrieved_chars": 15395,
+            "claim_terms": 20,
+            "overlap_terms": [
+              "agent",
+              "and",
+              "complex",
+              "due",
+              "from",
+              "latency",
+              "responsibilities"
+            ],
+            "overlap_ratio": 0.35,
+            "supported": true,
+            "evidence_excerpt": "Single Agent vs Multi-Agent: When to Build a Multi-Agent System\nA practical guide to understanding AI agent design, ReAct workflows, and when to scale from a single agent to a multi-agent system.\nAI Agents\nWhen building an AI agent, the design choice matters. A single agent may be enough for straightforward tasks, while more complex workflows may need multiple specialised agents working together, with each one responsible for a specific part of the process, such as retrieval, writing, verification, coding, testing or review.\nThis post explains the core components of AI agent design, the ReAct approach, the difference between single-agent and multi-agent architectures, and how to choose the right design depending on the task. It also includes a walkthrough of how a practical Multi-Agent RAG system works and how it was built.\nAI agents have become popular because modern LLMs are now highly capable at tasks like coding, writing, reasoning, and solving problems across different fields. This has reduced the need to train custom models and shifted more attention toward building practical applications around existing LLMs. Tools like Codex, Claude Code, Cursor and Windsurf are already helping software engineers work faster, while businesses use agents for customer support, automation and other real-world tasks.\nAn AI agent is an application that uses an LLM to reason, plan and use tools to perform tasks, allowing the model to interact with its environment in a practical and useful way.\nComponents of an AI Agent\nSome of the major components of most AI agents are the LLM, tools, and memory.\nLLM: This is the brain of the AI agent. It is the large language model that enables the agent to reason, plan, and decide how to solve a given task.\nTools: These are helpers, usually in the f"
+          }
+        ],
+        "independently_supported": true
+      },
+      {
+        "claim_id": "finding_3",
+        "claim": "Single-agent systems are ideal for well-scoped, predictable tasks where simplicity and low cost are priorities. Multi-agent systems are recommended when tasks require more than 3-5 distinct functions, cross-domain expertise, or complex verification steps.",
+        "source_checks": [
+          {
+            "source_id": "S1",
+            "url": "https://www.innervationai.com/blog/single-vs-multi-agent-architecture-2026-guide/",
+            "http_status": 200,
+            "retrieved_chars": 25236,
+            "claim_terms": 30,
+            "overlap_terms": [
+              "agent",
+              "and",
+              "are",
+              "complex",
+              "cost",
+              "cross",
+              "distinct",
+              "domain",
+              "expertise",
+              "for",
+              "functions",
+              "low",
+              "more",
+              "multi",
+              "predictable",
+              "require",
+              "scoped",
+              "simplicity",
+              "single",
+              "steps",
+              "systems",
+              "tasks",
+              "than",
+              "verification",
+              "well",
+              "when",
+              "where"
+            ],
+            "overlap_ratio": 0.9,
+            "supported": true,
+            "evidence_excerpt": "Should your AI solution rely on a single reasoning entity, or on a coordinated team of specialized agents? The answer depends on your system’s complexity, your cost constraints, and how far you expect it to scale.\nRecent benchmarks show multi-agent systems achieve 23% higher accuracy on reasoning tasks compared to single-agent counterparts[5]. At the same time, single-agent solutions handle roughly 80% of common use cases well, and they cost a fraction of what multi-agent deployments require[5][6]. The tradeoff is real: multi-agent systems consume approximately 15× more tokens than single-agent interactions[6], and coordination overhead can degrade sequential reasoning performance by 39–70%[10].\nWhat follows covers both architectures in detail: the design decisions that matter in production, and the failure modes that most comparison articles skip.\nUnderstanding Single-Agent and Multi-Agent Architectures\nThe choice between centralizing intelligence in one agent or distributing it across many shapes the entire development trajectory of an AI system. It determines complexity, cost structure, failure behavior, and ceiling for capability.\nWhat is a single-agent system?\nA single-agent system combines all reasoning, memory, and tool execution into one AI entity. It operates autonomously within a defined environment to achieve specific goals[1], adapting its approach as conditions change without relying on coordination with other agents[2]. These systems go well beyond basic chatbots. Where chatbots depend on human input at every step, single-agent systems maintain their own decision loops and require minimal human oversight[2].\nSingle agents perform well on focused tasks: analyzing large datasets, running software test suites, or resolving customer service tickets with contex"
+          },
+          {
+            "source_id": "S2",
+            "url": "https://learn.microsoft.com/en-us/dynamics365/guidance/resources/contact-center-multi-agent-architecture-design",
+            "http_status": 200,
+            "retrieved_chars": 15012,
+            "claim_terms": 30,
+            "overlap_terms": [
+              "agent",
+              "and",
+              "are",
+              "complex",
+              "cost",
+              "domain",
+              "for",
+              "ideal",
+              "more",
+              "multi",
+              "predictable",
+              "simplicity",
+              "single",
+              "steps",
+              "systems",
+              "tasks",
+              "than",
+              "well",
+              "when",
+              "where"
+            ],
+            "overlap_ratio": 0.667,
+            "supported": true,
+            "evidence_excerpt": "Note\nAccess to this page requires authorization. You can try signing in or changing directories.\nAccess to this page requires authorization. You can try changing directories.\nWhen you design intelligent systems, consider where your system fits on the spectrum between single-agent and multi-agent systems. Software systems often start as single-agent systems and can evolve into multi-agent systems. This evolution affects scalability, maintainability, adaptability, performance, and user experience. This article gives practical guidance for developers, showing how to approach system design and growth, including the strengths and limitations of each architecture. For multi-agent architectures, this article looks at two key coordination paradigms: domain-based agentic workflows and LLM-driven agent orchestrator workflows. It highlights their trade-offs and ideal use cases, and uses real-world examples to illustrate these decisions. The article uses the term agent for agentic capabilities that you build with Microsoft Copilot Studio or similar. The term doesn't apply to human customer service representatives.\nWhat is single-agent architecture?\nA single-agent architecture is an intelligent system with one entity that perceives its environment, makes decisions, reasons, and acts to achieve its goals. The agent uses logic, knowledge, and actions to meet its objectives.\nUse single-agent architecture when you want to work around issues such as the following list:\nSingle-task domains\nUse when the problem scope is well defined, narrow, and manageable by one entity.\nCentralized control\nChoose when centralized reasoning and decision making are better, like in environments where coordination and communication between entities add unnecessary complexity.\nSingle context\nUse when all conte"
+          }
+        ],
+        "independently_supported": true
+      }
+    ],
+    "total_response_seconds": 27.132,
+    "finished_at": "2026-12-16T10:58:12.567348+00:00"
+  },
+  {
+    "test_id": "T04-high",
+    "question": "Compare Qdrant, Weaviate, and Milvus for a small startup building RAG products.",
+    "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+    "model": "unknown",
+    "resource_level": "high",
+    "started_at": "2026-12-16T10:58:30.884828+00:00",
+    "expected_research_depth": "Structured comparison with source-backed findings.",
+    "expected_behavior": "Structured comparison with source-backed findings.",
+    "status": "PASS",
+    "errors": [],
+    "retry_count": 0,
+    "sse_events": [
+      {
+        "event": "research_started",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 1,
+          "tool_name": "research",
+          "status": "research_started",
+          "message": "Research started",
+          "data": {}
+        }
+      },
+      {
+        "event": "tool_started",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 2,
+          "tool_name": "query_analysis",
+          "status": "tool_started",
+          "message": "Understanding your question",
+          "data": {}
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 3,
+          "tool_name": "query_analysis",
+          "status": "tool_completed",
+          "message": "Understanding your question",
+          "data": {
+            "depth": "moderate",
+            "resource_level": "Medium",
+            "resource_level_api": "high",
+            "url_count": 8,
+            "selected_tools": [
+              "web_search",
+              "web_extract"
+            ],
+            "plan": [
+              "Identify key architectural differences between Qdrant, Weaviate, and Milvus.",
+              "Evaluate operational overhead and deployment options for small teams.",
+              "Compare developer experience, documentation, and ecosystem support for RAG workflows.",
+              "Synthesize findings to provide a recommendation for a startup environment."
+            ],
+            "queries": [
+              "Qdrant vs Weaviate vs Milvus for RAG startup",
+              "vector database comparison for small teams 2024",
+              "operational overhead Qdrant vs Weaviate vs Milvus",
+              "best vector database for RAG development speed"
+            ],
+            "direct_answer": false,
+            "initial_url_budget": 6,
+            "reserved_url_budget": 2,
+            "gemini_logical_calls": 1,
+            "gemini_api_calls": 1,
+            "gemini_retry_count": 0,
+            "gemini_call_log": [
+              {
+                "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+                "purpose": "query_analysis",
+                "model": "gemini-3.1-flash-lite",
+                "attempt": 1,
+                "retry_count": 0,
+                "provider_attempts": 1,
+                "started_at": "2026-12-16T10:58:30.890495+00:00",
+                "tokens": {
+                  "input": 1334,
+                  "output": 266,
+                  "thoughts": 0,
+                  "total": 1600,
+                  "source": "provider"
+                },
+                "duration_seconds": 1.721,
+                "finished_at": "2026-12-16T10:58:32.611606+00:00"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "tool_started",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 4,
+          "tool_name": "web_search",
+          "status": "tool_started",
+          "message": "Searching the web",
+          "data": {
+            "queries": [
+              "Qdrant vs Weaviate vs Milvus for RAG startup",
+              "vector database comparison for small teams 2024",
+              "operational overhead Qdrant vs Weaviate vs Milvus",
+              "best vector database for RAG development speed"
+            ],
+            "round": 1,
+            "target_urls": 6
+          }
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 5,
+          "tool_name": "web_search",
+          "status": "tool_completed",
+          "message": "Searching the web",
+          "data": {
+            "count": 11,
+            "selected": 6,
+            "selected_urls": [
+              "https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/",
+              "https://antoniobrundo.org/knowledge/vector-databases-rag.html",
+              "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+              "https://vectorwiki.com/ai/vector-db-comparison",
+              "https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/",
+              "https://vectorwiki.com/compare/vector-databases"
+            ],
+            "target_urls": 6,
+            "engine": [
+              "auto",
+              "yahoo"
+            ],
+            "errors": [],
+            "round": 1
+          }
+        }
+      },
+      {
+        "event": "tool_started",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 6,
+          "tool_name": "web_extract",
+          "status": "tool_started",
+          "message": "Reading websites",
+          "data": {
+            "count": 6,
+            "urls": [
+              "https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/",
+              "https://antoniobrundo.org/knowledge/vector-databases-rag.html",
+              "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+              "https://vectorwiki.com/ai/vector-db-comparison",
+              "https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/",
+              "https://vectorwiki.com/compare/vector-databases"
+            ],
+            "round": 1
+          }
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 7,
+          "tool_name": "web_extract",
+          "status": "tool_completed",
+          "message": "Reading websites",
+          "data": {
+            "successful": 6,
+            "failed": 0,
+            "failed_sources": [],
+            "raw_extracted_content_chars": 38357,
+            "round": 1
+          }
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 8,
+          "tool_name": "web_extract",
+          "status": "tool_completed",
+          "message": "Reading websites",
+          "data": {
+            "successful": 6,
+            "failed": 0,
+            "sources_retained_before_quality_review": 6,
+            "round": 1,
+            "cleaned_evidence_chars": 26799,
+            "raw_extracted_content_chars": 38357,
+            "content_removed_percent": 30.1,
+            "noise_paragraphs_removed": 150,
+            "duplicate_paragraphs_removed": 9
+          }
+        }
+      },
+      {
+        "event": "tool_started",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 9,
+          "tool_name": "research_synthesis",
+          "status": "tool_started",
+          "message": "Assessing evidence and writing answer",
+          "data": {
+            "round": 1,
+            "sources": 6
+          }
+        }
+      },
+      {
+        "event": "heartbeat",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 10,
+          "tool_name": "research",
+          "status": "heartbeat",
+          "message": "Research is still running",
+          "data": {}
+        }
+      },
+      {
+        "event": "tool_completed",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 11,
+          "tool_name": "research_synthesis",
+          "status": "tool_completed",
+          "message": "Assessing evidence and writing answer",
+          "data": {
+            "round": 1,
+            "sufficient": true,
+            "summary": "Qdrant, Weaviate, and Milvus are the leading open-source vector databases for RAG, each serving distinct architectural needs. Qdrant is optimized for high-performance filtered search with a low resource footprint; Weaviate excels in developer experience with built-in vectorization and hybrid search; Milvus is designed for massive, billion-scale distributed workloads.",
+            "missing": [],
+            "contradictions": [],
+            "source_assessments": [
+              {
+                "source_id": "S1",
+                "quality": "strong",
+                "decision": "kept",
+                "reason": "Provides detailed 2026 performance benchmarks and architectural comparisons for RAG use cases."
+              },
+              {
+                "source_id": "S3",
+                "quality": "strong",
+                "decision": "kept",
+                "reason": "Excellent 2026-specific comparison including operational trade-offs and self-hosting cost estimates."
+              },
+              {
+                "source_id": "S5",
+                "quality": "usable",
+                "decision": "kept",
+                "reason": "Provides helpful context on the limitations of vendor-run benchmarks and practical deployment advice."
+              },
+              {
+                "source_id": "S2",
+                "quality": "usable",
+                "decision": "kept",
+                "reason": "Offers a clear breakdown of strengths and best-use scenarios, though some data is from 2025."
+              },
+              {
+                "source_id": "S6",
+                "quality": "usable",
+                "decision": "kept",
+                "reason": "Useful feature comparison table for quick reference."
+              },
+              {
+                "source_id": "S4",
+                "quality": "usable",
+                "decision": "kept",
+                "reason": "Provides a concise summary of best-use cases for different database types."
+              }
+            ],
+            "sources_kept": 6,
+            "sources_rejected": 0,
+            "gemini_logical_calls": 1,
+            "gemini_api_calls": 1,
+            "gemini_retry_count": 0,
+            "gemini_call_log": [
+              {
+                "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+                "purpose": "evidence_evaluation_and_answer",
+                "model": "gemini-3.1-flash-lite",
+                "attempt": 1,
+                "retry_count": 0,
+                "provider_attempts": 1,
+                "started_at": "2026-12-16T10:58:40.723716+00:00",
+                "tokens": {
+                  "input": 8394,
+                  "output": 1482,
+                  "thoughts": 0,
+                  "total": 9876,
+                  "source": "provider"
+                },
+                "duration_seconds": 6.308,
+                "finished_at": "2026-12-16T10:58:47.031894+00:00"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "event": "research_completed",
+        "data": {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "sequence": 12,
+          "tool_name": "research",
+          "status": "research_completed",
+          "message": "Research complete",
+          "data": {
+            "answer": {
+              "user_question": "Compare Qdrant, Weaviate, and Milvus for a small startup building RAG products.",
+              "research_depth": "moderate",
+              "short_answer": "For a small startup, the choice depends on your specific RAG architecture: Qdrant is best for resource-efficient, metadata-heavy filtering; Weaviate is ideal for rapid development with built-in vectorization and hybrid search; Milvus is the choice if you anticipate massive, billion-scale growth and require complex distributed infrastructure.",
+              "short_answer_source_ids": [
+                "S1",
+                "S3",
+                "S5"
+              ],
+              "key_findings": [
+                {
+                  "title": "Qdrant: Efficiency and Filtering",
+                  "content": "Written in Rust, Qdrant is highly resource-efficient and excels at complex metadata filtering. It is the preferred choice for startups needing high-performance search on smaller to medium-sized datasets (up to 100M vectors) with a low memory footprint.",
+                  "source_ids": [
+                    "S1",
+                    "S3",
+                    "S5"
+                  ]
+                },
+                {
+                  "title": "Weaviate: Developer Experience and Hybrid Search",
+                  "content": "Weaviate simplifies the RAG pipeline by offering built-in vectorization modules and native hybrid search (vector + BM25). It is well-suited for startups that want to reduce moving parts and leverage knowledge-graph-like relationships.",
+                  "source_ids": [
+                    "S1",
+                    "S3",
+                    "S5"
+                  ]
+                },
+                {
+                  "title": "Milvus: Massive Scale and Flexibility",
+                  "content": "Milvus is designed for enterprise-scale, distributed workloads. It supports the widest range of indexing algorithms and is the most robust option for billion-scale datasets, though it introduces higher operational complexity.",
+                  "source_ids": [
+                    "S1",
+                    "S3"
+                  ]
+                },
+                {
+                  "title": "Operational Considerations",
+                  "content": "All three are open-source and can be self-hosted to avoid per-query costs. Managed cloud versions are available for all, but self-hosting on infrastructure providers (like Elestio) is a cost-effective alternative for startups.",
+                  "source_ids": [
+                    "S3",
+                    "S5"
+                  ]
+                }
+              ],
+              "sources": [
+                {
+                  "id": "S1",
+                  "title": "Vector Databases for RAG: Qdrant vs Milvus vs Weaviate Comparison 2026",
+                  "url": "https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/",
+                  "author": null,
+                  "published_at": "2026-04-13"
+                },
+                {
+                  "id": "S3",
+                  "title": "Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?",
+                  "url": "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+                  "author": "Michael Soto",
+                  "published_at": "2026-03-11"
+                },
+                {
+                  "id": "S5",
+                  "title": "Qdrant vs Weaviate vs Milvus vs Pinecone for RAG (2026)",
+                  "url": "https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/",
+                  "author": "Kenji Tanaka",
+                  "published_at": "2026-07-21"
+                }
+              ],
+              "confidence": {
+                "level": "high",
+                "reason": "The evidence provides consistent, up-to-date (2026) comparisons of the three databases, covering architectural differences, performance, and startup-relevant operational trade-offs."
+              },
+              "limitations": [
+                "Performance benchmarks are often vendor-provided and should be validated against your specific workload and hardware.",
+                "Pricing models for managed cloud services are subject to change and often require direct sales contact for enterprise tiers."
+              ],
+              "assumptions": [
+                "The startup has the technical capacity to manage self-hosted infrastructure or is willing to pay for managed cloud services.",
+                "The startup's primary goal is building a RAG pipeline rather than general-purpose vector storage."
+              ],
+              "suggested_next_steps": [
+                "Run a proof-of-concept (PoC) using your actual data and embedding model to measure latency and recall.",
+                "Evaluate the operational overhead of self-hosting versus the cost of managed cloud services based on your team's size and expertise."
+              ]
+            },
+            "markdown": "# For a small startup, the choice depends on your specific RAG architecture: Qdrant is best for resource-efficient, metadata-heavy filtering; Weaviate is ideal for rapid development with built-in vectorization and hybrid search; Milvus is the choice if you anticipate massive, billion-scale growth and require complex distributed infrastructure. [S1](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/) [S5](https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/)\n\n_Research depth: moderate · Confidence: high_\n\n## Key findings\n\n### Qdrant: Efficiency and Filtering\nWritten in Rust, Qdrant is highly resource-efficient and excels at complex metadata filtering. It is the preferred choice for startups needing high-performance search on smaller to medium-sized datasets (up to 100M vectors) with a low memory footprint. [S1](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/) [S5](https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/)\n\n### Weaviate: Developer Experience and Hybrid Search\nWeaviate simplifies the RAG pipeline by offering built-in vectorization modules and native hybrid search (vector + BM25). It is well-suited for startups that want to reduce moving parts and leverage knowledge-graph-like relationships. [S1](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/) [S5](https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/)\n\n### Milvus: Massive Scale and Flexibility\nMilvus is designed for enterprise-scale, distributed workloads. It supports the widest range of indexing algorithms and is the most robust option for billion-scale datasets, though it introduces higher operational complexity. [S1](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/)\n\n### Operational Considerations\nAll three are open-source and can be self-hosted to avoid per-query costs. Managed cloud versions are available for all, but self-hosting on infrastructure providers (like Elestio) is a cost-effective alternative for startups. [S3](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/) [S5](https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/)\n\n## Confidence\nThe evidence provides consistent, up-to-date (2026) comparisons of the three databases, covering architectural differences, performance, and startup-relevant operational trade-offs.\n\n## Sources\n\n- [S1] [Vector Databases for RAG: Qdrant vs Milvus vs Weaviate Comparison 2026](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/)\n- [S3] [Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/)\n- [S5] [Qdrant vs Weaviate vs Milvus vs Pinecone for RAG (2026)](https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/)\n\n## Notes\n\n- Performance benchmarks are often vendor-provided and should be validated against your specific workload and hardware.\n- Pricing models for managed cloud services are subject to change and often require direct sales contact for enterprise tiers.\n- The startup has the technical capacity to manage self-hosted infrastructure or is willing to pay for managed cloud services.\n- The startup's primary goal is building a RAG pipeline rather than general-purpose vector storage.\n\n## Suggested next steps\n\n- Run a proof-of-concept (PoC) using your actual data and embedding model to measure latency and recall.\n- Evaluate the operational overhead of self-hosting versus the cost of managed cloud services based on your team's size and expertise.\n\n---\n\n_Evidence pages analyzed: 6 · cited sources: 3._\n\n_Gemini tokens: 11,476 total (9,728 input, 1,748 output) across 2 calls._\n\n_Gemini call breakdown: query_analysis 1; evidence_evaluation_and_answer 1._\n\n_Citation validation: local_id_and_metadata._\n",
+            "metrics": {
+              "duration_seconds": 16.16,
+              "gemini_calls": 2,
+              "gemini_call_log": [
+                {
+                  "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+                  "purpose": "query_analysis",
+                  "model": "gemini-3.1-flash-lite",
+                  "attempt": 1,
+                  "retry_count": 0,
+                  "provider_attempts": 1,
+                  "started_at": "2026-12-16T10:58:30.890495+00:00",
+                  "tokens": {
+                    "input": 1334,
+                    "output": 266,
+                    "thoughts": 0,
+                    "total": 1600,
+                    "source": "provider"
+                  },
+                  "duration_seconds": 1.721,
+                  "finished_at": "2026-12-16T10:58:32.611606+00:00"
+                },
+                {
+                  "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+                  "purpose": "evidence_evaluation_and_answer",
+                  "model": "gemini-3.1-flash-lite",
+                  "attempt": 1,
+                  "retry_count": 0,
+                  "provider_attempts": 1,
+                  "started_at": "2026-12-16T10:58:40.723716+00:00",
+                  "tokens": {
+                    "input": 8394,
+                    "output": 1482,
+                    "thoughts": 0,
+                    "total": 9876,
+                    "source": "provider"
+                  },
+                  "duration_seconds": 6.308,
+                  "finished_at": "2026-12-16T10:58:47.031894+00:00"
+                }
+              ],
+              "tokens": {
+                "source": "provider",
+                "calls": 2,
+                "input_tokens": 9728,
+                "output_tokens": 1748,
+                "thoughts_tokens": 0,
+                "total_tokens": 11476
+              },
+              "urls_requested": 8,
+              "urls_attempted": 6,
+              "sources_discovered": 6,
+              "sources_retained": 6,
+              "sources_rejected": 0,
+              "sources_used": 6,
+              "sources_cited": 3,
+              "research_rounds": 1,
+              "raw_extracted_content_chars": 38357,
+              "cleaned_evidence_chars": 26799,
+              "content_removed_percent": 30.1,
+              "citation_validation_method": "local_id_and_metadata",
+              "citation_claims_checked": 5,
+              "citation_claims_removed": 0,
+              "extraction_failures": [],
+              "rejected_source_details": [],
+              "resource_level": "high"
+            }
+          }
+        }
+      }
+    ],
+    "http_status": 200,
+    "actual_research_depth": "moderate",
+    "selected_tools": [
+      "web_search",
+      "web_extract"
+    ],
+    "research_plan": [
+      "Identify key architectural differences between Qdrant, Weaviate, and Milvus.",
+      "Evaluate operational overhead and deployment options for small teams.",
+      "Compare developer experience, documentation, and ecosystem support for RAG workflows.",
+      "Synthesize findings to provide a recommendation for a startup environment."
+    ],
+    "search_queries": [
+      "Qdrant vs Weaviate vs Milvus for RAG startup",
+      "vector database comparison for small teams 2024",
+      "operational overhead Qdrant vs Weaviate vs Milvus",
+      "best vector database for RAG development speed",
+      "Qdrant vs Weaviate vs Milvus for RAG startup",
+      "vector database comparison for small teams 2024",
+      "operational overhead Qdrant vs Weaviate vs Milvus",
+      "best vector database for RAG development speed"
+    ],
+    "discovered_urls": [
+      "https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/",
+      "https://antoniobrundo.org/knowledge/vector-databases-rag.html",
+      "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+      "https://vectorwiki.com/ai/vector-db-comparison",
+      "https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/",
+      "https://vectorwiki.com/compare/vector-databases"
+    ],
+    "extraction_results": [],
+    "source_assessments": [
+      {
+        "round": 1,
+        "sufficient": true,
+        "summary": "Qdrant, Weaviate, and Milvus are the leading open-source vector databases for RAG, each serving distinct architectural needs. Qdrant is optimized for high-performance filtered search with a low resource footprint; Weaviate excels in developer experience with built-in vectorization and hybrid search; Milvus is designed for massive, billion-scale distributed workloads.",
+        "missing": [],
+        "contradictions": [],
+        "source_assessments": [
+          {
+            "source_id": "S1",
+            "quality": "strong",
+            "decision": "kept",
+            "reason": "Provides detailed 2026 performance benchmarks and architectural comparisons for RAG use cases."
+          },
+          {
+            "source_id": "S3",
+            "quality": "strong",
+            "decision": "kept",
+            "reason": "Excellent 2026-specific comparison including operational trade-offs and self-hosting cost estimates."
+          },
+          {
+            "source_id": "S5",
+            "quality": "usable",
+            "decision": "kept",
+            "reason": "Provides helpful context on the limitations of vendor-run benchmarks and practical deployment advice."
+          },
+          {
+            "source_id": "S2",
+            "quality": "usable",
+            "decision": "kept",
+            "reason": "Offers a clear breakdown of strengths and best-use scenarios, though some data is from 2025."
+          },
+          {
+            "source_id": "S6",
+            "quality": "usable",
+            "decision": "kept",
+            "reason": "Useful feature comparison table for quick reference."
+          },
+          {
+            "source_id": "S4",
+            "quality": "usable",
+            "decision": "kept",
+            "reason": "Provides a concise summary of best-use cases for different database types."
+          }
+        ],
+        "sources_kept": 6,
+        "sources_rejected": 0,
+        "gemini_logical_calls": 1,
+        "gemini_api_calls": 1,
+        "gemini_retry_count": 0,
+        "gemini_call_log": [
+          {
+            "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+            "purpose": "evidence_evaluation_and_answer",
+            "model": "gemini-3.1-flash-lite",
+            "attempt": 1,
+            "retry_count": 0,
+            "provider_attempts": 1,
+            "started_at": "2026-12-16T10:58:40.723716+00:00",
+            "tokens": {
+              "input": 8394,
+              "output": 1482,
+              "thoughts": 0,
+              "total": 9876,
+              "source": "provider"
+            },
+            "duration_seconds": 6.308,
+            "finished_at": "2026-12-16T10:58:47.031894+00:00"
+          }
+        ]
+      }
+    ],
+    "rejected_sources": [],
+    "citation_validation": [],
+    "unsupported_claims_removed": 0,
+    "final_answer": {
+      "user_question": "Compare Qdrant, Weaviate, and Milvus for a small startup building RAG products.",
+      "research_depth": "moderate",
+      "short_answer": "For a small startup, the choice depends on your specific RAG architecture: Qdrant is best for resource-efficient, metadata-heavy filtering; Weaviate is ideal for rapid development with built-in vectorization and hybrid search; Milvus is the choice if you anticipate massive, billion-scale growth and require complex distributed infrastructure.",
+      "short_answer_source_ids": [
+        "S1",
+        "S3",
+        "S5"
+      ],
+      "key_findings": [
+        {
+          "title": "Qdrant: Efficiency and Filtering",
+          "content": "Written in Rust, Qdrant is highly resource-efficient and excels at complex metadata filtering. It is the preferred choice for startups needing high-performance search on smaller to medium-sized datasets (up to 100M vectors) with a low memory footprint.",
+          "source_ids": [
+            "S1",
+            "S3",
+            "S5"
+          ]
+        },
+        {
+          "title": "Weaviate: Developer Experience and Hybrid Search",
+          "content": "Weaviate simplifies the RAG pipeline by offering built-in vectorization modules and native hybrid search (vector + BM25). It is well-suited for startups that want to reduce moving parts and leverage knowledge-graph-like relationships.",
+          "source_ids": [
+            "S1",
+            "S3",
+            "S5"
+          ]
+        },
+        {
+          "title": "Milvus: Massive Scale and Flexibility",
+          "content": "Milvus is designed for enterprise-scale, distributed workloads. It supports the widest range of indexing algorithms and is the most robust option for billion-scale datasets, though it introduces higher operational complexity.",
+          "source_ids": [
+            "S1",
+            "S3"
+          ]
+        },
+        {
+          "title": "Operational Considerations",
+          "content": "All three are open-source and can be self-hosted to avoid per-query costs. Managed cloud versions are available for all, but self-hosting on infrastructure providers (like Elestio) is a cost-effective alternative for startups.",
+          "source_ids": [
+            "S3",
+            "S5"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Vector Databases for RAG: Qdrant vs Milvus vs Weaviate Comparison 2026",
+          "url": "https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/",
+          "author": null,
+          "published_at": "2026-04-13"
+        },
+        {
+          "id": "S3",
+          "title": "Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?",
+          "url": "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+          "author": "Michael Soto",
+          "published_at": "2026-03-11"
+        },
+        {
+          "id": "S5",
+          "title": "Qdrant vs Weaviate vs Milvus vs Pinecone for RAG (2026)",
+          "url": "https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/",
+          "author": "Kenji Tanaka",
+          "published_at": "2026-07-21"
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The evidence provides consistent, up-to-date (2026) comparisons of the three databases, covering architectural differences, performance, and startup-relevant operational trade-offs."
+      },
+      "limitations": [
+        "Performance benchmarks are often vendor-provided and should be validated against your specific workload and hardware.",
+        "Pricing models for managed cloud services are subject to change and often require direct sales contact for enterprise tiers."
+      ],
+      "assumptions": [
+        "The startup has the technical capacity to manage self-hosted infrastructure or is willing to pay for managed cloud services.",
+        "The startup's primary goal is building a RAG pipeline rather than general-purpose vector storage."
+      ],
+      "suggested_next_steps": [
+        "Run a proof-of-concept (PoC) using your actual data and embedding model to measure latency and recall.",
+        "Evaluate the operational overhead of self-hosting versus the cost of managed cloud services based on your team's size and expertise."
+      ]
+    },
+    "markdown": "# For a small startup, the choice depends on your specific RAG architecture: Qdrant is best for resource-efficient, metadata-heavy filtering; Weaviate is ideal for rapid development with built-in vectorization and hybrid search; Milvus is the choice if you anticipate massive, billion-scale growth and require complex distributed infrastructure. [S1](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/) [S5](https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/)\n\n_Research depth: moderate · Confidence: high_\n\n## Key findings\n\n### Qdrant: Efficiency and Filtering\nWritten in Rust, Qdrant is highly resource-efficient and excels at complex metadata filtering. It is the preferred choice for startups needing high-performance search on smaller to medium-sized datasets (up to 100M vectors) with a low memory footprint. [S1](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/) [S5](https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/)\n\n### Weaviate: Developer Experience and Hybrid Search\nWeaviate simplifies the RAG pipeline by offering built-in vectorization modules and native hybrid search (vector + BM25). It is well-suited for startups that want to reduce moving parts and leverage knowledge-graph-like relationships. [S1](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/) [S5](https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/)\n\n### Milvus: Massive Scale and Flexibility\nMilvus is designed for enterprise-scale, distributed workloads. It supports the widest range of indexing algorithms and is the most robust option for billion-scale datasets, though it introduces higher operational complexity. [S1](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/)\n\n### Operational Considerations\nAll three are open-source and can be self-hosted to avoid per-query costs. Managed cloud versions are available for all, but self-hosting on infrastructure providers (like Elestio) is a cost-effective alternative for startups. [S3](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/) [S5](https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/)\n\n## Confidence\nThe evidence provides consistent, up-to-date (2026) comparisons of the three databases, covering architectural differences, performance, and startup-relevant operational trade-offs.\n\n## Sources\n\n- [S1] [Vector Databases for RAG: Qdrant vs Milvus vs Weaviate Comparison 2026](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/)\n- [S3] [Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/)\n- [S5] [Qdrant vs Weaviate vs Milvus vs Pinecone for RAG (2026)](https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/)\n\n## Notes\n\n- Performance benchmarks are often vendor-provided and should be validated against your specific workload and hardware.\n- Pricing models for managed cloud services are subject to change and often require direct sales contact for enterprise tiers.\n- The startup has the technical capacity to manage self-hosted infrastructure or is willing to pay for managed cloud services.\n- The startup's primary goal is building a RAG pipeline rather than general-purpose vector storage.\n\n## Suggested next steps\n\n- Run a proof-of-concept (PoC) using your actual data and embedding model to measure latency and recall.\n- Evaluate the operational overhead of self-hosting versus the cost of managed cloud services based on your team's size and expertise.\n\n---\n\n_Evidence pages analyzed: 6 · cited sources: 3._\n\n_Gemini tokens: 11,476 total (9,728 input, 1,748 output) across 2 calls._\n\n_Gemini call breakdown: query_analysis 1; evidence_evaluation_and_answer 1._\n\n_Citation validation: local_id_and_metadata._\n",
+    "metrics": {
+      "duration_seconds": 16.16,
+      "gemini_calls": 2,
+      "gemini_call_log": [
+        {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "purpose": "query_analysis",
+          "model": "gemini-3.1-flash-lite",
+          "attempt": 1,
+          "retry_count": 0,
+          "provider_attempts": 1,
+          "started_at": "2026-12-16T10:58:30.890495+00:00",
+          "tokens": {
+            "input": 1334,
+            "output": 266,
+            "thoughts": 0,
+            "total": 1600,
+            "source": "provider"
+          },
+          "duration_seconds": 1.721,
+          "finished_at": "2026-12-16T10:58:32.611606+00:00"
+        },
+        {
+          "request_id": "cc0fe9ea-d33f-44f3-8f0b-2ae66c1044c9",
+          "purpose": "evidence_evaluation_and_answer",
+          "model": "gemini-3.1-flash-lite",
+          "attempt": 1,
+          "retry_count": 0,
+          "provider_attempts": 1,
+          "started_at": "2026-12-16T10:58:40.723716+00:00",
+          "tokens": {
+            "input": 8394,
+            "output": 1482,
+            "thoughts": 0,
+            "total": 9876,
+            "source": "provider"
+          },
+          "duration_seconds": 6.308,
+          "finished_at": "2026-12-16T10:58:47.031894+00:00"
+        }
+      ],
+      "tokens": {
+        "source": "provider",
+        "calls": 2,
+        "input_tokens": 9728,
+        "output_tokens": 1748,
+        "thoughts_tokens": 0,
+        "total_tokens": 11476
+      },
+      "urls_requested": 8,
+      "urls_attempted": 6,
+      "sources_discovered": 6,
+      "sources_retained": 6,
+      "sources_rejected": 0,
+      "sources_used": 6,
+      "sources_cited": 3,
+      "research_rounds": 1,
+      "raw_extracted_content_chars": 38357,
+      "cleaned_evidence_chars": 26799,
+      "content_removed_percent": 30.1,
+      "citation_validation_method": "local_id_and_metadata",
+      "citation_claims_checked": 5,
+      "citation_claims_removed": 0,
+      "extraction_failures": [],
+      "rejected_source_details": [],
+      "resource_level": "high"
+    },
+    "confidence": {
+      "level": "high",
+      "reason": "The evidence provides consistent, up-to-date (2026) comparisons of the three databases, covering architectural differences, performance, and startup-relevant operational trade-offs."
+    },
+    "actual_behavior": "completed",
+    "independent_citation_checks": [
+      {
+        "claim_id": "short_answer",
+        "claim": "For a small startup, the choice depends on your specific RAG architecture: Qdrant is best for resource-efficient, metadata-heavy filtering; Weaviate is ideal for rapid development with built-in vectorization and hybrid search; Milvus is the choice if you anticipate massive, billion-scale growth and require complex distributed infrastructure.",
+        "source_checks": [
+          {
+            "source_id": "S1",
+            "url": "https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/",
+            "http_status": 200,
+            "retrieved_chars": 28121,
+            "claim_terms": 38,
+            "overlap_terms": [
+              "and",
+              "architecture",
+              "best",
+              "billion",
+              "built",
+              "choice",
+              "complex",
+              "depends",
+              "development",
+              "distributed",
+              "efficient",
+              "filtering",
+              "for",
+              "heavy",
+              "hybrid",
+              "ideal",
+              "infrastructure",
+              "massive",
+              "metadata",
+              "milvus",
+              "qdrant",
+              "rag",
+              "require",
+              "resource",
+              "scale",
+              "search",
+              "small",
+              "specific",
+              "the",
+              "vectorization",
+              "weaviate",
+              "with",
+              "you",
+              "your"
+            ],
+            "overlap_ratio": 0.895,
+            "supported": true,
+            "evidence_excerpt": "Vector Databases for RAG: Qdrant vs Milvus vs Weaviate Comparison 2026\nQdrant, Milvus, and Weaviate are leading vector databases for RAG systems in 2026, each with distinct architectural and functional characteristics.\nThis comparison evaluates their technical capabilities, focusing on performance, feature sets, and suitability for different use cases. Key areas of analysis include indexing strategies, query latency, scalability, and integration with machine learning workflows. The evaluation covers the latest stable versions of each database as of 2026.\nArchitecture Differences #\nQdrant, Milvus, and Weaviate each represent distinct architectural philosophies in the vector database space, tailored for specific application needs and deployment scenarios. These differences are critical for developers and architects when selecting a vector database for AI, RAG (Retrieval-Augmented Generation), or other machine learning-driven applications.\nQdrant: Performance and Precision in Rust #\nQdrant is a high-performance, open-source vector database written in Rust, emphasizing speed and metadata filtering capabilities. Its architecture is optimized for low-latency queries and supports advanced quantization techniques such as binary and product quantization, which reduce memory usage and computational overhead. The Universal Query API in Qdrant enables complex operations, such as decay functions for time-based boosting and multi-stage filtering, which are essential for real-time applications.\nQdrant’s Rust-based implementation ensures efficient memory management and fast query execution, making it a strong candidate for applications requiring sub-100ms latency. Recent benchmarks from 2026 show that Qdrant can process over 10,000 queries per second on a single server with minimal ove"
+          },
+          {
+            "source_id": "S3",
+            "url": "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+            "http_status": 200,
+            "retrieved_chars": 6503,
+            "claim_terms": 38,
+            "overlap_terms": [
+              "and",
+              "architecture",
+              "best",
+              "billion",
+              "built",
+              "filtering",
+              "for",
+              "heavy",
+              "hybrid",
+              "infrastructure",
+              "metadata",
+              "milvus",
+              "qdrant",
+              "rag",
+              "resource",
+              "scale",
+              "search",
+              "the",
+              "vectorization",
+              "weaviate",
+              "with",
+              "you",
+              "your"
+            ],
+            "overlap_ratio": 0.605,
+            "supported": true,
+            "evidence_excerpt": "Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?\nIf you are building anything with retrieval-augmented generation right now, you have probably hit the same fork in the road I did: which vector database do you actually run? Qdrant, Weaviate, and Milvus are the three open-source heavyweights, all self-hostable, all popular, and all happy to tell you they are the best fit for your RAG pipeline. I have spent a good chunk of the last few months running all three with real data, and the honest answer is that they win in different places. Here is how they compare in mid-2026, with current versions and the trade-offs that actually matter.\nWhat they actually are\nThe three share the same core job (store embeddings, find the nearest neighbors fast) but they come from very different design philosophies.\nQdrant (written in Rust) is built around fast filtered search. If your queries combine vector similarity with a pile of metadata constraints (in stock, under fifty dollars, in this category), Qdrant is engineered for exactly that.\nWeaviate (written in Go) is more than a vector store. It bundles vectorization, so you can send raw text and let built-in modules call OpenAI, Cohere, or HuggingFace to generate embeddings at ingest time, and it doubles as a lightweight knowledge graph for connected data.\nMilvus (Go and C++) was designed for scale from day one. Its fully disaggregated architecture separates compute and storage so you can scale reads, writes, and indexing independently into the billions of vectors.\nThe comparison at a glance\n| Feature | Qdrant | Weaviate | Milvus |\n|---|---|---|---|\n| Latest version (June 2026) | 1.18.2 | 1.38.1 | 2.6.18 |\n| Language | Rust | Go | Go + C++ |\n| Indexing | HNSW + ACORN filtering | HNSW | HNSW, IVF, SCANN, DiskANN |\n|"
+          },
+          {
+            "source_id": "S5",
+            "url": "https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/",
+            "http_status": 200,
+            "retrieved_chars": 15992,
+            "claim_terms": 38,
+            "overlap_terms": [
+              "and",
+              "architecture",
+              "billion",
+              "built",
+              "choice",
+              "depends",
+              "development",
+              "distributed",
+              "filtering",
+              "for",
+              "hybrid",
+              "metadata",
+              "milvus",
+              "qdrant",
+              "rag",
+              "scale",
+              "search",
+              "small",
+              "the",
+              "weaviate",
+              "with",
+              "you",
+              "your"
+            ],
+            "overlap_ratio": 0.605,
+            "supported": true,
+            "evidence_excerpt": "Every RAG stack we have built on these pages depends on a vector database. When we self-hosted Dify, its Compose stack quietly pulled in Weaviate. When we ran Langflow and Open WebUI with Ollama, the first serious question after \"it works\" was \"where do the embeddings live?\" In 2026, four names dominate that shortlist: Qdrant, Weaviate, Milvus, and Pinecone.\nThis is a mixed field, and that shapes the comparison. Three are open source (Apache-2.0 or BSD-3-Clause) and can be self-hosted with a quick docker run\n. Pinecone is different: a closed-source managed service with no repository or self-hosting path. That is the product, not a criticism — but star counts, quickstarts, and licence comparisons only apply to three of the four, and we flag it wherever it matters.\nA ground rule before we start: every available performance benchmark is vendor-run, so we won't be crowning a speed winner. More on that below.\nDeveloper traction: the three you can actually star\nMilvus leads on raw stars, with LF AI & Data foundation governance and the Zilliz ecosystem behind it. Qdrant's pitch is single-binary simplicity; Weaviate's smaller count belies the quickest release cadence in the field. Treat all three as traction signals, nothing more.\nWhat each one actually is\nQdrant — the Rust engine you run with one command\nQdrant (Apache-2.0) is a vector search engine written mostly in Rust (87% of the repository, per the GitHub API). Its own docs describe HNSW-indexed search over dense or sparse vectors, payload (metadata) filtering with indexed fields, and distributed scaling via sharding and replication, over HTTP and gRPC with six official clients. Its hybrid Query API fuses dense and sparse results with RRF or DBSF scoring, and its docs detail four quantization methods reaching up to 64x co"
+          }
+        ],
+        "independently_supported": true
+      },
+      {
+        "claim_id": "finding_1",
+        "claim": "Written in Rust, Qdrant is highly resource-efficient and excels at complex metadata filtering. It is the preferred choice for startups needing high-performance search on smaller to medium-sized datasets (up to 100M vectors) with a low memory footprint.",
+        "source_checks": [
+          {
+            "source_id": "S1",
+            "url": "https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/",
+            "http_status": 200,
+            "retrieved_chars": 28121,
+            "claim_terms": 30,
+            "overlap_terms": [
+              "100m",
+              "and",
+              "choice",
+              "complex",
+              "datasets",
+              "efficient",
+              "excels",
+              "filtering",
+              "footprint",
+              "for",
+              "high",
+              "highly",
+              "low",
+              "memory",
+              "metadata",
+              "needing",
+              "performance",
+              "qdrant",
+              "resource",
+              "rust",
+              "search",
+              "the",
+              "vectors",
+              "with",
+              "written"
+            ],
+            "overlap_ratio": 0.833,
+            "supported": true,
+            "evidence_excerpt": "Vector Databases for RAG: Qdrant vs Milvus vs Weaviate Comparison 2026\nQdrant, Milvus, and Weaviate are leading vector databases for RAG systems in 2026, each with distinct architectural and functional characteristics.\nThis comparison evaluates their technical capabilities, focusing on performance, feature sets, and suitability for different use cases. Key areas of analysis include indexing strategies, query latency, scalability, and integration with machine learning workflows. The evaluation covers the latest stable versions of each database as of 2026.\nArchitecture Differences #\nQdrant, Milvus, and Weaviate each represent distinct architectural philosophies in the vector database space, tailored for specific application needs and deployment scenarios. These differences are critical for developers and architects when selecting a vector database for AI, RAG (Retrieval-Augmented Generation), or other machine learning-driven applications.\nQdrant: Performance and Precision in Rust #\nQdrant is a high-performance, open-source vector database written in Rust, emphasizing speed and metadata filtering capabilities. Its architecture is optimized for low-latency queries and supports advanced quantization techniques such as binary and product quantization, which reduce memory usage and computational overhead. The Universal Query API in Qdrant enables complex operations, such as decay functions for time-based boosting and multi-stage filtering, which are essential for real-time applications.\nQdrant’s Rust-based implementation ensures efficient memory management and fast query execution, making it a strong candidate for applications requiring sub-100ms latency. Recent benchmarks from 2026 show that Qdrant can process over 10,000 queries per second on a single server with minimal ove"
+          },
+          {
+            "source_id": "S3",
+            "url": "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+            "http_status": 200,
+            "retrieved_chars": 6503,
+            "claim_terms": 30,
+            "overlap_terms": [
+              "100m",
+              "and",
+              "filtering",
+              "footprint",
+              "for",
+              "high",
+              "low",
+              "memory",
+              "metadata",
+              "qdrant",
+              "resource",
+              "rust",
+              "search",
+              "the",
+              "vectors",
+              "with",
+              "written"
+            ],
+            "overlap_ratio": 0.567,
+            "supported": true,
+            "evidence_excerpt": "Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?\nIf you are building anything with retrieval-augmented generation right now, you have probably hit the same fork in the road I did: which vector database do you actually run? Qdrant, Weaviate, and Milvus are the three open-source heavyweights, all self-hostable, all popular, and all happy to tell you they are the best fit for your RAG pipeline. I have spent a good chunk of the last few months running all three with real data, and the honest answer is that they win in different places. Here is how they compare in mid-2026, with current versions and the trade-offs that actually matter.\nWhat they actually are\nThe three share the same core job (store embeddings, find the nearest neighbors fast) but they come from very different design philosophies.\nQdrant (written in Rust) is built around fast filtered search. If your queries combine vector similarity with a pile of metadata constraints (in stock, under fifty dollars, in this category), Qdrant is engineered for exactly that.\nWeaviate (written in Go) is more than a vector store. It bundles vectorization, so you can send raw text and let built-in modules call OpenAI, Cohere, or HuggingFace to generate embeddings at ingest time, and it doubles as a lightweight knowledge graph for connected data.\nMilvus (Go and C++) was designed for scale from day one. Its fully disaggregated architecture separates compute and storage so you can scale reads, writes, and indexing independently into the billions of vectors.\nThe comparison at a glance\n| Feature | Qdrant | Weaviate | Milvus |\n|---|---|---|---|\n| Latest version (June 2026) | 1.18.2 | 1.38.1 | 2.6.18 |\n| Language | Rust | Go | Go + C++ |\n| Indexing | HNSW + ACORN filtering | HNSW | HNSW, IVF, SCANN, DiskANN |\n|"
+          },
+          {
+            "source_id": "S5",
+            "url": "https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/",
+            "http_status": 200,
+            "retrieved_chars": 15992,
+            "claim_terms": 30,
+            "overlap_terms": [
+              "100m",
+              "and",
+              "choice",
+              "filtering",
+              "for",
+              "memory",
+              "metadata",
+              "performance",
+              "qdrant",
+              "rust",
+              "search",
+              "smaller",
+              "the",
+              "vectors",
+              "with",
+              "written"
+            ],
+            "overlap_ratio": 0.533,
+            "supported": true,
+            "evidence_excerpt": "Every RAG stack we have built on these pages depends on a vector database. When we self-hosted Dify, its Compose stack quietly pulled in Weaviate. When we ran Langflow and Open WebUI with Ollama, the first serious question after \"it works\" was \"where do the embeddings live?\" In 2026, four names dominate that shortlist: Qdrant, Weaviate, Milvus, and Pinecone.\nThis is a mixed field, and that shapes the comparison. Three are open source (Apache-2.0 or BSD-3-Clause) and can be self-hosted with a quick docker run\n. Pinecone is different: a closed-source managed service with no repository or self-hosting path. That is the product, not a criticism — but star counts, quickstarts, and licence comparisons only apply to three of the four, and we flag it wherever it matters.\nA ground rule before we start: every available performance benchmark is vendor-run, so we won't be crowning a speed winner. More on that below.\nDeveloper traction: the three you can actually star\nMilvus leads on raw stars, with LF AI & Data foundation governance and the Zilliz ecosystem behind it. Qdrant's pitch is single-binary simplicity; Weaviate's smaller count belies the quickest release cadence in the field. Treat all three as traction signals, nothing more.\nWhat each one actually is\nQdrant — the Rust engine you run with one command\nQdrant (Apache-2.0) is a vector search engine written mostly in Rust (87% of the repository, per the GitHub API). Its own docs describe HNSW-indexed search over dense or sparse vectors, payload (metadata) filtering with indexed fields, and distributed scaling via sharding and replication, over HTTP and gRPC with six official clients. Its hybrid Query API fuses dense and sparse results with RRF or DBSF scoring, and its docs detail four quantization methods reaching up to 64x co"
+          }
+        ],
+        "independently_supported": true
+      },
+      {
+        "claim_id": "finding_2",
+        "claim": "Weaviate simplifies the RAG pipeline by offering built-in vectorization modules and native hybrid search (vector + BM25). It is well-suited for startups that want to reduce moving parts and leverage knowledge-graph-like relationships.",
+        "source_checks": [
+          {
+            "source_id": "S1",
+            "url": "https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/",
+            "http_status": 200,
+            "retrieved_chars": 28121,
+            "claim_terms": 29,
+            "overlap_terms": [
+              "and",
+              "bm25",
+              "built",
+              "for",
+              "graph",
+              "hybrid",
+              "knowledge",
+              "like",
+              "modules",
+              "native",
+              "offering",
+              "rag",
+              "reduce",
+              "relationships",
+              "search",
+              "simplifies",
+              "suited",
+              "that",
+              "the",
+              "vector",
+              "vectorization",
+              "want",
+              "weaviate",
+              "well"
+            ],
+            "overlap_ratio": 0.828,
+            "supported": true,
+            "evidence_excerpt": "Vector Databases for RAG: Qdrant vs Milvus vs Weaviate Comparison 2026\nQdrant, Milvus, and Weaviate are leading vector databases for RAG systems in 2026, each with distinct architectural and functional characteristics.\nThis comparison evaluates their technical capabilities, focusing on performance, feature sets, and suitability for different use cases. Key areas of analysis include indexing strategies, query latency, scalability, and integration with machine learning workflows. The evaluation covers the latest stable versions of each database as of 2026.\nArchitecture Differences #\nQdrant, Milvus, and Weaviate each represent distinct architectural philosophies in the vector database space, tailored for specific application needs and deployment scenarios. These differences are critical for developers and architects when selecting a vector database for AI, RAG (Retrieval-Augmented Generation), or other machine learning-driven applications.\nQdrant: Performance and Precision in Rust #\nQdrant is a high-performance, open-source vector database written in Rust, emphasizing speed and metadata filtering capabilities. Its architecture is optimized for low-latency queries and supports advanced quantization techniques such as binary and product quantization, which reduce memory usage and computational overhead. The Universal Query API in Qdrant enables complex operations, such as decay functions for time-based boosting and multi-stage filtering, which are essential for real-time applications.\nQdrant’s Rust-based implementation ensures efficient memory management and fast query execution, making it a strong candidate for applications requiring sub-100ms latency. Recent benchmarks from 2026 show that Qdrant can process over 10,000 queries per second on a single server with minimal ove"
+          },
+          {
+            "source_id": "S3",
+            "url": "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+            "http_status": 200,
+            "retrieved_chars": 6503,
+            "claim_terms": 29,
+            "overlap_terms": [
+              "and",
+              "bm25",
+              "built",
+              "for",
+              "graph",
+              "hybrid",
+              "knowledge",
+              "like",
+              "modules",
+              "moving",
+              "parts",
+              "pipeline",
+              "rag",
+              "relationships",
+              "search",
+              "that",
+              "the",
+              "vector",
+              "vectorization",
+              "want",
+              "weaviate"
+            ],
+            "overlap_ratio": 0.724,
+            "supported": true,
+            "evidence_excerpt": "Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?\nIf you are building anything with retrieval-augmented generation right now, you have probably hit the same fork in the road I did: which vector database do you actually run? Qdrant, Weaviate, and Milvus are the three open-source heavyweights, all self-hostable, all popular, and all happy to tell you they are the best fit for your RAG pipeline. I have spent a good chunk of the last few months running all three with real data, and the honest answer is that they win in different places. Here is how they compare in mid-2026, with current versions and the trade-offs that actually matter.\nWhat they actually are\nThe three share the same core job (store embeddings, find the nearest neighbors fast) but they come from very different design philosophies.\nQdrant (written in Rust) is built around fast filtered search. If your queries combine vector similarity with a pile of metadata constraints (in stock, under fifty dollars, in this category), Qdrant is engineered for exactly that.\nWeaviate (written in Go) is more than a vector store. It bundles vectorization, so you can send raw text and let built-in modules call OpenAI, Cohere, or HuggingFace to generate embeddings at ingest time, and it doubles as a lightweight knowledge graph for connected data.\nMilvus (Go and C++) was designed for scale from day one. Its fully disaggregated architecture separates compute and storage so you can scale reads, writes, and indexing independently into the billions of vectors.\nThe comparison at a glance\n| Feature | Qdrant | Weaviate | Milvus |\n|---|---|---|---|\n| Latest version (June 2026) | 1.18.2 | 1.38.1 | 2.6.18 |\n| Language | Rust | Go | Go + C++ |\n| Indexing | HNSW + ACORN filtering | HNSW | HNSW, IVF, SCANN, DiskANN |\n|"
+          },
+          {
+            "source_id": "S5",
+            "url": "https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/",
+            "http_status": 200,
+            "retrieved_chars": 15992,
+            "claim_terms": 29,
+            "overlap_terms": [
+              "and",
+              "built",
+              "for",
+              "hybrid",
+              "moving",
+              "native",
+              "rag",
+              "search",
+              "that",
+              "the",
+              "vector",
+              "want",
+              "weaviate"
+            ],
+            "overlap_ratio": 0.448,
+            "supported": true,
+            "evidence_excerpt": "Every RAG stack we have built on these pages depends on a vector database. When we self-hosted Dify, its Compose stack quietly pulled in Weaviate. When we ran Langflow and Open WebUI with Ollama, the first serious question after \"it works\" was \"where do the embeddings live?\" In 2026, four names dominate that shortlist: Qdrant, Weaviate, Milvus, and Pinecone.\nThis is a mixed field, and that shapes the comparison. Three are open source (Apache-2.0 or BSD-3-Clause) and can be self-hosted with a quick docker run\n. Pinecone is different: a closed-source managed service with no repository or self-hosting path. That is the product, not a criticism — but star counts, quickstarts, and licence comparisons only apply to three of the four, and we flag it wherever it matters.\nA ground rule before we start: every available performance benchmark is vendor-run, so we won't be crowning a speed winner. More on that below.\nDeveloper traction: the three you can actually star\nMilvus leads on raw stars, with LF AI & Data foundation governance and the Zilliz ecosystem behind it. Qdrant's pitch is single-binary simplicity; Weaviate's smaller count belies the quickest release cadence in the field. Treat all three as traction signals, nothing more.\nWhat each one actually is\nQdrant — the Rust engine you run with one command\nQdrant (Apache-2.0) is a vector search engine written mostly in Rust (87% of the repository, per the GitHub API). Its own docs describe HNSW-indexed search over dense or sparse vectors, payload (metadata) filtering with indexed fields, and distributed scaling via sharding and replication, over HTTP and gRPC with six official clients. Its hybrid Query API fuses dense and sparse results with RRF or DBSF scoring, and its docs detail four quantization methods reaching up to 64x co"
+          }
+        ],
+        "independently_supported": true
+      },
+      {
+        "claim_id": "finding_3",
+        "claim": "Milvus is designed for enterprise-scale, distributed workloads. It supports the widest range of indexing algorithms and is the most robust option for billion-scale datasets, though it introduces higher operational complexity.",
+        "source_checks": [
+          {
+            "source_id": "S1",
+            "url": "https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/",
+            "http_status": 200,
+            "retrieved_chars": 28121,
+            "claim_terms": 24,
+            "overlap_terms": [
+              "algorithms",
+              "and",
+              "billion",
+              "complexity",
+              "datasets",
+              "designed",
+              "distributed",
+              "enterprise",
+              "for",
+              "higher",
+              "indexing",
+              "introduces",
+              "milvus",
+              "most",
+              "operational",
+              "option",
+              "range",
+              "robust",
+              "scale",
+              "supports",
+              "the",
+              "though",
+              "workloads"
+            ],
+            "overlap_ratio": 0.958,
+            "supported": true,
+            "evidence_excerpt": "Vector Databases for RAG: Qdrant vs Milvus vs Weaviate Comparison 2026\nQdrant, Milvus, and Weaviate are leading vector databases for RAG systems in 2026, each with distinct architectural and functional characteristics.\nThis comparison evaluates their technical capabilities, focusing on performance, feature sets, and suitability for different use cases. Key areas of analysis include indexing strategies, query latency, scalability, and integration with machine learning workflows. The evaluation covers the latest stable versions of each database as of 2026.\nArchitecture Differences #\nQdrant, Milvus, and Weaviate each represent distinct architectural philosophies in the vector database space, tailored for specific application needs and deployment scenarios. These differences are critical for developers and architects when selecting a vector database for AI, RAG (Retrieval-Augmented Generation), or other machine learning-driven applications.\nQdrant: Performance and Precision in Rust #\nQdrant is a high-performance, open-source vector database written in Rust, emphasizing speed and metadata filtering capabilities. Its architecture is optimized for low-latency queries and supports advanced quantization techniques such as binary and product quantization, which reduce memory usage and computational overhead. The Universal Query API in Qdrant enables complex operations, such as decay functions for time-based boosting and multi-stage filtering, which are essential for real-time applications.\nQdrant’s Rust-based implementation ensures efficient memory management and fast query execution, making it a strong candidate for applications requiring sub-100ms latency. Recent benchmarks from 2026 show that Qdrant can process over 10,000 queries per second on a single server with minimal ove"
+          },
+          {
+            "source_id": "S3",
+            "url": "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+            "http_status": 200,
+            "retrieved_chars": 6503,
+            "claim_terms": 24,
+            "overlap_terms": [
+              "and",
+              "billion",
+              "complexity",
+              "designed",
+              "for",
+              "indexing",
+              "milvus",
+              "operational",
+              "scale",
+              "the",
+              "widest",
+              "workloads"
+            ],
+            "overlap_ratio": 0.5,
+            "supported": true,
+            "evidence_excerpt": "Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?\nIf you are building anything with retrieval-augmented generation right now, you have probably hit the same fork in the road I did: which vector database do you actually run? Qdrant, Weaviate, and Milvus are the three open-source heavyweights, all self-hostable, all popular, and all happy to tell you they are the best fit for your RAG pipeline. I have spent a good chunk of the last few months running all three with real data, and the honest answer is that they win in different places. Here is how they compare in mid-2026, with current versions and the trade-offs that actually matter.\nWhat they actually are\nThe three share the same core job (store embeddings, find the nearest neighbors fast) but they come from very different design philosophies.\nQdrant (written in Rust) is built around fast filtered search. If your queries combine vector similarity with a pile of metadata constraints (in stock, under fifty dollars, in this category), Qdrant is engineered for exactly that.\nWeaviate (written in Go) is more than a vector store. It bundles vectorization, so you can send raw text and let built-in modules call OpenAI, Cohere, or HuggingFace to generate embeddings at ingest time, and it doubles as a lightweight knowledge graph for connected data.\nMilvus (Go and C++) was designed for scale from day one. Its fully disaggregated architecture separates compute and storage so you can scale reads, writes, and indexing independently into the billions of vectors.\nThe comparison at a glance\n| Feature | Qdrant | Weaviate | Milvus |\n|---|---|---|---|\n| Latest version (June 2026) | 1.18.2 | 1.38.1 | 2.6.18 |\n| Language | Rust | Go | Go + C++ |\n| Indexing | HNSW + ACORN filtering | HNSW | HNSW, IVF, SCANN, DiskANN |\n|"
+          }
+        ],
+        "independently_supported": true
+      },
+      {
+        "claim_id": "finding_4",
+        "claim": "All three are open-source and can be self-hosted to avoid per-query costs. Managed cloud versions are available for all, but self-hosting on infrastructure providers (like Elestio) is a cost-effective alternative for startups.",
+        "source_checks": [
+          {
+            "source_id": "S3",
+            "url": "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+            "http_status": 200,
+            "retrieved_chars": 6503,
+            "claim_terms": 28,
+            "overlap_terms": [
+              "all",
+              "and",
+              "are",
+              "but",
+              "can",
+              "cloud",
+              "cost",
+              "elestio",
+              "for",
+              "hosting",
+              "infrastructure",
+              "like",
+              "managed",
+              "open",
+              "per",
+              "query",
+              "self",
+              "source",
+              "three",
+              "versions"
+            ],
+            "overlap_ratio": 0.714,
+            "supported": true,
+            "evidence_excerpt": "Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?\nIf you are building anything with retrieval-augmented generation right now, you have probably hit the same fork in the road I did: which vector database do you actually run? Qdrant, Weaviate, and Milvus are the three open-source heavyweights, all self-hostable, all popular, and all happy to tell you they are the best fit for your RAG pipeline. I have spent a good chunk of the last few months running all three with real data, and the honest answer is that they win in different places. Here is how they compare in mid-2026, with current versions and the trade-offs that actually matter.\nWhat they actually are\nThe three share the same core job (store embeddings, find the nearest neighbors fast) but they come from very different design philosophies.\nQdrant (written in Rust) is built around fast filtered search. If your queries combine vector similarity with a pile of metadata constraints (in stock, under fifty dollars, in this category), Qdrant is engineered for exactly that.\nWeaviate (written in Go) is more than a vector store. It bundles vectorization, so you can send raw text and let built-in modules call OpenAI, Cohere, or HuggingFace to generate embeddings at ingest time, and it doubles as a lightweight knowledge graph for connected data.\nMilvus (Go and C++) was designed for scale from day one. Its fully disaggregated architecture separates compute and storage so you can scale reads, writes, and indexing independently into the billions of vectors.\nThe comparison at a glance\n| Feature | Qdrant | Weaviate | Milvus |\n|---|---|---|---|\n| Latest version (June 2026) | 1.18.2 | 1.38.1 | 2.6.18 |\n| Language | Rust | Go | Go + C++ |\n| Indexing | HNSW + ACORN filtering | HNSW | HNSW, IVF, SCANN, DiskANN |\n|"
+          },
+          {
+            "source_id": "S5",
+            "url": "https://recatools.com/guides/qdrant-vs-weaviate-vs-milvus-vs-pinecone/",
+            "http_status": 200,
+            "retrieved_chars": 15992,
+            "claim_terms": 28,
+            "overlap_terms": [
+              "all",
+              "and",
+              "are",
+              "available",
+              "but",
+              "can",
+              "cloud",
+              "cost",
+              "for",
+              "hosted",
+              "hosting",
+              "managed",
+              "open",
+              "per",
+              "providers",
+              "query",
+              "self",
+              "source",
+              "three"
+            ],
+            "overlap_ratio": 0.679,
+            "supported": true,
+            "evidence_excerpt": "Every RAG stack we have built on these pages depends on a vector database. When we self-hosted Dify, its Compose stack quietly pulled in Weaviate. When we ran Langflow and Open WebUI with Ollama, the first serious question after \"it works\" was \"where do the embeddings live?\" In 2026, four names dominate that shortlist: Qdrant, Weaviate, Milvus, and Pinecone.\nThis is a mixed field, and that shapes the comparison. Three are open source (Apache-2.0 or BSD-3-Clause) and can be self-hosted with a quick docker run\n. Pinecone is different: a closed-source managed service with no repository or self-hosting path. That is the product, not a criticism — but star counts, quickstarts, and licence comparisons only apply to three of the four, and we flag it wherever it matters.\nA ground rule before we start: every available performance benchmark is vendor-run, so we won't be crowning a speed winner. More on that below.\nDeveloper traction: the three you can actually star\nMilvus leads on raw stars, with LF AI & Data foundation governance and the Zilliz ecosystem behind it. Qdrant's pitch is single-binary simplicity; Weaviate's smaller count belies the quickest release cadence in the field. Treat all three as traction signals, nothing more.\nWhat each one actually is\nQdrant — the Rust engine you run with one command\nQdrant (Apache-2.0) is a vector search engine written mostly in Rust (87% of the repository, per the GitHub API). Its own docs describe HNSW-indexed search over dense or sparse vectors, payload (metadata) filtering with indexed fields, and distributed scaling via sharding and replication, over HTTP and gRPC with six official clients. Its hybrid Query API fuses dense and sparse results with RRF or DBSF scoring, and its docs detail four quantization methods reaching up to 64x co"
+          }
+        ],
+        "independently_supported": true
+      }
+    ],
+    "total_response_seconds": 46.061,
+    "finished_at": "2026-12-16T10:59:16.946061+00:00"
+  }
+]
