@@ -9,11 +9,15 @@ Fieldnote answers questions with adaptive research depth. Gemini decides whether
 ```mermaid
 flowchart LR
   Q[User question] --> P[Gemini planner]
-  P --> S[DDGS web_search]
+  P -->|no web| A[Gemini structured answer]
+  P -->|discover pages| S[DDGS web_search]
+  S -->|links and leads| A
+  P -->|page evidence needed| S
   S --> X[HTTPX + Trafilatura web_extract]
   X --> E[Gemini evidence evaluation]
-  E --> A[Gemini structured answer]
-  A --> F[SSE to React UI]
+  E --> A
+  A --> V[Gemini citation audit]
+  V --> F[SSE to React UI]
 ```
 
 ## Features
@@ -29,10 +33,10 @@ flowchart LR
 
 | Expectation | Status | What the application currently does |
 |---|---|---|
-| Tool selection based on the task | Partial | Gemini decides whether web research is needed. When it is, the backend runs the fixed `web_search` and `web_extract` flow. |
-| Retrieval of relevant information | Implemented | Gemini generates search queries and chooses a URL budget. Search results are relevance-ranked using titles and snippets, then distinct pages are extracted. The ranking is lexical rather than semantic. |
-| Filtering noisy or weak information | Partial | Malformed results, duplicate URLs, boilerplate, and repeated or near-duplicate paragraphs are removed. Evidence evaluation can trigger bounded refined searches, but does not exclude individual weak sources automatically. |
-| Final-answer synthesis with sources | Partial | Gemini synthesizes extracted evidence. The backend restricts citations to retrieved source IDs, while checking whether each claim is supported remains dependent on Gemini's evaluation. |
+| Tool selection based on the task | Implemented | Gemini returns a validated `selected_tools` plan from the registered tool list. It can select no tools for stable answers, `web_search` alone for requests to discover pages or links, or `web_search` followed by `web_extract` when the answer depends on page content. Python dispatches only the selected tools, validates dependencies, and sends only URLs returned by search to extraction. Search-only results are presented as unverified leads, not page evidence. |
+| Retrieval of relevant information | Partial | Gemini generates search queries and chooses a URL budget. Results are scored lexically using titles and snippets, then deduplicated and extracted. Low-scoring results can still be included, and there is no semantic ranking of pages or extracted passages. |
+| Filtering noisy or weak information | Implemented | Malformed results and duplicate URLs are discarded; extraction removes boilerplate, short low-information paragraphs, and repeated or near-duplicate text. Gemini evaluates each cleaned source for relevance, credibility, freshness, completeness, and independence. Weak or unassessed sources are excluded before answer synthesis, and missing evidence can trigger bounded refined searches. |
+| Final-answer synthesis with sources | Implemented | Gemini drafts from retained evidence, then a separate citation-audit pass checks the short answer and each finding against extracted passages. The backend accepts only retrieved source IDs, removes unsupported claims, attaches verified source metadata, lowers confidence when claims are removed, and discloses the removals. Discovery-only links are labelled unverified. The audit is model-based and can still misjudge evidence. |
 | Clear output formatting | Implemented | The backend validates a structured answer; the frontend renders Markdown, including tables and fenced code blocks. |
 
 ## Quick Start
@@ -72,7 +76,7 @@ Open http://localhost:5173 and ask a question. The Vite development server proxi
 
 The API accepts `{ "query": "..." }` and returns `text/event-stream`. Each event contains `request_id`, `sequence`, `tool_name`, `status`, `message`, and `data`.
 
-The planner selects a total URL budget for each query, capped by `MAX_RESEARCH_URLS` (default `30`). Extracted content sent to Gemini is cleaned and capped by `MAX_EVIDENCE_CHARS` (default `45000`). The final Markdown reports provider-reported token counts when available and labels fallback counts as estimates.
+Choose a source budget in the composer: Low (4 pages), High (8), or Max (12). The request is capped by `MAX_RESEARCH_URLS` (default `30`). Extracted content sent to Gemini is cleaned and fairly budgeted across usable pages, up to `MAX_EVIDENCE_CHARS` (default `45000`). The final Markdown reports provider-reported token counts when available and labels fallback counts as estimates.
 
 ## Project Structure
 
@@ -100,6 +104,7 @@ Run the server with one process. `open-keypool` is in-memory, so multiple worker
 
 - [Research planning prompt](backend/system_prompts/query_research_planning.json)
 - [Evidence evaluation prompt](backend/system_prompts/query_evidence_evaluation.json)
+- [Citation validation prompt](backend/system_prompts/query_citation_validation.json)
 - [Answer generation prompt](backend/system_prompts/query_answer.json)
 - [open-keypool documentation](https://pypi.org/project/open-keypool/)
 - [assistant-ui components](https://www.assistant-ui.com/components)

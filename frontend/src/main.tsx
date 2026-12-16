@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -17,7 +17,8 @@ import { ArrowUp, Check, ChevronDown, CircleAlert, LoaderCircle } from 'lucide-r
 import './index.css';
 
 type EventItem = { request_id: string; sequence: number; tool_name: string; status: string; message: string; data: Record<string, any> };
-const labels: Record<string, string> = { research: 'research', query_research_planning: 'Analyzing your question', web_search: 'Searching the web', web_extract: 'Reading websites', query_evidence_evaluation: 'Evaluating sources', query_answer: 'Generating answer' };
+type ResourceLevel = 'low' | 'high' | 'max';
+const labels: Record<string, string> = { research: 'research', query_research_planning: 'Analyzing your question', web_search: 'Searching the web', web_extract: 'Reading websites', query_evidence_evaluation: 'Evaluating sources', query_citation_validation: 'Checking citations', query_answer: 'Generating answer' };
 const prompts = ['Compare open source vector databases', 'What is the latest stable Python version?', 'Research memory for AI support agents', 'Explain an API with examples'];
 
 function textFromMessage(message: ThreadMessage | undefined) {
@@ -25,11 +26,11 @@ function textFromMessage(message: ThreadMessage | undefined) {
   return message.content.filter((part) => part.type === 'text').map((part) => part.text).join('\n');
 }
 
-function createResearchAdapter(): ChatModelAdapter {
+function createResearchAdapter(getResourceLevel: () => ResourceLevel): ChatModelAdapter {
   return {
     async *run({ messages, abortSignal }) {
       const query = textFromMessage([...messages].reverse().find((message) => message.role === 'user'));
-      const response = await fetch('/api/research', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query }), signal: abortSignal });
+      const response = await fetch('/api/research', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ query, resource_level: getResourceLevel() }), signal: abortSignal });
       if (!response.ok) throw new Error('The research service could not start.');
       const reader = response.body?.getReader();
       if (!reader) throw new Error('Streaming is not supported by this browser.');
@@ -78,6 +79,10 @@ function MarkdownPart({ text }: TextContentPartProps) {
     components={{
       pre: ({ children }) => <pre className="markdown-code-block">{children}</pre>,
       code: ({ className, children, ...props }) => <code className={className ? `markdown-code ${className}` : 'markdown-inline-code'} {...props}>{children}</code>,
+      a: ({ href, children, ...props }) => {
+        const isCitation = /^https?:\/\//.test(href || '') && /^S\d+$/.test(String(children));
+        return <a className={isCitation ? 'citation-reference' : undefined} href={href} target={/^https?:/.test(href || '') ? '_blank' : undefined} rel="noreferrer" {...props}>{children}</a>;
+      },
     }}
   >{text}</ReactMarkdown></div>;
 }
@@ -145,29 +150,74 @@ function AssistantMessage() {
   return <MessagePrimitive.Root className="aui-assistant-message"><MessagePrimitive.Content components={{ Text: MarkdownPart, tools: { by_name: toolRenderers } }} /></MessagePrimitive.Root>;
 }
 
-function Welcome() {
+function Welcome({ resourceLevel, onResourceLevelChange }: { resourceLevel: ResourceLevel; onResourceLevelChange: (level: ResourceLevel) => void }) {
   return <div className="welcome"><h1>How can I help you research today?</h1>
-    <div className="welcome-composer"><Composer /></div>
+    <div className="welcome-composer"><Composer resourceLevel={resourceLevel} onResourceLevelChange={onResourceLevelChange} /></div>
     <div className="suggestions">{prompts.map((prompt) => <ThreadPrimitive.Suggestion key={prompt} prompt={prompt} autoSend className="suggestion">{prompt}</ThreadPrimitive.Suggestion>)}</div>
   </div>;
 }
 
-function Composer() {
+function ResourceLevelPicker({ value, onChange }: { value: ResourceLevel; onChange: (level: ResourceLevel) => void }) {
+  const [open, setOpen] = useState(false);
+  const pickerRef = useRef<HTMLDivElement>(null);
+  const options: { value: ResourceLevel; name: string; count: number }[] = [
+    { value: 'low', name: 'Low', count: 4 },
+    { value: 'high', name: 'High', count: 8 },
+    { value: 'max', name: 'Max', count: 12 },
+  ];
+  const selected = options.find((option) => option.value === value) || options[1];
+
+  useEffect(() => {
+    if (!open) return;
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      if (event.target instanceof Node && !pickerRef.current?.contains(event.target)) setOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('pointerdown', closeOnOutsideClick);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOnOutsideClick);
+      document.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [open]);
+
+  return <div className="depth-picker" ref={pickerRef}>
+    <button type="button" className="depth-trigger" aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((current) => !current)}>
+      <span className="depth-trigger-label">Research depth</span>
+      <span className="depth-trigger-value">{selected.name} · {selected.count} resources</span>
+      <ChevronDown size={14} className={open ? 'depth-trigger-icon is-open' : 'depth-trigger-icon'} aria-hidden="true" />
+    </button>
+    {open && <div className="depth-menu" role="listbox" aria-label="Research depth">
+      {options.map((option) => <button key={option.value} type="button" role="option" aria-selected={value === option.value} className="depth-option" onClick={() => { onChange(option.value); setOpen(false); }}>
+        <span className="depth-option-name">{option.name}</span>
+        <span className="depth-option-count">{option.count} resources</span>
+        {value === option.value && <Check size={15} className="depth-option-check" aria-hidden="true" />}
+      </button>)}
+    </div>}
+  </div>;
+}
+
+function Composer({ resourceLevel, onResourceLevelChange }: { resourceLevel: ResourceLevel; onResourceLevelChange: (level: ResourceLevel) => void }) {
   return <ComposerPrimitive.Root className="aui-composer">
     <ComposerPrimitive.Input autoFocus placeholder="Send a message..." submitOnEnter />
-    <div className="composer-actions"><span className="composer-hint">Research Agent · Gemini</span><ComposerPrimitive.Send aria-label="Send message"><ArrowUp size={18} /></ComposerPrimitive.Send></div>
+    <div className="composer-actions"><span className="composer-hint">Research Agent · Gemini</span><div className="composer-controls">
+      <ResourceLevelPicker value={resourceLevel} onChange={onResourceLevelChange} />
+      <ComposerPrimitive.Send className="composer-send" aria-label="Send message"><ArrowUp size={18} /></ComposerPrimitive.Send>
+    </div></div>
   </ComposerPrimitive.Root>;
 }
 
-function ChatLayout() {
+function ChatLayout({ resourceLevel, onResourceLevelChange }: { resourceLevel: ResourceLevel; onResourceLevelChange: (level: ResourceLevel) => void }) {
   return <main className="app-layout">
     <section className="chat-panel">
       <header className="topbar"><span>New chat</span></header>
       <ThreadPrimitive.Root className="aui-thread">
         <ThreadPrimitive.Viewport autoScroll className="thread-viewport">
-          <ThreadPrimitive.Empty><Welcome /></ThreadPrimitive.Empty>
+          <ThreadPrimitive.Empty><Welcome resourceLevel={resourceLevel} onResourceLevelChange={onResourceLevelChange} /></ThreadPrimitive.Empty>
           <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
-          <ThreadPrimitive.If empty={false}><div className="thread-bottom"><div className="thread-composer"><Composer /></div></div></ThreadPrimitive.If>
+          <ThreadPrimitive.If empty={false}><div className="thread-bottom"><div className="thread-composer"><Composer resourceLevel={resourceLevel} onResourceLevelChange={onResourceLevelChange} /></div></div></ThreadPrimitive.If>
         </ThreadPrimitive.Viewport>
       </ThreadPrimitive.Root>
     </section>
@@ -175,9 +225,12 @@ function ChatLayout() {
 }
 
 function App() {
-  const adapter = useMemo(() => createResearchAdapter(), []);
+  const [resourceLevel, setResourceLevel] = useState<ResourceLevel>('high');
+  const resourceLevelRef = useRef(resourceLevel);
+  resourceLevelRef.current = resourceLevel;
+  const adapter = useMemo(() => createResearchAdapter(() => resourceLevelRef.current), []);
   const runtime = useLocalRuntime(adapter);
-  return <AssistantRuntimeProvider runtime={runtime}><ChatLayout /></AssistantRuntimeProvider>;
+  return <AssistantRuntimeProvider runtime={runtime}><ChatLayout resourceLevel={resourceLevel} onResourceLevelChange={setResourceLevel} /></AssistantRuntimeProvider>;
 }
 
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>);
