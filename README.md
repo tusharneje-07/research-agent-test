@@ -24,21 +24,7 @@ This is a focused single-agent workflow. Python owns the control flow and safety
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  Q[Question and resource budget] --> A[Gemini query analysis]
-  A -->|No web research; answer included| O[Validated structured answer]
-  A -->|Search-only or evidence research plan| S[Python DDGS search]
-  S -->|Search-only leads| G[Combined evidence assessment and answer]
-  S -->|Selected URLs| X[HTTPX and Trafilatura extraction]
-  X --> C[Python cleaning, deduplication, relevance ranking]
-  C --> G
-  G -->|Insufficient evidence and reserved budget| S
-  G -->|Max resource level| V[Independent citation audit]
-  G -->|Other levels or search-only| O
-  V --> O
-  O --> U[FastAPI SSE and assistant-ui]
-```
+![Research Agent architecture](doc/research-agent-architecture.jpg)
 
 ### Request lifecycle
 

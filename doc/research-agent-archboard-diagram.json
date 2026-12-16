@@ -8,13 +8,13 @@
         "y": 0
       },
       "style": {
-        "width": 1820,
+        "width": 2370,
         "height": 70
       },
       "zIndex": 2,
       "data": {
         "kind": "text",
-        "label": "Adaptive research agent  |  Optimized low-call workflow",
+        "label": "AI Research Agent  |  Current implementation",
         "html": false,
         "fill": "transparent",
         "border": "transparent",
@@ -23,33 +23,65 @@
         "borderStyle": "solid",
         "radius": 12,
         "fontFamily": "Arial",
-        "fontSize": 30,
+        "fontSize": 32,
         "fontWeight": 600,
         "align": "center",
         "vertical": "center",
-        "padding": 10,
-        "width": 1820,
+        "padding": 12,
+        "width": 2370,
         "height": 70
       }
     },
     {
-      "id": "user",
+      "id": "request",
       "type": "shape",
       "position": {
         "x": 0,
-        "y": 145
+        "y": 140
       },
       "style": {
-        "width": 260,
+        "width": 290,
         "height": 130
       },
       "zIndex": 2,
       "data": {
         "kind": "rounded",
-        "label": "User query\nResource budget\nLow 4 / Medium 8 / High 12",
+        "label": "User query · React UI\nLow 4 / Medium 8 / High 12\nPOST /api/research",
         "html": false,
-        "fill": "#E7F1FF",
-        "border": "#7299CB",
+        "fill": "#E8F1FC",
+        "border": "#7699C2",
+        "textColor": "#172B43",
+        "borderWidth": 1.5,
+        "borderStyle": "solid",
+        "radius": 12,
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 600,
+        "align": "center",
+        "vertical": "center",
+        "padding": 12,
+        "width": 290,
+        "height": 130
+      }
+    },
+    {
+      "id": "plan",
+      "type": "shape",
+      "position": {
+        "x": 365,
+        "y": 140
+      },
+      "style": {
+        "width": 285,
+        "height": 130
+      },
+      "zIndex": 2,
+      "data": {
+        "kind": "rounded",
+        "label": "GEMINI · CALL 1\nQuery analysis\nDirect answer or tool plan",
+        "html": false,
+        "fill": "#EDE9FA",
+        "border": "#9B8AC8",
         "textColor": "#172B43",
         "borderWidth": 1.5,
         "borderStyle": "solid",
@@ -59,104 +91,72 @@
         "fontWeight": 600,
         "align": "center",
         "vertical": "center",
-        "padding": 10,
-        "width": 260,
+        "padding": 12,
+        "width": 285,
         "height": 130
       }
     },
     {
-      "id": "planner",
+      "id": "web",
       "type": "shape",
       "position": {
-        "x": 330,
-        "y": 145
+        "x": 725,
+        "y": 110
       },
       "style": {
-        "width": 280,
-        "height": 130
-      },
-      "zIndex": 2,
-      "data": {
-        "kind": "rounded",
-        "label": "GEMINI · CALL 1\nAnalyze intent and depth\nAnswer or plan research",
-        "html": false,
-        "fill": "#EDE9FC",
-        "border": "#9A86D1",
-        "textColor": "#172B43",
-        "borderWidth": 1.5,
-        "borderStyle": "solid",
-        "radius": 12,
-        "fontFamily": "Arial",
-        "fontSize": 16,
-        "fontWeight": 600,
-        "align": "center",
-        "vertical": "center",
-        "padding": 10,
-        "width": 280,
-        "height": 130
-      }
-    },
-    {
-      "id": "decision",
-      "type": "shape",
-      "position": {
-        "x": 680,
-        "y": 120
-      },
-      "style": {
-        "width": 180,
-        "height": 180
+        "width": 190,
+        "height": 190
       },
       "zIndex": 2,
       "data": {
         "kind": "diamond",
-        "label": "External\nresearch\nneeded?",
+        "label": "Web search\nrequired?",
         "html": false,
-        "fill": "#FFF0D9",
-        "border": "#CDA456",
+        "fill": "#FFF1D7",
+        "border": "#C9A25D",
         "textColor": "#172B43",
         "borderWidth": 1.5,
         "borderStyle": "solid",
         "radius": 12,
         "fontFamily": "Arial",
-        "fontSize": 16,
+        "fontSize": 17,
         "fontWeight": 600,
         "align": "center",
         "vertical": "center",
-        "padding": 10,
-        "width": 180,
-        "height": 180
+        "padding": 12,
+        "width": 190,
+        "height": 190
       }
     },
     {
       "id": "direct",
       "type": "shape",
       "position": {
-        "x": 970,
-        "y": 145
+        "x": 1060,
+        "y": 140
       },
       "style": {
-        "width": 280,
+        "width": 295,
         "height": 130
       },
       "zIndex": 2,
       "data": {
         "kind": "rounded",
-        "label": "Direct answer\nUse model knowledge\nDisclose no web verification",
+        "label": "Direct answer from call 1\nNo external sources",
         "html": false,
-        "fill": "#EDE9FC",
-        "border": "#9A86D1",
+        "fill": "#EDE9FA",
+        "border": "#9B8AC8",
         "textColor": "#172B43",
         "borderWidth": 1.5,
         "borderStyle": "solid",
         "radius": 12,
         "fontFamily": "Arial",
-        "fontSize": 16,
+        "fontSize": 17,
         "fontWeight": 600,
         "align": "center",
         "vertical": "center",
-        "padding": 10,
-        "width": 280,
+        "padding": 12,
+        "width": 295,
         "height": 130
       }
     },
@@ -164,52 +164,20 @@
       "id": "search",
       "type": "shape",
       "position": {
-        "x": 640,
-        "y": 410
+        "x": 680,
+        "y": 390
       },
       "style": {
-        "width": 260,
+        "width": 280,
         "height": 140
       },
       "zIndex": 2,
       "data": {
         "kind": "rounded",
-        "label": "TOOL 1 · web_search\nDDGS concurrent searches\nRank and deduplicate URLs",
+        "label": "TOOL 1 · web_search\nDDGS + provider fallback\nRank and deduplicate URLs",
         "html": false,
-        "fill": "#E1F4ED",
-        "border": "#70AB93",
-        "textColor": "#172B43",
-        "borderWidth": 1.5,
-        "borderStyle": "solid",
-        "radius": 12,
-        "fontFamily": "Arial",
-        "fontSize": 15,
-        "fontWeight": 600,
-        "align": "center",
-        "vertical": "center",
-        "padding": 10,
-        "width": 260,
-        "height": 140
-      }
-    },
-    {
-      "id": "extract",
-      "type": "shape",
-      "position": {
-        "x": 950,
-        "y": 410
-      },
-      "style": {
-        "width": 260,
-        "height": 140
-      },
-      "zIndex": 2,
-      "data": {
-        "kind": "rounded",
-        "label": "TOOL 2 · web_extract\nHTTPX + Trafilatura\nPlaywright fallback",
-        "html": false,
-        "fill": "#E1F4ED",
-        "border": "#70AB93",
+        "fill": "#E2F3EB",
+        "border": "#78AD95",
         "textColor": "#172B43",
         "borderWidth": 1.5,
         "borderStyle": "solid",
@@ -219,125 +187,29 @@
         "fontWeight": 600,
         "align": "center",
         "vertical": "center",
-        "padding": 10,
-        "width": 260,
-        "height": 140
-      }
-    },
-    {
-      "id": "clean",
-      "type": "shape",
-      "position": {
-        "x": 1260,
-        "y": 410
-      },
-      "style": {
-        "width": 260,
-        "height": 140
-      },
-      "zIndex": 2,
-      "data": {
-        "kind": "rounded",
-        "label": "Python preprocessing\nRank relevance; remove noise and duplicates\nPreserve tables/numbers; enforce evidence limit",
-        "html": false,
-        "fill": "#F1F5F9",
-        "border": "#A4B3C4",
-        "textColor": "#172B43",
-        "borderWidth": 1.5,
-        "borderStyle": "solid",
-        "radius": 12,
-        "fontFamily": "Arial",
-        "fontSize": 15,
-        "fontWeight": 600,
-        "align": "center",
-        "vertical": "center",
-        "padding": 10,
-        "width": 260,
-        "height": 140
-      }
-    },
-    {
-      "id": "synthesis",
-      "type": "shape",
-      "position": {
-        "x": 1570,
-        "y": 410
-      },
-      "style": {
-        "width": 280,
-        "height": 140
-      },
-      "zIndex": 2,
-      "data": {
-        "kind": "rounded",
-        "label": "GEMINI · CALL 2\nEvaluate retained evidence\nSynthesize cited answer",
-        "html": false,
-        "fill": "#EDE9FC",
-        "border": "#9A86D1",
-        "textColor": "#172B43",
-        "borderWidth": 1.5,
-        "borderStyle": "solid",
-        "radius": 12,
-        "fontFamily": "Arial",
-        "fontSize": 16,
-        "fontWeight": 600,
-        "align": "center",
-        "vertical": "center",
-        "padding": 10,
+        "padding": 12,
         "width": 280,
         "height": 140
       }
     },
     {
-      "id": "result",
+      "id": "extract_needed",
       "type": "shape",
       "position": {
-        "x": 1570,
-        "y": 145
+        "x": 1030,
+        "y": 365
       },
       "style": {
-        "width": 280,
-        "height": 130
+        "width": 190,
+        "height": 190
       },
       "zIndex": 2,
       "data": {
-        "kind": "rounded",
-        "label": "Final response via SSE\nLocal checks at Low/Medium; audit at High\nAnswer, citations, confidence, limitations",
+        "kind": "diamond",
+        "label": "Extract\npages?",
         "html": false,
-        "fill": "#E7F1FF",
-        "border": "#7299CB",
-        "textColor": "#172B43",
-        "borderWidth": 1.5,
-        "borderStyle": "solid",
-        "radius": 12,
-        "fontFamily": "Arial",
-        "fontSize": 16,
-        "fontWeight": 600,
-        "align": "center",
-        "vertical": "center",
-        "padding": 10,
-        "width": 280,
-        "height": 130
-      }
-    },
-    {
-      "id": "api-note",
-      "type": "shape",
-      "position": {
-        "x": 0,
-        "y": 410
-      },
-      "style": {
-        "width": 500,
-        "height": 140
-      },
-      "zIndex": 2,
-      "data": {
-        "kind": "rounded",
-        "label": "React + assistant-ui\nPOST /api/research\nFastAPI controls execution\nSSE streams actual progress",
-        "html": false,
-        "fill": "#F1F5F9",
-        "border": "#A4B3C4",
+        "fill": "#FFF1D7",
+        "border": "#C9A25D",
         "textColor": "#172B43",
         "borderWidth": 1.5,
         "borderStyle": "solid",
@@ -347,26 +219,282 @@
         "fontWeight": 600,
         "align": "center",
         "vertical": "center",
-        "padding": 10,
-        "width": 500,
+        "padding": 12,
+        "width": 190,
+        "height": 190
+      }
+    },
+    {
+      "id": "extract",
+      "type": "shape",
+      "position": {
+        "x": 1300,
+        "y": 390
+      },
+      "style": {
+        "width": 280,
+        "height": 140
+      },
+      "zIndex": 2,
+      "data": {
+        "kind": "rounded",
+        "label": "TOOL 2 · web_extract\nHTTPX + Trafilatura\nPlaywright fallback",
+        "html": false,
+        "fill": "#E2F3EB",
+        "border": "#78AD95",
+        "textColor": "#172B43",
+        "borderWidth": 1.5,
+        "borderStyle": "solid",
+        "radius": 12,
+        "fontFamily": "Arial",
+        "fontSize": 17,
+        "fontWeight": 600,
+        "align": "center",
+        "vertical": "center",
+        "padding": 12,
+        "width": 280,
         "height": 140
       }
     },
     {
-      "id": "footer",
+      "id": "clean",
+      "type": "shape",
+      "position": {
+        "x": 1650,
+        "y": 375
+      },
+      "style": {
+        "width": 310,
+        "height": 170
+      },
+      "zIndex": 2,
+      "data": {
+        "kind": "rounded",
+        "label": "PYTHON PREPROCESSING\nRemove noise and duplicates\nKeyword-based relevance ranking\nCharacter limits",
+        "html": false,
+        "fill": "#F2F5F9",
+        "border": "#A4B3C2",
+        "textColor": "#172B43",
+        "borderWidth": 1.5,
+        "borderStyle": "solid",
+        "radius": 12,
+        "fontFamily": "Arial",
+        "fontSize": 15,
+        "fontWeight": 600,
+        "align": "center",
+        "vertical": "center",
+        "padding": 12,
+        "width": 310,
+        "height": 170
+      }
+    },
+    {
+      "id": "failure",
+      "type": "shape",
+      "position": {
+        "x": 2060,
+        "y": 390
+      },
+      "style": {
+        "width": 290,
+        "height": 140
+      },
+      "zIndex": 2,
+      "data": {
+        "kind": "rounded",
+        "label": "Research failed\nNo usable evidence or\nno validated answer",
+        "html": false,
+        "fill": "#FDEBEC",
+        "border": "#C9878C",
+        "textColor": "#172B43",
+        "borderWidth": 1.5,
+        "borderStyle": "solid",
+        "radius": 12,
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 600,
+        "align": "center",
+        "vertical": "center",
+        "padding": 12,
+        "width": 290,
+        "height": 140
+      }
+    },
+    {
+      "id": "leads",
+      "type": "shape",
+      "position": {
+        "x": 980,
+        "y": 700
+      },
+      "style": {
+        "width": 290,
+        "height": 125
+      },
+      "zIndex": 2,
+      "data": {
+        "kind": "rounded",
+        "label": "Search-only mode\nURLs + unverified snippets",
+        "html": false,
+        "fill": "#F2F5F9",
+        "border": "#A4B3C2",
+        "textColor": "#172B43",
+        "borderWidth": 1.5,
+        "borderStyle": "solid",
+        "radius": 12,
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 600,
+        "align": "center",
+        "vertical": "center",
+        "padding": 12,
+        "width": 290,
+        "height": 125
+      }
+    },
+    {
+      "id": "synth",
+      "type": "shape",
+      "position": {
+        "x": 1650,
+        "y": 690
+      },
+      "style": {
+        "width": 310,
+        "height": 145
+      },
+      "zIndex": 2,
+      "data": {
+        "kind": "rounded",
+        "label": "GEMINI · CALL 2\nAssess sources + write answer\nReturn gaps and refined queries",
+        "html": false,
+        "fill": "#EDE9FA",
+        "border": "#9B8AC8",
+        "textColor": "#172B43",
+        "borderWidth": 1.5,
+        "borderStyle": "solid",
+        "radius": 12,
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 600,
+        "align": "center",
+        "vertical": "center",
+        "padding": 12,
+        "width": 310,
+        "height": 145
+      }
+    },
+    {
+      "id": "validate",
+      "type": "shape",
+      "position": {
+        "x": 2040,
+        "y": 680
+      },
+      "style": {
+        "width": 330,
+        "height": 165
+      },
+      "zIndex": 2,
+      "data": {
+        "kind": "rounded",
+        "label": "CITATION VALIDATION\nLocal ID and metadata checks\nHigh + extracted pages: call 3\nGemini claim audit",
+        "html": false,
+        "fill": "#FFF1D7",
+        "border": "#C9A25D",
+        "textColor": "#172B43",
+        "borderWidth": 1.5,
+        "borderStyle": "solid",
+        "radius": 12,
+        "fontFamily": "Arial",
+        "fontSize": 15,
+        "fontWeight": 600,
+        "align": "center",
+        "vertical": "center",
+        "padding": 12,
+        "width": 330,
+        "height": 165
+      }
+    },
+    {
+      "id": "output",
+      "type": "shape",
+      "position": {
+        "x": 2040,
+        "y": 140
+      },
+      "style": {
+        "width": 330,
+        "height": 130
+      },
+      "zIndex": 2,
+      "data": {
+        "kind": "rounded",
+        "label": "Final response · SSE\nCitations + confidence\nLimitations + usage metrics",
+        "html": false,
+        "fill": "#E8F1FC",
+        "border": "#7699C2",
+        "textColor": "#172B43",
+        "borderWidth": 1.5,
+        "borderStyle": "solid",
+        "radius": 12,
+        "fontFamily": "Arial",
+        "fontSize": 16,
+        "fontWeight": 600,
+        "align": "center",
+        "vertical": "center",
+        "padding": 12,
+        "width": 330,
+        "height": 130
+      }
+    },
+    {
+      "id": "retry",
+      "type": "shape",
+      "position": {
+        "x": 680,
+        "y": 950
+      },
+      "style": {
+        "width": 600,
+        "height": 120
+      },
+      "zIndex": 2,
+      "data": {
+        "kind": "rounded",
+        "label": "Insufficient evidence + budget left?\nOne targeted additional round\nRepeat search, extraction, synthesis",
+        "html": false,
+        "fill": "#F2F5F9",
+        "border": "#A4B3C2",
+        "textColor": "#172B43",
+        "borderWidth": 1.5,
+        "borderStyle": "solid",
+        "radius": 12,
+        "fontFamily": "Arial",
+        "fontSize": 17,
+        "fontWeight": 600,
+        "align": "center",
+        "vertical": "center",
+        "padding": 12,
+        "width": 600,
+        "height": 120
+      }
+    },
+    {
+      "id": "key",
       "type": "shape",
       "position": {
         "x": 0,
-        "y": 625
+        "y": 1110
       },
       "style": {
-        "width": 1850,
-        "height": 75
+        "width": 2370,
+        "height": 85
       },
       "zIndex": 2,
       "data": {
         "kind": "text",
-        "label": "Normal paths: 1 call for direct answers; 2 for search-only and Low/Medium research; 3 for High research.\nRetries and malformed-response corrections add calls; part of the page budget is reserved for research retries.",
+        "label": "FastAPI controls execution and streams actual progress. About 25% of the page budget is reserved for a second round.\nPurple: Gemini calls  /  Green: web tools  /  Amber: decisions and validation. Retries can add API calls.",
         "html": false,
         "fill": "transparent",
         "border": "transparent",
@@ -379,28 +507,28 @@
         "fontWeight": 600,
         "align": "center",
         "vertical": "center",
-        "padding": 10,
-        "width": 1850,
-        "height": 75
+        "padding": 12,
+        "width": 2370,
+        "height": 85
       }
     }
   ],
   "edges": [
     {
-      "id": "user-planner",
-      "source": "user",
-      "target": "planner",
+      "id": "request-plan",
+      "source": "request",
+      "target": "plan",
       "type": "smart",
       "sourceHandle": "right",
       "targetHandle": "left-target",
       "markerEnd": {
         "type": "arrowclosed",
-        "color": "#526B83"
+        "color": "#536C83"
       },
       "data": {
         "route": "straight",
         "arrow": "single",
-        "stroke": "#526B83",
+        "stroke": "#536C83",
         "width": 2,
         "dashed": false,
         "dash": 6,
@@ -413,20 +541,20 @@
       }
     },
     {
-      "id": "planner-decision",
-      "source": "planner",
-      "target": "decision",
+      "id": "plan-web",
+      "source": "plan",
+      "target": "web",
       "type": "smart",
       "sourceHandle": "right",
       "targetHandle": "left-target",
       "markerEnd": {
         "type": "arrowclosed",
-        "color": "#526B83"
+        "color": "#536C83"
       },
       "data": {
         "route": "straight",
         "arrow": "single",
-        "stroke": "#526B83",
+        "stroke": "#536C83",
         "width": 2,
         "dashed": false,
         "dash": 6,
@@ -439,20 +567,20 @@
       }
     },
     {
-      "id": "decision-direct",
-      "source": "decision",
+      "id": "web-direct",
+      "source": "web",
       "target": "direct",
       "type": "smart",
       "sourceHandle": "right",
       "targetHandle": "left-target",
       "markerEnd": {
         "type": "arrowclosed",
-        "color": "#526B83"
+        "color": "#536C83"
       },
       "data": {
         "route": "straight",
         "arrow": "single",
-        "stroke": "#526B83",
+        "stroke": "#536C83",
         "width": 2,
         "dashed": false,
         "dash": 6,
@@ -465,20 +593,20 @@
       }
     },
     {
-      "id": "direct-result",
+      "id": "direct-output",
       "source": "direct",
-      "target": "result",
+      "target": "output",
       "type": "smart",
       "sourceHandle": "right",
       "targetHandle": "left-target",
       "markerEnd": {
         "type": "arrowclosed",
-        "color": "#526B83"
+        "color": "#536C83"
       },
       "data": {
         "route": "straight",
         "arrow": "single",
-        "stroke": "#526B83",
+        "stroke": "#536C83",
         "width": 2,
         "dashed": false,
         "dash": 6,
@@ -491,19 +619,19 @@
       }
     },
     {
-      "id": "decision-search",
-      "source": "decision",
+      "id": "web-search",
+      "source": "web",
       "target": "search",
       "type": "smart",
       "sourceHandle": "bottom",
       "markerEnd": {
         "type": "arrowclosed",
-        "color": "#526B83"
+        "color": "#536C83"
       },
       "data": {
         "route": "straight",
         "arrow": "single",
-        "stroke": "#526B83",
+        "stroke": "#536C83",
         "width": 2,
         "dashed": false,
         "dash": 6,
@@ -516,20 +644,97 @@
       }
     },
     {
-      "id": "search-extract",
+      "id": "search-extract_needed",
       "source": "search",
+      "target": "extract_needed",
+      "type": "smart",
+      "sourceHandle": "right",
+      "targetHandle": "left-target",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#536C83"
+      },
+      "data": {
+        "route": "straight",
+        "arrow": "single",
+        "stroke": "#536C83",
+        "width": 2,
+        "dashed": false,
+        "dash": 6,
+        "gap": 5,
+        "label": "",
+        "labelDirection": "horizontal",
+        "labelHtml": false,
+        "labelFontFamily": "Arial",
+        "labelFontSize": 12
+      }
+    },
+    {
+      "id": "extract_needed-extract",
+      "source": "extract_needed",
       "target": "extract",
       "type": "smart",
       "sourceHandle": "right",
       "targetHandle": "left-target",
       "markerEnd": {
         "type": "arrowclosed",
-        "color": "#526B83"
+        "color": "#536C83"
       },
       "data": {
         "route": "straight",
         "arrow": "single",
-        "stroke": "#526B83",
+        "stroke": "#536C83",
+        "width": 2,
+        "dashed": false,
+        "dash": 6,
+        "gap": 5,
+        "label": "Yes",
+        "labelDirection": "horizontal",
+        "labelHtml": false,
+        "labelFontFamily": "Arial",
+        "labelFontSize": 12
+      }
+    },
+    {
+      "id": "extract_needed-leads",
+      "source": "extract_needed",
+      "target": "leads",
+      "type": "smart",
+      "sourceHandle": "bottom",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#536C83"
+      },
+      "data": {
+        "route": "straight",
+        "arrow": "single",
+        "stroke": "#536C83",
+        "width": 2,
+        "dashed": false,
+        "dash": 6,
+        "gap": 5,
+        "label": "No",
+        "labelDirection": "horizontal",
+        "labelHtml": false,
+        "labelFontFamily": "Arial",
+        "labelFontSize": 12
+      }
+    },
+    {
+      "id": "leads-synth",
+      "source": "leads",
+      "target": "synth",
+      "type": "smart",
+      "sourceHandle": "right",
+      "targetHandle": "left-target",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#536C83"
+      },
+      "data": {
+        "route": "straight",
+        "arrow": "single",
+        "stroke": "#536C83",
         "width": 2,
         "dashed": false,
         "dash": 6,
@@ -550,12 +755,12 @@
       "targetHandle": "left-target",
       "markerEnd": {
         "type": "arrowclosed",
-        "color": "#526B83"
+        "color": "#536C83"
       },
       "data": {
         "route": "straight",
         "arrow": "single",
-        "stroke": "#526B83",
+        "stroke": "#536C83",
         "width": 2,
         "dashed": false,
         "dash": 6,
@@ -568,20 +773,20 @@
       }
     },
     {
-      "id": "clean-synthesis",
+      "id": "clean-failure",
       "source": "clean",
-      "target": "synthesis",
+      "target": "failure",
       "type": "smart",
       "sourceHandle": "right",
       "targetHandle": "left-target",
       "markerEnd": {
         "type": "arrowclosed",
-        "color": "#526B83"
+        "color": "#B46C6C"
       },
       "data": {
         "route": "straight",
         "arrow": "single",
-        "stroke": "#526B83",
+        "stroke": "#B46C6C",
         "width": 2,
         "dashed": false,
         "dash": 6,
@@ -594,22 +799,125 @@
       }
     },
     {
-      "id": "synthesis-result",
-      "source": "synthesis",
-      "target": "result",
+      "id": "clean-synth",
+      "source": "clean",
+      "target": "synth",
       "type": "smart",
-      "sourceHandle": "top",
-      "targetHandle": "bottom-target",
+      "sourceHandle": "bottom",
       "markerEnd": {
         "type": "arrowclosed",
-        "color": "#526B83"
+        "color": "#536C83"
       },
       "data": {
         "route": "straight",
         "arrow": "single",
-        "stroke": "#526B83",
+        "stroke": "#536C83",
         "width": 2,
         "dashed": false,
+        "dash": 6,
+        "gap": 5,
+        "label": "",
+        "labelDirection": "horizontal",
+        "labelHtml": false,
+        "labelFontFamily": "Arial",
+        "labelFontSize": 12
+      }
+    },
+    {
+      "id": "synth-validate",
+      "source": "synth",
+      "target": "validate",
+      "type": "smart",
+      "sourceHandle": "right",
+      "targetHandle": "left-target",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#536C83"
+      },
+      "data": {
+        "route": "straight",
+        "arrow": "single",
+        "stroke": "#536C83",
+        "width": 2,
+        "dashed": false,
+        "dash": 6,
+        "gap": 5,
+        "label": "",
+        "labelDirection": "horizontal",
+        "labelHtml": false,
+        "labelFontFamily": "Arial",
+        "labelFontSize": 12
+      }
+    },
+    {
+      "id": "validate-output",
+      "source": "validate",
+      "target": "output",
+      "type": "smart",
+      "sourceHandle": "right",
+      "targetHandle": "right-target",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#536C83"
+      },
+      "data": {
+        "route": "free",
+        "arrow": "single",
+        "stroke": "#536C83",
+        "width": 2,
+        "dashed": false,
+        "dash": 6,
+        "gap": 5,
+        "label": "",
+        "labelDirection": "horizontal",
+        "labelHtml": false,
+        "labelFontFamily": "Arial",
+        "labelFontSize": 12
+      }
+    },
+    {
+      "id": "synth-retry",
+      "source": "synth",
+      "target": "retry",
+      "type": "smart",
+      "sourceHandle": "bottom",
+      "targetHandle": "right-target",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#9A733D"
+      },
+      "data": {
+        "route": "orthogonal",
+        "arrow": "single",
+        "stroke": "#9A733D",
+        "width": 2,
+        "dashed": true,
+        "dash": 6,
+        "gap": 5,
+        "label": "",
+        "labelDirection": "horizontal",
+        "labelHtml": false,
+        "labelFontFamily": "Arial",
+        "labelFontSize": 12
+      }
+    },
+    {
+      "id": "retry-search",
+      "source": "retry",
+      "target": "search",
+      "type": "smart",
+      "sourceHandle": "left",
+      "targetHandle": "left-target",
+      "markerEnd": {
+        "type": "arrowclosed",
+        "color": "#9A733D"
+      },
+      "data": {
+        "route": "free",
+        "arrow": "single",
+        "stroke": "#9A733D",
+        "width": 2,
+        "dashed": true,
         "dash": 6,
         "gap": 5,
         "label": "",
