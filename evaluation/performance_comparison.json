@@ -1,0 +1,46 @@
+{
+  "status": "PENDING_OPTIMIZED_RUN",
+  "baseline_source": "baseline_test_results.json",
+  "comparison_rule": "Compare measured post-optimization executions only; do not infer improvements from the call-count targets.",
+  "normal_path_targets": {
+    "direct_answer": 1,
+    "search_only": 2,
+    "low_research": 2,
+    "medium_research": 2,
+    "high_research_with_independent_audit": 3
+  },
+  "measured_cases": [],
+  "baseline_t04_resource_levels": {
+    "low": {
+      "request_id": "a5ca1471-5ec4-4891-88ea-4f200ad351e2",
+      "status": "PASS",
+      "latency_seconds": 31.679,
+      "gemini_calls": 4,
+      "tokens": 15265,
+      "sources_used": 3,
+      "sources_cited": 3,
+      "citation_claims_supported": 4
+    },
+    "medium": {
+      "request_id": "8112ceb8-926a-418c-9c9c-33ac469eb938",
+      "status": "PASS",
+      "latency_seconds": 33.02,
+      "gemini_calls": 4,
+      "tokens": 41106,
+      "sources_used": 7,
+      "sources_cited": 6,
+      "citation_claims_supported": 5
+    },
+    "high": {
+      "request_id": "cf31d773-2a98-4ed6-88c4-edfc63c0f391",
+      "status": "PASS",
+      "latency_seconds": 63.755,
+      "gemini_calls": 4,
+      "tokens": 42696,
+      "sources_used": 11,
+      "sources_cited": 8,
+      "citation_claims_supported": 5
+    }
+  },
+  "optimized_t04_resource_levels": null
+}

@@ -1,0 +1,359 @@
+[
+  {
+    "test_id": "T02",
+    "question": "What is the latest stable Python version?",
+    "request_id": "31240114-5757-4bed-bd98-e03d1a29b4bb",
+    "model": "unknown",
+    "resource_level": "high",
+    "started_at": "2026-12-16T10:10:55.843308+00:00",
+    "finished_at": "2026-12-16T10:11:16.559141+00:00",
+    "status": "PASS",
+    "final_answer": {
+      "user_question": "What is the latest stable Python version?",
+      "research_depth": "basic",
+      "short_answer": "The latest stable version of Python is 3.15.3.",
+      "key_findings": [
+        {
+          "title": "Latest Stable Release",
+          "content": "Python 3.15.3 is the current stable maintenance release, released on December 8, 2026.",
+          "source_ids": [
+            "S6"
+          ]
+        },
+        {
+          "title": "Python 3.15 Series Overview",
+          "content": "Python 3.15 was initially released on October 9, 2026, and introduced features such as explicit lazy imports, UTF-8 as the default encoding, and an upgraded JIT compiler.",
+          "source_ids": [
+            "S4",
+            "S6"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S6",
+          "title": "Python Release Python 3.15.3",
+          "url": "https://www.python.org/downloads/latest/",
+          "author": null,
+          "published_at": "2026-12-08"
+        },
+        {
+          "id": "S4",
+          "title": "What’s new in Python 3.15",
+          "url": "https://docs.python.org/3/whatsnew/3.15.html",
+          "author": null,
+          "published_at": "2010-02-03"
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The provided sources explicitly identify Python 3.15.3 as the latest release."
+      },
+      "limitations": [
+        "4 source(s) were excluded before synthesis because their extracted content was noisy, duplicated, too limited, or assessed as weak/unassessed."
+      ],
+      "assumptions": [],
+      "suggested_next_steps": []
+    },
+    "markdown": "# The latest stable version of Python is 3.15.3. [S6](https://www.python.org/downloads/latest/)\n\n_Research depth: basic · Confidence: high_\n\n## Key findings\n\n### Latest Stable Release\nPython 3.15.3 is the current stable maintenance release, released on December 8, 2026. [S6](https://www.python.org/downloads/latest/)\n\n### Python 3.15 Series Overview\nPython 3.15 was initially released on October 9, 2026, and introduced features such as explicit lazy imports, UTF-8 as the default encoding, and an upgraded JIT compiler. [S4](https://docs.python.org/3/whatsnew/3.15.html) [S6](https://www.python.org/downloads/latest/)\n\n## Confidence\nThe provided sources explicitly identify Python 3.15.3 as the latest release.\n\n## Sources\n\n- [S6] [Python Release Python 3.15.3](https://www.python.org/downloads/latest/)\n- [S4] [What’s new in Python 3.15](https://docs.python.org/3/whatsnew/3.15.html)\n\n## Notes\n\n- 4 source(s) were excluded before synthesis because their extracted content was noisy, duplicated, too limited, or assessed as weak/unassessed.\n\n---\n\n_Evidence pages analyzed: 3 · cited sources: 2._\n\n_Gemini tokens: 23,192 total (21,872 input, 1,320 output) across 4 calls._\n",
+    "metrics": {
+      "duration_seconds": 19.89,
+      "gemini_calls": 4,
+      "tokens": {
+        "source": "provider",
+        "calls": 4,
+        "input_tokens": 21872,
+        "output_tokens": 1320,
+        "thoughts_tokens": 0,
+        "total_tokens": 23192
+      },
+      "urls_requested": 8,
+      "urls_attempted": 7,
+      "sources_discovered": 7,
+      "sources_used": 3,
+      "sources_cited": 2,
+      "sources_excluded_quality": 4,
+      "citation_claims_checked": 3,
+      "citation_claims_supported": 3,
+      "citation_claims_removed": 0,
+      "research_rounds": 2,
+      "original_content_chars": 22872,
+      "evidence_content_chars": 16772,
+      "noise_paragraphs_removed": 264,
+      "duplicate_paragraphs_removed": 5,
+      "sources_removed_by_filter": 0
+    }
+  },
+  {
+    "test_id": "T04-high",
+    "question": "Compare Qdrant, Weaviate, and Milvus for a small startup building RAG products.",
+    "request_id": "8112ceb8-926a-418c-9c9c-33ac469eb938",
+    "model": "unknown",
+    "resource_level": "high",
+    "started_at": "2026-12-16T10:13:49.733296+00:00",
+    "finished_at": "2026-12-16T10:14:22.753295+00:00",
+    "status": "PASS",
+    "final_answer": {
+      "user_question": "Compare Qdrant, Weaviate, and Milvus for a small startup building RAG products.",
+      "research_depth": "moderate",
+      "short_answer": "For a small startup, Qdrant is often the best choice for its resource efficiency and metadata filtering, Weaviate excels in developer experience with built-in vectorization, and Milvus is the most suitable if you anticipate massive, billion-scale growth requiring complex distributed infrastructure.",
+      "key_findings": [
+        {
+          "title": "Qdrant: Efficiency and Metadata Filtering",
+          "content": "Qdrant is written in Rust, making it highly resource-efficient and suitable for tight budgets. It is specifically engineered for fast filtered search, allowing complex metadata constraints to be applied during vector similarity searches. It is ideal for startups prioritizing low latency, high-QPS workloads, and advanced filtering capabilities.",
+          "source_ids": [
+            "S2",
+            "S3",
+            "S5"
+          ]
+        },
+        {
+          "title": "Weaviate: Developer Experience and Hybrid Search",
+          "content": "Weaviate simplifies the RAG pipeline by bundling vectorization modules, allowing developers to ingest raw text directly without managing a separate embedding service. It features strong hybrid search (vector + BM25) and knowledge graph capabilities, making it a strong candidate for rapid prototyping and applications where entity relationships are critical.",
+          "source_ids": [
+            "S2",
+            "S3",
+            "S5"
+          ]
+        },
+        {
+          "title": "Milvus: Massive Scale and Flexibility",
+          "content": "Milvus is designed for billion-scale datasets with a fully disaggregated architecture that separates compute and storage. It offers the widest range of indexing algorithms (including GPU-accelerated options like CAGRA) and is the most robust choice for high-throughput, enterprise-scale AI pipelines, though it carries the highest operational complexity.",
+          "source_ids": [
+            "S2",
+            "S3",
+            "S5"
+          ]
+        },
+        {
+          "title": "Operational and Cost Considerations",
+          "content": "Self-hosting any of these databases requires significant engineering effort for maintenance, backups, and monitoring. While self-hosting can be cheaper at high, sustained scale, managed services (or using existing infrastructure like pgvector) are often more cost-effective for startups with fewer than 10 million vectors due to the high cost of dedicated engineering time.",
+          "source_ids": [
+            "S1",
+            "S4",
+            "S6"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S2",
+          "title": "Vector Databases for RAG: Qdrant vs Milvus vs Weaviate Comparison 2026",
+          "url": "https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/",
+          "author": null,
+          "published_at": "2026-04-13"
+        },
+        {
+          "id": "S3",
+          "title": "Vector Databases for RAG: Qdrant vs Milvus vs Weaviate",
+          "url": "https://antoniobrundo.org/knowledge/vector-databases-rag.html",
+          "author": "Antonio Brundo",
+          "published_at": "2026-07-07"
+        },
+        {
+          "id": "S5",
+          "title": "Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?",
+          "url": "https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/",
+          "author": "Michael Soto",
+          "published_at": "2026-03-11"
+        },
+        {
+          "id": "S1",
+          "title": "Managed vs Self-Hosted Vector Databases | 2026 Comparison",
+          "url": "https://inferensys.com/comparisons/enterprise-vector-database-architectures/managed-service-vs-self-hosted-deployment",
+          "author": null,
+          "published_at": "2026-12-16"
+        },
+        {
+          "id": "S4",
+          "title": "Vector Database Cost: On-Premise vs Managed Cloud Breakeven",
+          "url": "https://nanobase.ai/answers/rag/vector-database-cost-on-premise-vs-cloud",
+          "author": "Nanobase AI",
+          "published_at": "2026-09-01"
+        },
+        {
+          "id": "S6",
+          "title": "Self-Hosted vs Managed Vector Databases: A Cost Modeling Guide",
+          "url": "https://dev.to/ericthompson21/self-hosted-vs-managed-vector-databases-a-cost-modeling-guide-4ohp",
+          "author": "Eric Thompson",
+          "published_at": "2026-11-13"
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The provided sources offer a consistent and detailed comparison of the three databases across technical, operational, and financial dimensions relevant to a startup's decision-making process."
+      },
+      "limitations": [],
+      "assumptions": [
+        "The startup is evaluating these options for a production RAG application.",
+        "Engineering time is a significant cost factor for the startup."
+      ],
+      "suggested_next_steps": [
+        "Prototype with each database using a small subset of actual data to test latency and ease of integration.",
+        "Evaluate if existing infrastructure (e.g., Postgres with pgvector) can meet initial needs to avoid adding new operational complexity.",
+        "Model the total cost of ownership (TCO) based on projected growth over 18-24 months rather than just launch-day requirements."
+      ]
+    },
+    "markdown": "# For a small startup, Qdrant is often the best choice for its resource efficiency and metadata filtering, Weaviate excels in developer experience with built-in vectorization, and Milvus is the most suitable if you anticipate massive, billion-scale growth requiring complex distributed infrastructure. [S2](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://antoniobrundo.org/knowledge/vector-databases-rag.html) [S5](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/)\n\n_Research depth: moderate · Confidence: high_\n\n## Key findings\n\n### Qdrant: Efficiency and Metadata Filtering\nQdrant is written in Rust, making it highly resource-efficient and suitable for tight budgets. It is specifically engineered for fast filtered search, allowing complex metadata constraints to be applied during vector similarity searches. It is ideal for startups prioritizing low latency, high-QPS workloads, and advanced filtering capabilities. [S2](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://antoniobrundo.org/knowledge/vector-databases-rag.html) [S5](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/)\n\n### Weaviate: Developer Experience and Hybrid Search\nWeaviate simplifies the RAG pipeline by bundling vectorization modules, allowing developers to ingest raw text directly without managing a separate embedding service. It features strong hybrid search (vector + BM25) and knowledge graph capabilities, making it a strong candidate for rapid prototyping and applications where entity relationships are critical. [S2](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://antoniobrundo.org/knowledge/vector-databases-rag.html) [S5](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/)\n\n### Milvus: Massive Scale and Flexibility\nMilvus is designed for billion-scale datasets with a fully disaggregated architecture that separates compute and storage. It offers the widest range of indexing algorithms (including GPU-accelerated options like CAGRA) and is the most robust choice for high-throughput, enterprise-scale AI pipelines, though it carries the highest operational complexity. [S2](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/) [S3](https://antoniobrundo.org/knowledge/vector-databases-rag.html) [S5](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/)\n\n### Operational and Cost Considerations\nSelf-hosting any of these databases requires significant engineering effort for maintenance, backups, and monitoring. While self-hosting can be cheaper at high, sustained scale, managed services (or using existing infrastructure like pgvector) are often more cost-effective for startups with fewer than 10 million vectors due to the high cost of dedicated engineering time. [S1](https://inferensys.com/comparisons/enterprise-vector-database-architectures/managed-service-vs-self-hosted-deployment) [S4](https://nanobase.ai/answers/rag/vector-database-cost-on-premise-vs-cloud) [S6](https://dev.to/ericthompson21/self-hosted-vs-managed-vector-databases-a-cost-modeling-guide-4ohp)\n\n## Confidence\nThe provided sources offer a consistent and detailed comparison of the three databases across technical, operational, and financial dimensions relevant to a startup's decision-making process.\n\n## Sources\n\n- [S2] [Vector Databases for RAG: Qdrant vs Milvus vs Weaviate Comparison 2026](https://dasroot.net/posts/2026/04/vector-databases-rag-qdrant-milvus-weaviate-comparison-2026/)\n- [S3] [Vector Databases for RAG: Qdrant vs Milvus vs Weaviate](https://antoniobrundo.org/knowledge/vector-databases-rag.html)\n- [S5] [Qdrant vs Weaviate vs Milvus: Which Vector Database for Your RAG Pipeline?](https://blog.elest.io/qdrant-vs-weaviate-vs-milvus-which-vector-database-for-your-rag-pipeline/)\n- [S1] [Managed vs Self-Hosted Vector Databases | 2026 Comparison](https://inferensys.com/comparisons/enterprise-vector-database-architectures/managed-service-vs-self-hosted-deployment)\n- [S4] [Vector Database Cost: On-Premise vs Managed Cloud Breakeven](https://nanobase.ai/answers/rag/vector-database-cost-on-premise-vs-cloud)\n- [S6] [Self-Hosted vs Managed Vector Databases: A Cost Modeling Guide](https://dev.to/ericthompson21/self-hosted-vs-managed-vector-databases-a-cost-modeling-guide-4ohp)\n\n## Notes\n\n- The startup is evaluating these options for a production RAG application.\n- Engineering time is a significant cost factor for the startup.\n\n## Suggested next steps\n\n- Prototype with each database using a small subset of actual data to test latency and ease of integration.\n- Evaluate if existing infrastructure (e.g., Postgres with pgvector) can meet initial needs to avoid adding new operational complexity.\n- Model the total cost of ownership (TCO) based on projected growth over 18-24 months rather than just launch-day requirements.\n\n---\n\n_Evidence pages analyzed: 7 · cited sources: 6._\n\n_Gemini tokens: 41,106 total (38,309 input, 2,797 output) across 4 calls._\n",
+    "metrics": {
+      "duration_seconds": 27.75,
+      "gemini_calls": 4,
+      "tokens": {
+        "source": "provider",
+        "calls": 4,
+        "input_tokens": 38309,
+        "output_tokens": 2797,
+        "thoughts_tokens": 0,
+        "total_tokens": 41106
+      },
+      "urls_requested": 8,
+      "urls_attempted": 8,
+      "sources_discovered": 8,
+      "sources_used": 7,
+      "sources_cited": 6,
+      "sources_excluded_quality": 0,
+      "citation_claims_checked": 5,
+      "citation_claims_supported": 5,
+      "citation_claims_removed": 0,
+      "research_rounds": 1,
+      "original_content_chars": 63634,
+      "evidence_content_chars": 44991,
+      "noise_paragraphs_removed": 164,
+      "duplicate_paragraphs_removed": 0,
+      "sources_removed_by_filter": 0
+    }
+  },
+  {
+    "test_id": "T05",
+    "question": "Research the pros and cons of using multi-agent architecture for customer support automation.",
+    "request_id": "a9e8a8e0-c493-40d3-bdbb-0c4c87d6adaa",
+    "model": "unknown",
+    "resource_level": "high",
+    "started_at": "2026-12-16T10:12:01.802681+00:00",
+    "finished_at": "2026-12-16T10:12:38.438808+00:00",
+    "status": "PASS",
+    "final_answer": {
+      "user_question": "Research the pros and cons of using multi-agent architecture for customer support automation.",
+      "research_depth": "moderate",
+      "short_answer": "Multi-agent architecture improves customer support by enabling specialized, context-aware handling of complex tasks, though it introduces significant operational complexity, higher costs, and challenges in observability compared to simpler single-agent systems.",
+      "key_findings": [
+        {
+          "title": "Benefits of Multi-Agent Architecture",
+          "content": "Multi-agent systems allow for role specialization, where agents are tuned for specific domains (e.g., billing, technical support, account management) with focused prompts and scoped tool access. This modularity improves accuracy on complex, multi-step workflows that would overwhelm a generalist single-agent bot. It also enables parallel execution and better scalability as the support organization grows.",
+          "source_ids": [
+            "S1",
+            "S3",
+            "S5",
+            "S6"
+          ]
+        },
+        {
+          "title": "Operational Challenges and Complexity",
+          "content": "The primary drawback is increased architectural complexity. Multi-agent systems require robust orchestration logic to manage handoffs, shared state, and routing. Debugging is more difficult because failures can cascade across agents, making root-cause analysis harder than in single-agent systems where the execution trace is centralized.",
+          "source_ids": [
+            "S1",
+            "S2",
+            "S7"
+          ]
+        },
+        {
+          "title": "Cost and Performance Considerations",
+          "content": "Multi-agent systems generally incur higher infrastructure and development costs due to the need for multiple model calls, specialized monitoring, and complex orchestration. They may also introduce higher latency compared to single-agent systems, as coordination and communication between agents add overhead to the response process.",
+          "source_ids": [
+            "S5",
+            "S7"
+          ]
+        },
+        {
+          "title": "Best Practices for Implementation",
+          "content": "Industry guidance suggests starting with a single-agent system for narrow, well-defined tasks. Transitioning to a multi-agent architecture is recommended only when the workflow requires clear role specialization, parallel processing, or when a single agent becomes a bottleneck due to overloaded instructions or context limits.",
+          "source_ids": [
+            "S2",
+            "S7"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "S1",
+          "title": "Multi-Agent Customer Support Architecture Guide",
+          "url": "https://www.agentcenter.cloud/blogs/multi-agent-customer-support-architecture",
+          "author": "Jagodana LLC; AgentCenter Team",
+          "published_at": "2026-02-21"
+        },
+        {
+          "id": "S2",
+          "title": "Single Agent vs Multi-Agent Systems: When to Use Each",
+          "url": "https://www.jetbrains.com/pages/ai-agents/single-agent-vs-multi-agent-systems/",
+          "author": null,
+          "published_at": "2026-07-27"
+        },
+        {
+          "id": "S5",
+          "title": "Single agent vs multi agent: Key differences and application",
+          "url": "https://www.hostinger.com/tutorials/single-agent-vs-multi-agent/",
+          "author": "Ksenija Drobac Ristovic",
+          "published_at": "2026-07-10"
+        },
+        {
+          "id": "S7",
+          "title": "Single Agent vs Multi Agent: Which AI System Is Better?",
+          "url": "https://factory.fpt.ai/ai-insights/single-agent-vs-multi-agent",
+          "author": "FPT AI Factory Posted",
+          "published_at": "2026-06-10"
+        },
+        {
+          "id": "S3",
+          "title": "Building an Intelligent Customer Support System with Multi-Agent Architecture",
+          "url": "https://dev.to/exploredataaiml/building-an-intelligent-customer-support-system-with-multi-agent-architecture-236h",
+          "author": "Aniket Hingane",
+          "published_at": "2025-12-28"
+        },
+        {
+          "id": "S6",
+          "title": "Single Agent vs Multi-Agent: When to Build a Multi-Agent System",
+          "url": "https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/",
+          "author": "Ayoola Olafenwa",
+          "published_at": "2026-05-04"
+        }
+      ],
+      "confidence": {
+        "level": "high",
+        "reason": "The provided sources consistently describe the trade-offs between single-agent and multi-agent architectures, providing a clear consensus on the pros (specialization, scalability) and cons (complexity, cost, observability)."
+      },
+      "limitations": [
+        "1 source(s) were excluded before synthesis because their extracted content was noisy, duplicated, too limited, or assessed as weak/unassessed."
+      ],
+      "assumptions": [],
+      "suggested_next_steps": []
+    },
+    "markdown": "# Multi-agent architecture improves customer support by enabling specialized, context-aware handling of complex tasks, though it introduces significant operational complexity, higher costs, and challenges in observability compared to simpler single-agent systems. [S1](https://www.agentcenter.cloud/blogs/multi-agent-customer-support-architecture) [S2](https://www.jetbrains.com/pages/ai-agents/single-agent-vs-multi-agent-systems/) [S5](https://www.hostinger.com/tutorials/single-agent-vs-multi-agent/) [S7](https://factory.fpt.ai/ai-insights/single-agent-vs-multi-agent)\n\n_Research depth: moderate · Confidence: high_\n\n## Key findings\n\n### Benefits of Multi-Agent Architecture\nMulti-agent systems allow for role specialization, where agents are tuned for specific domains (e.g., billing, technical support, account management) with focused prompts and scoped tool access. This modularity improves accuracy on complex, multi-step workflows that would overwhelm a generalist single-agent bot. It also enables parallel execution and better scalability as the support organization grows. [S1](https://www.agentcenter.cloud/blogs/multi-agent-customer-support-architecture) [S3](https://dev.to/exploredataaiml/building-an-intelligent-customer-support-system-with-multi-agent-architecture-236h) [S5](https://www.hostinger.com/tutorials/single-agent-vs-multi-agent/) [S6](https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/)\n\n### Operational Challenges and Complexity\nThe primary drawback is increased architectural complexity. Multi-agent systems require robust orchestration logic to manage handoffs, shared state, and routing. Debugging is more difficult because failures can cascade across agents, making root-cause analysis harder than in single-agent systems where the execution trace is centralized. [S1](https://www.agentcenter.cloud/blogs/multi-agent-customer-support-architecture) [S2](https://www.jetbrains.com/pages/ai-agents/single-agent-vs-multi-agent-systems/) [S7](https://factory.fpt.ai/ai-insights/single-agent-vs-multi-agent)\n\n### Cost and Performance Considerations\nMulti-agent systems generally incur higher infrastructure and development costs due to the need for multiple model calls, specialized monitoring, and complex orchestration. They may also introduce higher latency compared to single-agent systems, as coordination and communication between agents add overhead to the response process. [S5](https://www.hostinger.com/tutorials/single-agent-vs-multi-agent/) [S7](https://factory.fpt.ai/ai-insights/single-agent-vs-multi-agent)\n\n### Best Practices for Implementation\nIndustry guidance suggests starting with a single-agent system for narrow, well-defined tasks. Transitioning to a multi-agent architecture is recommended only when the workflow requires clear role specialization, parallel processing, or when a single agent becomes a bottleneck due to overloaded instructions or context limits. [S2](https://www.jetbrains.com/pages/ai-agents/single-agent-vs-multi-agent-systems/) [S7](https://factory.fpt.ai/ai-insights/single-agent-vs-multi-agent)\n\n## Confidence\nThe provided sources consistently describe the trade-offs between single-agent and multi-agent architectures, providing a clear consensus on the pros (specialization, scalability) and cons (complexity, cost, observability).\n\n## Sources\n\n- [S1] [Multi-Agent Customer Support Architecture Guide](https://www.agentcenter.cloud/blogs/multi-agent-customer-support-architecture)\n- [S2] [Single Agent vs Multi-Agent Systems: When to Use Each](https://www.jetbrains.com/pages/ai-agents/single-agent-vs-multi-agent-systems/)\n- [S5] [Single agent vs multi agent: Key differences and application](https://www.hostinger.com/tutorials/single-agent-vs-multi-agent/)\n- [S7] [Single Agent vs Multi Agent: Which AI System Is Better?](https://factory.fpt.ai/ai-insights/single-agent-vs-multi-agent)\n- [S3] [Building an Intelligent Customer Support System with Multi-Agent Architecture](https://dev.to/exploredataaiml/building-an-intelligent-customer-support-system-with-multi-agent-architecture-236h)\n- [S6] [Single Agent vs Multi-Agent: When to Build a Multi-Agent System](https://towardsdatascience.com/single-agent-vs-multi-agent-when-to-build-a-multi-agent-system/)\n\n## Notes\n\n- 1 source(s) were excluded before synthesis because their extracted content was noisy, duplicated, too limited, or assessed as weak/unassessed.\n\n---\n\n_Evidence pages analyzed: 7 · cited sources: 6._\n\n_Gemini tokens: 36,627 total (34,076 input, 2,551 output) across 4 calls._\n",
+    "metrics": {
+      "duration_seconds": 28.93,
+      "gemini_calls": 4,
+      "tokens": {
+        "source": "provider",
+        "calls": 4,
+        "input_tokens": 34076,
+        "output_tokens": 2551,
+        "thoughts_tokens": 0,
+        "total_tokens": 36627
+      },
+      "urls_requested": 8,
+      "urls_attempted": 8,
+      "sources_discovered": 8,
+      "sources_used": 7,
+      "sources_cited": 6,
+      "sources_excluded_quality": 1,
+      "citation_claims_checked": 5,
+      "citation_claims_supported": 5,
+      "citation_claims_removed": 0,
+      "research_rounds": 1,
+      "original_content_chars": 72603,
+      "evidence_content_chars": 44764,
+      "noise_paragraphs_removed": 300,
+      "duplicate_paragraphs_removed": 1,
+      "sources_removed_by_filter": 0
+    }
+  }
+]
